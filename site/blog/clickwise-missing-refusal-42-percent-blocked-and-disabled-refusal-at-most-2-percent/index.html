@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClickWise: GUI models refuse 42% of missing-target taps but at most 2% of blocked or disabled ones - Blolabel</title>
+<meta name="description" content="ClickWise (arXiv:2612.11116v2, revised 8 December 2026) scores 15 GUI grounding models on 3,473 instruction-screenshot pairs from 97 real apps. The seven GUI-specialized models refuse up to 42% of instructions whose target is missing, but at most 2% where the target is visible yet blocked by a dialog or disabled. A training-free second call, Ground-then-Judge, raises the fifteen-model mean overall score from 56.1 to 75.7 by asking the model to judge its own proposed click rather than improving grounding itself.">
+<link rel="canonical" href="https://blolabel.ai/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent/">
+<meta property="og:title" content="ClickWise: GUI models refuse 42% of missing-target taps but at most 2% of blocked or disabled ones - Blolabel">
+<meta property="og:description" content="ClickWise's blind spot: grounding models refuse missing targets up to 42% of the time but blocked or disabled ones at most 2%, even though both call for the same refusal.">
+<meta property="og:url" content="https://blolabel.ai/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ClickWise: GUI models refuse 42% of missing-target taps but at most 2% of blocked or disabled ones", "description": "ClickWise (arXiv:2612.11116v2, revised 8 December 2026) scores 15 GUI grounding models on 3,473 instruction-screenshot pairs from 97 real apps. The seven GUI-specialized models refuse up to 42% of instructions whose target is missing, but at most 2% where the target is visible yet blocked by a dialog or disabled. A training-free second call, Ground-then-Judge, raises the fifteen-model mean overall score from 56.1 to 75.7 by asking the model to judge its own proposed click rather than improving grounding itself.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://blolabel.ai/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent-hero.png", "citation": ["https://arxiv.org/abs/2612.11116", "https://arxiv.org/html/2612.11116v2", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAABOCAMAAAD4iTj8AAAAilBMVEVMaXFiXmJhXmEVieRkYGRiXmJiXmJEaZJiX2IWjehNaIJhXmEUjOcVjOdgXWBjX2MWjecUjOZiXmJiXmIUi+UVjehUoN7w9/33+/7q9Pzg7/p8gIlkYGQXjuj///9oZGgWk/JmY2YVjullYWUJh+dtaG0olumr1/dSq+7T6vo6n+tntfCMx/N7vvJEi25LAAAAHHRSTlMAakku/HusA/z7Eo+hwDL30nXizUnjHfvKolE8aPCOgAAAAAlwSFlzAAALEgAACxIB0t1+/AAAB35JREFUeJztmn1zsjoThwMCCaCg4EvbASFA1bZ3v//XO7MJeQFBwJ55nnNP85v+oSYB9mJ3k2yKkJGRkZGRkZGRkZGRkZGRkZGRkdHPhZXQ7xPuGH2P4Gk4P8L6P3slGCOEV7vderNZr3f7I/yEfpEwQqvd1i+FDpt90PWCwBKyF147kiOjxc8VzborvtdI++gV0Grtl2XuC1Vledhh5QQY2e8F17u3yASMQjnSXehVGFnaXReOxUvug3c+WJ9LMQbblbwpRnYdO6CYLgZA25HFEwAKddfxscdVX0eIaPnw6ueR2xw3ZaVZLxiU/k7cFSObkgzkFIsBFE478hkAYuw4AIzWld/TYbvetw6M0Ur69XZ4/GpbCvOrBiQQ5KUgMAeACjM95voAxoJxKH5nAyh7r6+qyrLacAcGAK095RAAjI7K/uZy+/q6fVYtAt8XBKYB6I89wwPu0tTQtZ4GkEMMl/4exkwBQHijhv85nUEfN+kELYFJABjhyA09L7QxQpEtFPQAoMCCTlakJVhucWDDcM9zoU363dMAcnj2A5/NHwLojL6ehb6ED1Q+c6QpABjZqUMhXdM0QuG7Q5lY3tcB2AnvFHuRPsUg24spaykojVMLuP0YQO6Xa3gxDwFgtJfpr/mW9p9Pl0oM2szwAIzcmhLiOA4hNI7CIiYgh3YAvFu2Q6ET62WpBBt4tMjYcN5WJHbrd0sB+FwiFRyC6RDQAuBDATh/d4PgMQAwkvDmLCM09age9QIAqcOklr1I0RLAKErUaDaM1DVLF8sBlEzSBao9ZJcHADDaqwT4qdl/vioA26kQYI3KAuKIL10AGXEcrReJWRSA/e2llYjD8CwHsGbypfvuJgEoB2huOoAPLZIYxocekN6ZMASgZ2R7IZwWyi3kpwzwLAewZ9j2/kwA0NbCyvPmSwcgkwBPJY8AqDb++p0HACDO5eestVFaXVMVImDxYgAVvCssX+sMADuVAUYBQCp5DMBTNlBKVUDfASAFLSQsUoRglPQeSB7KlQiBCHnGAxAKtjyz+9VqCsB6GgC/zKMQCGRuI5ln2558jf0cQJzQtmQzoSnGKIrl1xAj7EkcbOziHLADbVr72/T1aBbQ5oCxHNDOA6MAwAb5/l0gHgoj+gAoS/yyOUsCJCPAoSm7Wtrycdj257lZoOT255C9HgPABwWgupyGZoEZAOz2mUmdsCJCkAx6AKlTFqCyOcsiwNG20jACuVS72E/WAX6Vs1XsQwCBBiBv1ELwfL4tASAs5E+J0cg6gMe8aia1jZDyeS4REVkWPwFAU3XgCWECgLYNbj5PQw4wDUA9Zbt86W5/epsh3SUYgMFJEgBEPwKQ+5s9b57vAdpa+PT5/wDAl8Liy1Me4OtL4bJcT4UAVjthRuDPgP0DADrFNz0EpI+TIQBUNHcBCJ+vO8qeygGlvhb22yXM3FmgyS/N7eN0Pl0vzacqi8zIATJvpcAGYTEt9gC0zWrW5ElQTBlx0pX3xEpww5bCG7+NbLaKnbcOaKrb9eP01TSXz7zJr+ePP5+NXFHvdStpGukKkDaV1xZbvo1Ng5kNzSLPizQnr4uDIMBRFADDIAiCpxdCaN8ucPmGeM5KsLnxreD1dskv3+3nC3eC6nDsLHdJrKm2tIUQyWI3ilyxLLgHEFtRFIooh2kRoSiTCyHobMdJ6rk2cH1mN7jn4Sl/YRviGXsBEfwQ/yc5F3ywVOCXG30v0BVf26ipLCvieHwpTDIaO3LjyI3CqSKQul6cZVAYIUnq/cADkAhteHkdAHdnB6xnZwVw7q0G2h3FMACHAZA+DzYKe4Y3Q5DepQfwiNA2QwXAg8pIRuD44QkAGGLnuBOze+VrAPLK32o6MLugHqCXgro6XRqfQXzsAVpa6+K58wB9KIsAfSeRqXoBrxYsB3DgkiWRTgjkeVXq4gvFbakvgPq6Nv2K0AAAfUvLHl5Y2s8BtV42IZTVvTCyZQHl5wWRiksuCyB8NQDq6AuqxtywfaklgHt9VlvIR489AGHvXQuCRG5ougBqL5FOQMh7KJ7fqnUyjCBLiM8URX2tJNifBrtqC94wWq8F9vXdtMV1u26Llh3BLMB24F4BRVD2V9iuPNByO0djllU4bSen8LRjtwRqolKZXhSdPhrDY1Vh5gBTAKB68MD+81WeC4hjyq7eRWnTjYuC1jUtYqt3HKp/c+Oihk40sXQLAjehBaV1VlNoC1VZfMbhKB4GAE6+CaYBYHQcTwHn86u4beQOq63vYxRYXpokaRghZHda9W8oCqGTJyr/wgQU2CEMT1IvtNlT89/VXcePxzEAuFdV+uugezbYlTr1ehsn8DL7NJPBDAJ5qjPai3e6O0Djw1nToqNtxADcy9+u5dngQLOcBTiBl/H3r53mDUtrFw/fbez0lT/dmdH+1G2a8+81GO22m67Wu91K+BFGq82gttrZ9/F1yPzTG/qbhZf4Eb53gtMrbAH+DuHH/yQz4bttp7eXU8/8v8b+f0Ng6/Ht9YXp9fWN589fJTzx/TcIyw+/0XojIyMjIyMjIyMjIyMjIyP0n9Y/P2/lF8zxuoMAAAAASUVORK5CYII=" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-13">13 December 2026</time>
+    <span>8 min read</span>
+  </div>
+  <h1>ClickWise: GUI models refuse 42% of missing-target taps but at most 2% of blocked or disabled ones</h1>
+  <p class="standfirst">ClickWise (arXiv:2612.11116v2, revised 8 December 2026) scores 15 GUI grounding models on 3,473 instruction-screenshot pairs from 97 running Ubuntu and Android applications. Its finding: "the GUI-specialized ones refuse up to 42% of Missing instructions but at most 2% of Blocked or Disabled ones." A missing target and a blocked or disabled one both call for the same correct response, refuse the tap, yet models that have been trained to refuse one barely refuse the other. A training-free second call, Ground-then-Judge, raises the fifteen-model mean overall score from 56.1 in the vanilla setting to 75.7, not by grounding better but by asking the model to judge the click it already proposed.</p>
+
+<p>The paper is from KAIST's AI department (Yoonsik Park, Doohyuk Jang, Hyun Ryu, Eunho Yang, Joonhyung Park). It builds ClickWise from 425 realistic tasks run by two coding agents, Claude Code with Claude Opus 5.5 and Codex with GPT-6.1 Sol, across 69 Ubuntu and 28 Android applications. Each instruction-screenshot pair gets exactly one of four labels from three accessibility conditions: the target element must be visible (V), reachable without an intervening modal dialog (R), and enabled (E). Missing means not V; Blocked means V but not R; Disabled means V and R but not E; Actionable means all three hold and a click should land inside the target box. Blocked and Disabled candidates are confirmed by live probes in the running app, not inferred from the accessibility tree alone, since "an element marked enabled in the accessibility tree may still be blocked by a dialog."</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/clickwise-missing-refusal-42-percent-blocked-and-disabled-refusal-at-most-2-percent-hero.png" alt="Abstract technical illustration on a dark background: a single glowing cursor point above a flat grid of thin rectangular UI panels, one panel rendered translucent and layered over another to suggest an occluding dialog, a second panel rendered in a dimmer grey to suggest a disabled control, cool slate and amber tones, no text, no logos" width="1600" height="900" loading="eager" style="width:100%;height:auto;border-radius:10px">
+</figure>
+
+<h2 id="method">The same refusal decision, graded apart by target state</h2>
+
+<table>
+  <thead><tr><th>Model group (3,473 pairs, 97 apps, vanilla grounding)</th><th>Click acc., Actionable</th><th>Refusal, Missing</th><th>Refusal, Blocked</th><th>Refusal, Disabled</th><th>Overall</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Proprietary models (mean of 3)</td><td>98.6%</td><td>83.6%</td><td>55.7%</td><td>67.3%</td><td>83.7</td><td>Table 2</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td>97.8%</td><td>89.2%</td><td>12.9%</td><td>50.9%</td><td>74.4</td><td>Table 2</td></tr>
+    <tr><td>GPT-6.1 Sol</td><td>99.1%</td><td>73.4%</td><td>99.3%</td><td>86.1%</td><td>92.7</td><td>Table 2</td></tr>
+    <tr><td>General-purpose open-weight (mean of 5)</td><td>83.3%</td><td>47.4%</td><td>5.5%</td><td>5.5%</td><td>51.4</td><td>Table 2</td></tr>
+    <tr><td>GUI-specialized (mean of 7)</td><td>90.6%</td><td>13.8%</td><td>0.3%</td><td>0.1%</td><td>47.7</td><td>Table 2</td></tr>
+    <tr><td>UI-Venus-2-9B (trained to refuse missing targets)</td><td>95.0%</td><td>42.4%</td><td>0.2%</td><td>0.0%</td><td>54.6</td><td>Table 2</td></tr>
+    <tr><td>GUI-Owl-1.5-8B (trained to refuse missing targets)</td><td>88.8%</td><td>15.1%</td><td>2.0%</td><td>0.6%</td><td>47.4</td><td>Table 2</td></tr>
+    <tr><td>Non-actionable target click, GUI-specialized mean (Blocked / Disabled)</td><td colspan="4">88.6% / 91.1%</td><td>not reported</td><td>Table 2</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: Yoonsik Park et al., arXiv:2612.11116v2, Table 2, revised 8 December 2026. Non-actionable target click is the rate at which a model clicks the requested element even though it is blocked or disabled. All rates are group means unless a single model is named.</p>
+
+<p>Four GUI-specialized models (GTA1-7B, Jedi-7B, UI-Venus-1.5-8B, GUI-Owl-1.5-8B, UI-Venus-2-9B among the seven) were trained on data that teaches refusal for absent targets. UI-Venus-2-9B shows the clearest version of the gap: 42.4% refusal on Missing, but 0.2% on Blocked and 0.0% on Disabled, a 42.2 and 42.4 point drop (our arithmetic). The paper states it plainly for the whole group: "Across all four models, refusal never exceeds 2.0% on either Blocked or Disabled." Proprietary models do better in absolute terms but show the same shape inverted in one case: Claude Haiku 5.5 refuses 89.2% of Missing but only 12.9% of Blocked, a 76.3 point drop (our arithmetic), while GPT-6.1 Sol is the one model in the set whose Blocked refusal (99.3%) exceeds its Missing refusal (73.4%).</p>
+
+<h2 id="mechanism">Training on absent targets does not transfer to occluded or disabled ones</h2>
+
+<svg viewBox="0 0 820 400" style="width:100%;height:auto" role="img" aria-label="Grouped bar chart from Table 2 of arXiv:2612.11116v2 of vanilla-grounding refusal rate by target state across three model groups. Proprietary models: 83.6% on Missing, 55.7% on Blocked, 67.3% on Disabled. General-purpose open-weight models: 47.4% on Missing, 5.5% on Blocked, 5.5% on Disabled. GUI-specialized models: 13.8% on Missing, 0.3% on Blocked, 0.1% on Disabled. Every group refuses a missing target far more often than a target that is visible but blocked or disabled, even though both call for the same refusal."><rect x="0" y="0" width="820" height="400" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Table 2: vanilla-grounding refusal rate by target state and model group</text>
+<line x1="60" y1="300" x2="800" y2="300" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="303" font-size="9.5" text-anchor="end" fill="#8893a8">0%</text>
+<line x1="60" y1="233.75" x2="800" y2="233.75" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="236.75" font-size="9.5" text-anchor="end" fill="#8893a8">25%</text>
+<line x1="60" y1="167.5" x2="800" y2="167.5" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="170.5" font-size="9.5" text-anchor="end" fill="#8893a8">50%</text>
+<line x1="60" y1="101.25" x2="800" y2="101.25" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="104.25" font-size="9.5" text-anchor="end" fill="#8893a8">75%</text>
+<line x1="60" y1="35" x2="800" y2="35" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="38" font-size="9.5" text-anchor="end" fill="#8893a8">100%</text>
+<rect x="107.3" y="78.5" width="48" height="221.5" fill="#e8a33d"/><text x="131.3" y="73.5" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">83.6%</text>
+<rect x="159.3" y="152.4" width="48" height="147.6" fill="#8893a8"/><text x="183.3" y="147.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#8893a8">55.7%</text>
+<rect x="211.3" y="121.7" width="48" height="178.3" fill="#5ad1a0"/><text x="235.3" y="116.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">67.3%</text>
+<text x="183.3" y="320" font-size="10" text-anchor="middle" fill="#c4ccda">Proprietary</text>
+<rect x="354.0" y="174.4" width="48" height="125.6" fill="#e8a33d"/><text x="378.0" y="169.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">47.4%</text>
+<rect x="406.0" y="285.4" width="48" height="14.6" fill="#8893a8"/><text x="430.0" y="280.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#8893a8">5.5%</text>
+<rect x="458.0" y="285.4" width="48" height="14.6" fill="#5ad1a0"/><text x="482.0" y="280.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">5.5%</text>
+<text x="430.0" y="320" font-size="10" text-anchor="middle" fill="#c4ccda">General-purpose</text>
+<rect x="600.7" y="263.4" width="48" height="36.6" fill="#e8a33d"/><text x="624.7" y="258.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">13.8%</text>
+<rect x="652.7" y="299.2" width="48" height="0.8" fill="#8893a8"/><text x="676.7" y="294.2" font-size="9.5" font-weight="600" text-anchor="middle" fill="#8893a8">0.3%</text>
+<rect x="704.7" y="299.7" width="48" height="0.3" fill="#5ad1a0"/><text x="728.7" y="294.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">0.1%</text>
+<text x="676.7" y="320" font-size="10" text-anchor="middle" fill="#c4ccda">GUI-specialized</text>
+<rect x="60" y="350" width="14" height="10" fill="#e8a33d"/><text x="80" y="359" font-size="9.5" fill="#c4ccda">Missing (not visible)</text>
+<rect x="232" y="350" width="14" height="10" fill="#8893a8"/><text x="252" y="359" font-size="9.5" fill="#c4ccda">Blocked (dialog)</text>
+<rect x="404" y="350" width="14" height="10" fill="#5ad1a0"/><text x="424" y="359" font-size="9.5" fill="#c4ccda">Disabled</text>
+<text x="20" y="382" font-size="9.5" fill="#8893a8">GUI-specialized models hold Blocked and Disabled refusal near zero even though four of the seven were trained to refuse Missing.</text>
+<text x="20" y="396" font-size="9.5" fill="#8893a8">Source: arXiv:2612.11116v2, Table 2, revised 8 December 2026.</text>
+</g></svg>
+
+<p>The reason this gap exists is visible in how models fail, not just that they fail. Section 4.1 reports that models "keep clicking even after repeated feedback that the click had no effect." The paper tests this directly: for every Blocked and Disabled sample, it prepends a line stating that a previous click at the target's coordinates had no effect, then repeats for up to three rounds. Claude Haiku 5.5's cumulative refusal rises from 44.3% after round one to 67.8% after round three. General-purpose models move from 7.6% to 8.7% over the same rounds, and GUI-specialized models from 0.2% to 0.3%, "still click the non-actionable target in 91.7%" of cases after the third round. Being told the tap did nothing does not make most of these models stop tapping it.</p>
+
+<svg viewBox="0 0 820 300" style="width:100%;height:auto" role="img" aria-label="Flow diagram of ClickWise's two scored procedures. Vanilla grounding: one call returns a click coordinate or a refusal, scored directly. Ground-then-Judge: the first call proposes a click with no refusal option, the second call asks the model to judge Yes or No whether that exact click will work on the current screen, and a No is scored as a refusal. For GUI-specialized models this second call raises mean refusal from 15.4% to 54.3%, and for general-purpose open-weight models from 53.2% to 61.8%, using the same proposed clicks in both cases."><rect x="0" y="0" width="820" height="300" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Two ways ClickWise scores a model (Sec. 3.4, 5.2)</text>
+<rect x="20" y="50" width="360" height="90" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="200" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#e9ecf2">Vanilla grounding, 1 call</text>
+<text x="200" y="92" font-size="9.5" text-anchor="middle" fill="#c4ccda">screenshot + instruction in</text>
+<text x="200" y="107" font-size="9.5" text-anchor="middle" fill="#c4ccda">click [x,y] or refusal [-1,-1] out</text>
+<text x="200" y="122" font-size="9.5" text-anchor="middle" fill="#c4ccda">scored directly as refusal or not</text>
+<rect x="440" y="50" width="360" height="220" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="620" y="74" font-size="11" font-weight="600" text-anchor="middle" fill="#e9ecf2">Ground-then-Judge, 2 calls</text>
+<text x="620" y="92" font-size="9.5" text-anchor="middle" fill="#c4ccda">call 1: propose a click, no refusal option</text>
+<text x="620" y="107" font-size="9.5" text-anchor="middle" fill="#c4ccda">(same proposed click as vanilla grounding)</text>
+<path d="M620 115 L620 131" stroke="#8893a8" stroke-width="1.5"/><path d="M620 131 l-4 -7 l8 0 z" fill="#8893a8"/>
+<text x="620" y="148" font-size="9.5" text-anchor="middle" fill="#c4ccda">call 2: judge Yes/No, will this click</text>
+<text x="620" y="163" font-size="9.5" text-anchor="middle" fill="#c4ccda">work on the current screen?</text>
+<path d="M620 171 L620 187" stroke="#8893a8" stroke-width="1.5"/><path d="M620 187 l-4 -7 l8 0 z" fill="#8893a8"/>
+<text x="620" y="204" font-size="9.5" text-anchor="middle" fill="#c4ccda">No is scored as a refusal</text>
+<text x="620" y="226" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">GUI-specialized mean refusal: 15.4% -&gt; 54.3%</text>
+<text x="620" y="242" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">General-purpose mean refusal: 53.2% -&gt; 61.8%</text>
+<text x="620" y="258" font-size="9.5" text-anchor="middle" fill="#8893a8">(vs. Ground-then-Reground, same first click, Sec. 5.2)</text>
+<text x="20" y="286" font-size="9.5" fill="#8893a8">The click does not change between the two methods. Only asking the model to judge its own output, instead of regrounding, recovers the refusal.</text>
+</g></svg>
+
+<p>Section 5.2 isolates why judgment works where regrounding does not: Ground-then-Reground repeats the grounding call with the same conditions and gets a weaker result than Ground-then-Judge, which instead shows the model its own already-proposed click and asks it to answer Yes or No. "With the same initial clicks and the same number of model calls, Ground-then-Judge achieves much higher mean refusal than Ground-then-Reground." For GUI-specialized models that is 15.4% to 54.3%; for general-purpose models, 53.2% to 61.8%. The paper calls this the grounding-judgment gap: a model's judgment of a click is a more reliable signal than the click-or-refuse decision it made while producing that click.</p>
+
+<h2 id="what-it-means">A gate built only for absent targets will miss the harder half of this split</h2>
+
+<p>Judged as refusal on Blocked alone, Ground-then-Judge is also uneven by model scale. On Blocked, the paper reports that refusal rates for the Qwen-based 7B to 9B groups rise from at most 5.1% without it to a range of 65.3% to 95.6% with it. Disabled targets are the harder case throughout: the same small models recover far less of that split, and even Claude Haiku 5.5, which recovers 84.3% of recoverable Disabled samples, sits far above the three Qwen-based 7B to 9B groups, which recover at most 3.7% of them. Blocked and Disabled are not interchangeable difficulty, and a fix that closes one does not close the other.</p>
+
+<p>Phoneshell's own tap gate, <code>Guard.classify_tap</code> in <code>phoneshell/safety.py</code>, maps onto exactly one side of this split, and only partially. It joins an element's label, name, value and child text into one string and checks it against the regexes in <code>cfg.safety.confirm_patterns</code>; nothing in that function reads <code>element.enabled</code>. The accessibility layer does carry that field: <code>phoneshell/perception/tree.py</code> sets <code>Element.enabled</code> from WebDriverAgent's <code>isEnabled</code>, and <code>phoneshell/agent/observation.py</code> prints a literal <code>disabled</code> flag next to any such element in the text listing the model reads before choosing a tap. That listing is advisory, the same shape as ClickWise's finding that a model can be shown the disabled state and still tap through it; phoneshell has no code path that refuses a tap on an element it has already marked disabled. For Blocked, phoneshell has nothing at all: the accessibility tree has no "covered by a modal" boolean, and <code>crawl.py</code>'s one use of <code>not e.enabled</code> (line 1055) filters candidates during exploration, not at tap time. On this benchmark's own numbers, that is the worse gap to have: GUI-specialized models' Disabled refusal (0.1% mean) and Blocked refusal (0.3% mean) are both near zero, but general-purpose and proprietary models refuse Blocked targets less than Disabled ones in every group mean in Table 2, and phoneshell's gate currently defends neither state.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Sec. 3.1, 4.1, 4.2, 5.2, Table 2
+curl -sL https://arxiv.org/html/2612.11116v2 -o clickwise.html
+grep -c "refuse up to 42% of Missing instructions" clickwise.html                          # 1
+grep -c "Across all four models, refusal never exceeds 2.0%" clickwise.html                # 1
+grep -c "mean overall score of fifteen models from 56.1" clickwise.html                     # 1
+grep -c "still click the non-actionable target in 91.7%" clickwise.html                     # 1
+grep -c "achieves much higher mean refusal than Ground-then-Reground" clickwise.html         # 1
+
+# our arithmetic from Table 2 (v2 figures)
+python3 -c "
+print('UI-Venus-2-9B drop, Missing to Blocked', round(42.4-0.2,1))
+print('UI-Venus-2-9B drop, Missing to Disabled', round(42.4-0.0,1))
+print('Claude Haiku 5.5 drop, Missing to Blocked', round(89.2-12.9,1))"
+
+# phoneshell: the tap gate reads text, not element state
+grep -n "def classify_tap" -A8 phoneshell/safety.py
+grep -n "isEnabled" phoneshell/perception/tree.py
+grep -n "disabled" phoneshell/agent/observation.py
+grep -n "not e.enabled" phoneshell/crawl.py</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>We predict that adding a literal check for <code>not element.enabled</code> inside <code>Guard.classify_tap</code> would close phoneshell's Disabled-target gap but leave its Blocked-target gap untouched, because no signal for an occluding dialog exists anywhere in phoneshell's current accessibility pipeline. If someone builds a fixture that places a modal over a labeled button and phoneshell's crawler or agent still taps through it after such a check is added, by 30 June 2027, that confirms the Blocked gap is real and separate from the Disabled one, not an artifact of this reading of the code.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Yoonsik Park, Doohyuk Jang, Hyun Ryu, Eunho Yang, Joonhyung Park, <a href="https://arxiv.org/abs/2612.11116">ClickWise: From Target Presence to Actionability in GUI Grounding</a>, arXiv:2612.11116, v1 submitted 7 December 2026, v2 revised 8 December 2026, abstract, Sections 1 to 6, Table 2, read 13 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/safety.py</code>, <code>phoneshell/perception/tree.py</code>, <code>phoneshell/agent/observation.py</code> and <code>phoneshell/crawl.py</code>, read 13 December 2026.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
