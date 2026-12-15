@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ColorGUI reaches 92.31% on MobileWorld by writing down what went wrong, not retraining - Blolabel</title>
+<meta name="description" content="ColorGUI (arXiv:2612.18323, 11 December 2026) scores 86.32% on the 117-task GUI-only split of MobileWorld on a 27B backbone, then 92.31% once failed tasks get a written standard operating procedure instead of more training. A separate internal set of 206 known failures moves from 40.78% to 45.63% the same way, with no change to model weights.">
+<link rel="canonical" href="https://blolabel.ai/blog/colorgui-92-31-percent-on-mobileworld-without-retraining/">
+<meta property="og:title" content="ColorGUI reaches 92.31% on MobileWorld by writing down what went wrong, not retraining - Blolabel">
+<meta property="og:description" content="ColorGUI scores 86.32% on MobileWorld's GUI-only split on a 27B backbone, then 92.31% once failed tasks get a written procedure instead of more training, with no change to model weights.">
+<meta property="og:url" content="https://blolabel.ai/blog/colorgui-92-31-percent-on-mobileworld-without-retraining/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/colorgui-92-31-percent-on-mobileworld-without-retraining-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ColorGUI reaches 92.31% on MobileWorld by writing down what went wrong, not retraining", "description": "ColorGUI (arXiv:2612.18323, 11 December 2026) scores 86.32% on the 117-task GUI-only split of MobileWorld on a 27B backbone, then 92.31% once failed tasks get a written standard operating procedure instead of more training. A separate internal set of 206 known failures moves from 40.78% to 45.63% the same way, with no change to model weights.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "url": "https://blolabel.ai/blog/colorgui-92-31-percent-on-mobileworld-without-retraining/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/colorgui-92-31-percent-on-mobileworld-without-retraining/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/colorgui-92-31-percent-on-mobileworld-without-retraining-hero.png", "citation": ["https://arxiv.org/abs/2612.18323", "https://arxiv.org/html/2612.18323v1", "https://github.com/MadeAgents/ColorGUI", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-14">14 December 2026</time>
+    <span>9 min read</span>
+  </div>
+  <h1>ColorGUI reaches 92.31% on MobileWorld by writing down what went wrong, not retraining</h1>
+  <p class="standfirst">ColorGUI (arXiv:2612.18323v1, posted 11 December 2026), a production mobile GUI agent from the team behind ColorAgent and MobileUse, scores 86.32% on the 117-task GUI-only split of MobileWorld on a 27B backbone, ahead of nine other compared systems. The same model then reaches 92.31% once a failed task gets a written standard operating procedure drafted from its own trace, no retraining involved. On a separate internal sample of 206 tasks already marked as failures, the same SOP pass moves success from 40.78% to 45.63%.</p>
+
+<p>The paper is a technical report from MadeAgents, posted 11 December 2026, the group that previously released ColorAgent (arXiv:2510.19386) and the mobile automation repository MobileUse. ColorGUI is built around a "Harness" that wraps the model: an Operator that plans and acts step by step, a Compressor that keeps screenshot memory short, and a knowledge-evolution layer that writes down standard operating procedures (SOPs) after a failure, without ever touching the model's weights. To keep training data aligned with what the agent actually meets in deployment, the team runs a "Harness-aware data flywheel" that collects real-device trajectories across more than 100 applications. Post-training combines offline RL on more than 150,000 samples with online RL on roughly 1,500 verifiable tasks, run partly on real applications and partly on what the paper calls trace-grounded mock apps, reconstructed from recorded human interaction traces rather than written from a product spec.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/colorgui-92-31-percent-on-mobileworld-without-retraining-hero.png" alt="Abstract technical illustration on a dark background: a looping thin glowing circuit path returns to a small bright node that briefly dims then brightens again without the surrounding structure changing shape, set against a faint grid of app-icon-sized rectangles, cool slate and blue tones with one amber accent, no text, no logos" width="1600" height="900" loading="eager" style="width:100%;height:auto;border-radius:10px">
+</figure>
+
+<h2 id="method">A 27B model beats nine other agents on MobileWorld, then beats itself by 6 points without changing weights</h2>
+
+<table>
+  <thead><tr><th>Model / Agent</th><th>Success rate (117 tasks)</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>ColorGUI + SOP</td><td>92.31%</td><td>Table 5</td></tr>
+    <tr><td>ColorGUI</td><td>86.32%</td><td>Table 5</td></tr>
+    <tr><td>Qwen-UI-Agent</td><td>82.10%</td><td>Table 5</td></tr>
+    <tr><td>seek-use</td><td>77.78%</td><td>Table 5</td></tr>
+    <tr><td>Kimi-K3</td><td>74.40%</td><td>Table 5</td></tr>
+    <tr><td>Wuying-Mobile-27B</td><td>73.50%</td><td>Table 5</td></tr>
+    <tr><td>Micar-GUI-Agent (Sonnet)</td><td>70.90%</td><td>Table 5</td></tr>
+    <tr><td>GPT-5.6-Sol</td><td>70.10%</td><td>Table 5</td></tr>
+    <tr><td>MagicGUI-Agent</td><td>66.70%</td><td>Table 5</td></tr>
+    <tr><td>KnowAct-GUIClaw</td><td>64.10%</td><td>Table 5</td></tr>
+    <tr><td>Seed-2.0-Pro</td><td>63.20%</td><td>Table 5</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: arXiv:2612.18323v1, Table 5, read 14 December 2026. MobileWorld's GUI-only split covers single-app and cross-app information-retrieval and state-changing tasks, up to 50 steps each. Baseline rows are taken from MobileWorld's official leaderboard.</p>
+
+<svg viewBox="0 0 820 382" style="width:100%;height:auto" role="img" aria-label="Bar chart of Table 5 from arXiv:2612.18323, success rate on the 117-task GUI-only split of MobileWorld. ColorGUI plus SOP 92.31%, ColorGUI 86.32%, Qwen-UI-Agent 82.10%, seek-use 77.78%, Kimi-K3 74.40%, Seed-2.0-Pro 63.20%, the lowest of the ten compared systems."><rect x="0" y="0" width="820" height="382" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Table 5, arXiv:2612.18323: success rate on MobileWorld GUI-only split (117 tasks)</text>
+<line x1="60" y1="280.0" x2="800" y2="280.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="283.0" font-size="9.5" text-anchor="end" fill="#8893a8">0%</text>
+<line x1="60" y1="234.0" x2="800" y2="234.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="237.0" font-size="9.5" text-anchor="end" fill="#8893a8">20%</text>
+<line x1="60" y1="188.0" x2="800" y2="188.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="191.0" font-size="9.5" text-anchor="end" fill="#8893a8">40%</text>
+<line x1="60" y1="142.0" x2="800" y2="142.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="145.0" font-size="9.5" text-anchor="end" fill="#8893a8">60%</text>
+<line x1="60" y1="96.0" x2="800" y2="96.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="99.0" font-size="9.5" text-anchor="end" fill="#8893a8">80%</text>
+<line x1="60" y1="50.0" x2="800" y2="50.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="53.0" font-size="9.5" text-anchor="end" fill="#8893a8">100%</text>
+<rect x="79.7" y="67.7" width="83.9" height="212.3" fill="#5ad1a0"/>
+<text x="121.7" y="62.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">92.31%</text>
+<text x="121.7" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">ColorGUI + SOP</text>
+<rect x="203.1" y="81.5" width="83.9" height="198.5" fill="#e8a33d"/>
+<text x="245.0" y="76.5" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">86.32%</text>
+<text x="245.0" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">ColorGUI</text>
+<rect x="326.4" y="91.2" width="83.9" height="188.8" fill="#e8a33d"/>
+<text x="368.3" y="86.2" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">82.1%</text>
+<text x="368.3" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Qwen-UI-Agent</text>
+<rect x="449.7" y="101.1" width="83.9" height="178.9" fill="#e8a33d"/>
+<text x="491.7" y="96.1" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">77.78%</text>
+<text x="491.7" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">seek-use</text>
+<rect x="573.1" y="108.9" width="83.9" height="171.1" fill="#e8a33d"/>
+<text x="615.0" y="103.9" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">74.4%</text>
+<text x="615.0" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Kimi-K3</text>
+<rect x="696.4" y="134.6" width="83.9" height="145.4" fill="#e8a33d"/>
+<text x="738.3" y="129.6" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">63.2%</text>
+<text x="738.3" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Seed-2.0-Pro</text>
+<text x="20" y="362" font-size="9.5" fill="#8893a8">ColorGUI+SOP adds a written procedure to known failures, without retraining the model.</text>
+<text x="20" y="377" font-size="9.5" fill="#8893a8">Source: arXiv:2612.18323v1, Table 5, read 14 December 2026.</text>
+</g></svg>
+
+<p>On ColorGUI's own 1,000-task internal benchmark, spanning more than 80 applications, the 27B variant reaches a 76.7% success rate, with a completion score of 0.880 and an efficiency score of 0.784, ahead of every other evaluated model including larger proprietary ones. A 4B variant, ColorGUI-4B, reaches 60.8%, ahead of a bare Qwen3.8-27B baseline run under the same Harness, which the authors read as evidence that the Harness itself, not just model scale, is carrying weight. Two training iterations show the same pattern inside ColorGUI itself: offline RL alone moves the internal benchmark from 70.10% to 74.50% between iterations, and adding online RL on top adds another 0.80 to 2.20 points each time (70.10% to 70.90%, then 74.50% to 76.70%).</p>
+
+<h2 id="mechanism">A judge model flags the failure, a second model writes the fix, the weights never move</h2>
+
+<p>To test knowledge evolution on its own terms, the authors pulled 1,000 internal-benchmark trajectories from the second-iteration offline-RL checkpoint, used GPT-5.5 as an outcome-reward model to flag 206 of them as likely failures, then had DeepSeek-4.1-Pro draft a candidate SOP for each from the failed trace. Every one of the 206 tasks was re-run twice, once with the SOP and once without, under human scoring. Without the SOP, 84 of 206 succeeded (40.78%); with it, 94 succeeded (45.63%), a gain of 4.85 percentage points with the same checkpoint both times. On MobileWorld itself, the same technique (Claude Opus 5.5 as judge instead of GPT-5.5) lifts ColorGUI from 86.32% to 92.31% on the 117-task split.</p>
+
+<svg viewBox="0 0 820 324" style="width:100%;height:auto" role="img" aria-label="Flow diagram of ColorGUI's failure-driven knowledge evolution loop from arXiv:2612.18323. The Operator acts in a real app or trace-grounded mock app. A judge model flags likely failures. DeepSeek-4.1-Pro drafts a candidate standard operating procedure from the failed trace. The task is re-run with and without it. An accepted SOP joins a library consulted on the next matching task, without updating ColorGUI's own weights, raising MobileWorld success from 86.32 percent to 92.31 percent and the internal failure set from 40.78 percent to 45.63 percent."><rect x="0" y="0" width="820" height="324" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">ColorGUI's failure-driven knowledge evolution loop (arXiv:2612.18323, Sections 2.3.2 and 7.4)</text>
+<rect x="20.0" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="141.3" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">1. Operator acts</text>
+<text x="141.3" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">real app or trace-</text>
+<text x="141.3" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">grounded mock app,</text>
+<text x="141.3" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">under the Harness</text>
+<rect x="288.7" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">2. Judge flags failure</text>
+<text x="410.0" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">GPT-5.5 (internal) or</text>
+<text x="410.0" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Claude Opus 5.5</text>
+<text x="410.0" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">(MobileWorld) as ORM</text>
+<rect x="557.4" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="678.8" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">3. Draft an SOP</text>
+<text x="678.8" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">DeepSeek-4.1-Pro writes</text>
+<text x="678.8" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">a procedure from the</text>
+<text x="678.8" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">failed trace</text>
+<rect x="20.0" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="141.3" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">4. Re-run the task</text>
+<text x="141.3" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">same task, with and</text>
+<text x="141.3" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">without the SOP,</text>
+<text x="141.3" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">human-scored</text>
+<rect x="288.7" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">5. Library updated</text>
+<text x="410.0" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">accepted SOPs join a</text>
+<text x="410.0" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">library keyed to task</text>
+<text x="410.0" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">intent and app</text>
+<rect x="557.4" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="678.8" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">6. No weight update</text>
+<text x="678.8" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">86.32% to 92.31% on</text>
+<text x="678.8" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">MobileWorld; 40.78% to</text>
+<text x="678.8" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">45.63% on 206 failures</text>
+<path d="M262.7 88.0 L286.7 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 88.0 L555.4 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M262.7 202.0 L286.7 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 202.0 L555.4 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<text x="20" y="284" font-size="9.5" fill="#8893a8">Step 6 is what the paper's SOP pass changes: the same 27B model, the same weights, a written note from a worse run.</text>
+<text x="20" y="299" font-size="9.5" fill="#8893a8">Source: arXiv:2612.18323v1, Sections 2.3.2 and 7.4, Table 4, read 14 December 2026.</text>
+</g></svg>
+
+<p>The authors are candid about the judging step: "automated judgments are not always accurate and long-horizon GUI task outcomes vary across runs," which is why they treat the 206-task set as noisy at the individual level and lean on the aggregate 84-versus-94 count rather than any single case. The gain is also not free: asynchronous dual-screenshot memory compression, the mechanism that lets the Compressor use two frames of visual evidence instead of one when judging whether an action worked, adds latency that the paper measures separately (28.4% to 50.2% lower than the fully synchronous version, but still above single-screenshot compression at every concurrency level they tested, from 1.32 to 4.81 extra seconds per step at 8 concurrent users).</p>
+
+<h2 id="what-it-means">Real devices are authentic and hard to verify; ColorGUI trains on a third option instead</h2>
+
+<table>
+  <thead><tr><th>Environment paradigm</th><th>State access and reset</th><th>Verification</th><th>Implication for training</th></tr></thead>
+  <tbody>
+    <tr><td>PRD-driven APKs</td><td>Partial state; app restart in seconds</td><td>Hand-written task scripts</td><td>High engineering cost per added task</td></tr>
+    <tr><td>Static page graphs</td><td>Routing only; fast pointer reset</td><td>Path or node matching</td><td>Cannot represent dynamic input or persistent state</td></tr>
+    <tr><td>Commercial apps (real device)</td><td>Unobservable backend; slow, fragile reset</td><td>Visual evaluation or semantic matching</td><td>Authentic interactions, limited controllability</td></tr>
+    <tr><td>Trace-grounded mock apps (ColorGUI's choice)</td><td>Decoupled persistent state; reproducible reset</td><td>Programmatic state checks plus semantic matching</td><td>Reproducible execution, automated outcome verification</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: arXiv:2612.18323v1, Table 7 (Appendix A.1), read 14 December 2026.</p>
+
+<p>ColorGUI's own comparison table puts real commercial apps on real devices in the same row as the problem it is trying to solve: authentic, but with a backend the agent cannot observe and a reset that is slow and fragile, so the only available checks are visual review or matching an answer string. Its fix is to layer recorded human traces into apps the team reconstructs with persistent, decoupled state, trading some realism for a reset that is fast and a check that is programmatic. phoneshell sits in the row ColorGUI is trying to avoid, on purpose: it drives one physical iPhone 17 Pro Max and grades each of its 58 scored public tasks from device state after a single run (<code>site/results.json</code>, commit 6d5e76d), with no reset-and-replay loop and no training signal to feed back, because its job is evaluation, not building a 1,500-task online-RL curriculum. The tension ColorGUI names, that real devices resist the reproducible reset a training loop wants, is exactly why phoneshell's thesis is to never attempt that loop and instead read the one state a real device actually gives you.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Sections 2.3.2, 7.4, 7.5, Tables 4, 5, 7
+curl -sL https://arxiv.org/html/2612.18323v1 -o colorgui.html
+tr '\n' ' ' &lt; colorgui.html &gt; colorgui.oneline.html
+grep -o "collects real-device trajectories across more than 100 applications" colorgui.oneline.html
+grep -o "achieves a success rate of 86.32%" colorgui.oneline.html
+grep -o "increases the success rate from 40.78% to 45.63%" colorgui.oneline.html
+grep -o "success rate further increases from 86.32% to 92.31%" colorgui.oneline.html
+
+# the open model and harness
+git clone --depth 1 https://github.com/MadeAgents/ColorGUI
+git clone --depth 1 https://github.com/MadeAgents/mobile-use
+
+# phoneshell: single-run device-state grading, no reset-and-replay loop
+grep -n "board\|runs" -m4 site/results.json
+python3 -c "
+import json
+d = json.load(open('site/results.json'))
+print(sorted(d['board'].items(), key=lambda x: -x[1]['pass_rate'])[:3])
+"</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>The internal-benchmark gain from SOPs (4.85 points on 206 pre-selected failures) is smaller than the MobileWorld gain (5.99 points on the full 117-task split), and both come from a single checkpoint tested once, not a pre-registered multi-run study. We predict that if MadeAgents or an independent group reruns the same SOP pass on MobileWorld's full task set after the benchmark adds a second, held-out split (the kind of move AndroidWorld and OSWorld have both made as their first splits saturated), the SOP gain on the new split will fall below 4 percentage points, because a library built from one split's failure patterns should transfer less cleanly to tasks it was never shown. If a later ColorGUI release reports a gain at or above 6 points on a genuinely new split by 30 June 2027, that would mean the SOP mechanism generalizes past the benchmark it was tuned against, not just within it.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>MadeAgents team, <a href="https://arxiv.org/abs/2612.18323">ColorGUI Technical Report</a>, arXiv:2612.18323v1, posted 11 December 2026, abstract, Sections 1 to 8 and Appendices A to C, Tables 1 to 7, read 14 December 2026.</li>
+      <li>MadeAgents, <a href="https://github.com/MadeAgents/ColorGUI">ColorGUI</a> and <a href="https://github.com/MadeAgents/mobile-use">mobile-use</a> repositories, read 14 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>site/results.json</code> at commit 6d5e76d, read 14 December 2026.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
