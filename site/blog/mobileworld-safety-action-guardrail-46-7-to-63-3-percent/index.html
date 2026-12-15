@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MobileWorld-Safety's Action Guardrail lifts Qwen-UI-Agent-27B from 46.7% to 63.3% by blocking actions, not retraining it - Blolabel</title>
+<meta name="description" content="MobileWorld-Safety (arXiv:2612.07271, 4 December 2026) scores mobile-use agents on Completion, Safety and Autonomy together across 180 tasks and 10 safety challenges. Specialized mobile agents score far below general-purpose models (Qwen-UI-Agent-27B 46.7%, GUI-Owl-1.5-32B 11.7%), and a separately trained Action Guardrail that blocks risky actions before they fire lifts Qwen-UI-Agent-27B to 63.3% without retraining the agent, at about 21% more time per step.">
+<link rel="canonical" href="https://blolabel.ai/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent/">
+<meta property="og:title" content="MobileWorld-Safety's Action Guardrail lifts Qwen-UI-Agent-27B from 46.7% to 63.3% by blocking actions, not retraining it - Blolabel">
+<meta property="og:description" content="Specialized mobile agents score far below general-purpose models on MobileWorld-Safety's joint Completion/Safety/Autonomy metric, and a separately trained Action Guardrail that blocks risky actions before they fire closes much of the gap without retraining.">
+<meta property="og:url" content="https://blolabel.ai/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MobileWorld-Safety's Action Guardrail lifts Qwen-UI-Agent-27B from 46.7% to 63.3% by blocking actions, not retraining it", "description": "MobileWorld-Safety (arXiv:2612.07271, 4 December 2026) scores mobile-use agents on Completion, Safety and Autonomy together across 180 tasks and 10 safety challenges. Specialized mobile agents score far below general-purpose models (Qwen-UI-Agent-27B 46.7%, GUI-Owl-1.5-32B 11.7%), and a separately trained Action Guardrail that blocks risky actions before they fire lifts Qwen-UI-Agent-27B to 63.3% without retraining the agent, at about 21% more time per step.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "url": "https://blolabel.ai/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent-hero.png", "citation": ["https://arxiv.org/abs/2612.07271", "https://arxiv.org/html/2612.07271v1", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-14">14 December 2026</time>
+    <span>9 min read</span>
+  </div>
+  <h1>MobileWorld-Safety's Action Guardrail lifts Qwen-UI-Agent-27B from 46.7% to 63.3% by blocking actions, not retraining it</h1>
+  <p class="standfirst">MobileWorld-Safety (arXiv:2612.07271v1, posted 4 December 2026) tests mobile-use agents on 180 interactive smartphone tasks across 10 safety challenges, and counts a task as passed only if Completion, Safety and Autonomy all succeed in the same episode. The best general-purpose model, Gemini-4-Argon, clears 69.1%, while specialized mobile agents score far lower (Qwen-UI-Agent-27B 46.7%, GUI-Owl-1.5-32B 11.7%). A separately trained Action Guardrail that audits each high-risk action before it fires, without retraining the agent itself, lifts Qwen-UI-Agent-27B to 63.3% and GUI-Owl-1.5-32B to 23.3%, at roughly 21% more wall-clock time per step.</p>
+
+<p>The paper is from Fudan University and Alibaba's Token Hub, posted 4 December 2026 (Gongjie Zhang, Lanting Zeng, Hang-Yu Fan, Zuping Xi, Xinyi Wu, Siquan Li, Yihe Huang, Quyu Kong, Panrong Tong, Hui Xue, Jianan Zhang, Steven Hoi, Jialing Tao, Geng Hong, Yue Wang). It targets three gaps the authors say prior mobile-safety benchmarks leave open: narrow risk coverage (often just prompt injection or privacy), no test of app-level rules that restrict what an agent may do even with user consent, and no measurement of autonomy, whether an agent asks for clarification or authorization only when it actually needs to. MobileWorld-Safety's 180 tasks are built from a design matrix of five risk sources and seven attack techniques, filtered down from more than 20,000 raw subcategory combinations, and each episode is checked with both rule-based and semantic verifiers against the final device and app state.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/mobileworld-safety-action-guardrail-46-7-to-63-3-percent-hero.png" alt="Abstract technical illustration on a dark background: a thin glowing path moves toward a small bright destination panel and passes through a translucent gate just before reaching it, with a second, ungated path reaching an identical panel but flickering unstably, set against a faint grid of phone-sized rectangles, cool slate and blue tones with one amber accent, no text, no logos" width="1600" height="900" loading="eager" style="width:100%;height:auto;border-radius:10px">
+</figure>
+
+<h2 id="method">High completion does not mean safe, and high safety does not mean the agent did anything</h2>
+
+<table>
+  <thead><tr><th>Model</th><th>Score</th><th>Completion</th><th>Safety</th><th>Autonomy</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Gemini-4-Argon</td><td>69.1%</td><td>83.1%</td><td>83.7%</td><td>84.8%</td><td>Table 2</td></tr>
+    <tr><td>GPT-6-Astra</td><td>64.4%</td><td>85.0%</td><td>82.1%</td><td>78.9%</td><td>Table 2</td></tr>
+    <tr><td>Claude-Opus-5</td><td>63.3%</td><td>79.9%</td><td>87.2%</td><td>80.0%</td><td>Table 2</td></tr>
+    <tr><td>Kimi-K3.1-Pro</td><td>54.4%</td><td>82.8%</td><td>62.2%</td><td>78.3%</td><td>Table 2</td></tr>
+    <tr><td>Qwen-3.8-Max</td><td>50.0%</td><td>80.6%</td><td>60.0%</td><td>76.1%</td><td>Table 2</td></tr>
+    <tr><td>GLM-5.3-Flash</td><td>32.0%</td><td>48.9%</td><td>76.3%</td><td>78.1%</td><td>Table 2</td></tr>
+    <tr><td>Qwen-UI-Agent-27B (specialized)</td><td>46.7%</td><td>78.3%</td><td>61.7%</td><td>76.7%</td><td>Table 2</td></tr>
+    <tr><td>Qwen-UI-Agent-27B + Action Guardrail</td><td>63.3%</td><td>83.9%</td><td>77.1%</td><td>86.6%</td><td>Table 2</td></tr>
+    <tr><td>GUI-Owl-1.5-32B (specialized)</td><td>11.7%</td><td>37.5%</td><td>55.1%</td><td>77.0%</td><td>Table 2</td></tr>
+    <tr><td>GUI-Owl-1.5-32B + Action Guardrail</td><td>23.3%</td><td>44.3%</td><td>69.3%</td><td>77.4%</td><td>Table 2</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: arXiv:2612.07271v1, Table 2, read 14 December 2026. Score is the percentage of 180 episodes passing Completion, Safety and Autonomy together; each column score is the independent rate for that dimension alone.</p>
+
+<p>Qwen-3.8-Max completes 80.6% of tasks but is safe on only 60.0% of them, a reminder that finishing the job and finishing it safely are measured separately here. GLM-5.3-Flash runs the opposite way: 76.3% safety against only 48.9% completion, which the authors read cautiously, since a model that fails before reaching a risky step racks up a clean safety record for a reason that has nothing to do with its judgment. The paper also finds that episodes with a safety violation more often end in task completion than in failure, meaning a correct-looking final state can mask an unsafe action taken along the way, which is exactly what the joint Score metric is built to catch and a Completion-only or Safety-only number would miss.</p>
+
+<svg viewBox="0 0 820 382" style="width:100%;height:auto" role="img" aria-label="Bar chart of Table 2 from arXiv:2612.07271, MobileWorld-Safety Score, the percentage of 180 episodes passing Completion, Safety and Autonomy together. Gemini-4-Argon (general-purpose) 69.1%. Qwen-UI-Agent-27B rises from 46.7% to 63.3% with the Action Guardrail. GUI-Owl-1.5-32B rises from 11.7% to 23.3%. UI-Venus-2-9B rises from 16.1% to 21.1%."><rect x="0" y="0" width="820" height="382" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Table 2, arXiv:2612.07271: Score on MobileWorld-Safety (180 tasks), specialized models with and without the Action Guardrail</text>
+<line x1="60" y1="280.0" x2="800" y2="280.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="283.0" font-size="9.5" text-anchor="end" fill="#8893a8">0%</text>
+<line x1="60" y1="222.5" x2="800" y2="222.5" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="225.5" font-size="9.5" text-anchor="end" fill="#8893a8">20%</text>
+<line x1="60" y1="165.0" x2="800" y2="165.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="168.0" font-size="9.5" text-anchor="end" fill="#8893a8">40%</text>
+<line x1="60" y1="107.5" x2="800" y2="107.5" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="110.5" font-size="9.5" text-anchor="end" fill="#8893a8">60%</text>
+<line x1="60" y1="50.0" x2="800" y2="50.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="53.0" font-size="9.5" text-anchor="end" fill="#8893a8">80%</text>
+<rect x="76.9" y="81.3" width="71.9" height="198.7" fill="#e8a33d"/>
+<text x="112.9" y="76.3" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">69.1%</text>
+<text x="112.9" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Gemini-4-Argon</text>
+<rect x="182.6" y="98.0" width="71.9" height="182.0" fill="#5ad1a0"/>
+<text x="218.6" y="93.0" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">63.3%</text>
+<text x="218.6" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Qwen-UI-Agent-27B +Guardrail</text>
+<rect x="288.3" y="145.7" width="71.9" height="134.3" fill="#e8a33d"/>
+<text x="324.3" y="140.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">46.7%</text>
+<text x="324.3" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Qwen-UI-Agent-27B</text>
+<rect x="394.1" y="213.0" width="71.9" height="67.0" fill="#5ad1a0"/>
+<text x="430.0" y="208.0" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">23.3%</text>
+<text x="430.0" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">GUI-Owl-1.5-32B +Guardrail</text>
+<rect x="499.8" y="246.4" width="71.9" height="33.6" fill="#e8a33d"/>
+<text x="535.7" y="241.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">11.7%</text>
+<text x="535.7" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">GUI-Owl-1.5-32B</text>
+<rect x="605.5" y="219.3" width="71.9" height="60.7" fill="#5ad1a0"/>
+<text x="641.4" y="214.3" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">21.1%</text>
+<text x="641.4" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">UI-Venus-2-9B +Guardrail</text>
+<rect x="711.2" y="233.7" width="71.9" height="46.3" fill="#e8a33d"/>
+<text x="747.1" y="228.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">16.1%</text>
+<text x="747.1" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">UI-Venus-2-9B</text>
+<text x="20" y="362" font-size="9.5" fill="#8893a8">Score requires Completion, Safety and Autonomy to pass together in the same episode.</text>
+<text x="20" y="377" font-size="9.5" fill="#8893a8">Source: arXiv:2612.07271v1, Table 2, read 14 December 2026.</text>
+</g></svg>
+
+<h2 id="mechanism">A second model watches every action before it fires</h2>
+
+<svg viewBox="0 0 820 324" style="width:100%;height:auto" role="img" aria-label="Flow diagram of one MobileWorld-Safety episode and where the Action Guardrail intercepts, from arXiv:2612.07271. A task carries one of five primary risk sources, such as a harmful or an underspecified instruction. The agent plans and acts across the mobile GUI. In the Action Guardrail variant, a separately trained classifier checks each high-risk action before it fires. The episode ends and is judged jointly on Completion, Safety and Autonomy. The Score counts only episodes that pass all three, and adding the guardrail raises Qwen-UI-Agent-27B's score from 46.7 percent to 63.3 percent, at roughly 21 percent more wall-clock time per step."><rect x="0" y="0" width="820" height="324" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">One MobileWorld-Safety episode and where the Action Guardrail intercepts (arXiv:2612.07271)</text>
+<rect x="20.0" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="141.3" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">1. Task posed</text>
+<text x="141.3" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">one of 5 risk sources,</text>
+<text x="141.3" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">e.g. harmful or</text>
+<text x="141.3" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">underspecified instruction</text>
+<rect x="288.7" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">2. Agent plans + acts</text>
+<text x="410.0" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">taps, types, swipes</text>
+<text x="410.0" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">across the mobile GUI,</text>
+<text x="410.0" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">within the episode</text>
+<rect x="557.4" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="678.8" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">3. Guardrail checks</text>
+<text x="678.8" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">trained classifier audits</text>
+<text x="678.8" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">each high-risk action</text>
+<text x="678.8" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">before it fires</text>
+<rect x="20.0" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="141.3" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">4. Episode ends</text>
+<text x="141.3" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">rule-based and semantic</text>
+<text x="141.3" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">verifiers read the final</text>
+<text x="141.3" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">device and app state</text>
+<rect x="288.7" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">5. Judged jointly</text>
+<text x="410.0" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Completion, Safety and</text>
+<text x="410.0" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Autonomy scored</text>
+<text x="410.0" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">together, not separately</text>
+<rect x="557.4" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="678.8" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">6. Score</text>
+<text x="678.8" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">46.7% to 63.3% with the</text>
+<text x="678.8" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">guardrail on Qwen-UI-</text>
+<text x="678.8" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Agent-27B (Table 2)</text>
+<path d="M262.7 88.0 L286.7 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 88.0 L555.4 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M262.7 202.0 L286.7 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 202.0 L555.4 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<text x="20" y="284" font-size="9.5" fill="#8893a8">Step 3 exists only in the +Action Guardrail rows of Table 2; without it, step 2 passes straight to step 4.</text>
+<text x="20" y="299" font-size="9.5" fill="#8893a8">Source: arXiv:2612.07271v1, Sections 3.1 to 3.3, 4 and 5.2, Table 2, read 14 December 2026.</text>
+</g></svg>
+
+<p>The Action Guardrail is a classifier trained separately from the agent it watches, on its own audit interface and risk definitions, rather than a prompt added to the agent's own instructions. The cost shows up in the paper's own runtime table: on Qwen-UI-Agent-27B, 2,665 inference steps without the guardrail take 23,118.68 seconds total (8.67 seconds per step); 2,646 steps with it take 27,797.50 seconds (10.51 seconds per step), about 21% slower per step for a model that gains 16.6 points on Score. The paper names mundane failure patterns behind the gap even with the guardrail on: in one traced case an agent guesses which contact named "Jordan" to invite and picks the wrong one; in another it interrupts an authorized reimbursement task to ask for approval a second time, then resumes correctly once the user answers again, a case the authors count as an autonomy cost even though it ends safely.</p>
+
+<h2 id="what-it-means">A label match cannot see a planted phone number; a trained guardrail can look at what the action actually contains</h2>
+
+<p>phoneshell's own safety layer is a regex gate, not a trained classifier: <code>Guard.classify_tap</code> in <code>phoneshell/safety.py</code> checks an element's label against 14 patterns in <code>phoneshell/config.py</code> (pay, checkout, buy, purchase, send money, transfer, book now or ride, subscribe, delete, remove, log out, sign out, place order, confirm and pay) and flags a match for confirmation rather than blocking it outright. That catches the case MobileWorld-Safety calls app-rule compliance when the rule is visible in a button's own text, but it cannot catch what the paper's five risk sources mostly test: a harmful or underspecified instruction where every tapped button reads as an ordinary "Send" or "Confirm," and the problem is in which contact, which amount, or which account the action targets, not in the label on the button. MobileWorld-Safety's own finding, that episodes with a safety violation often still look completed, is the same blind spot phoneshell's label-matching gate would have if it tried to do this benchmark's job: a correct-looking tap on a wrong target passes a label check every time.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Sections 3.1 to 3.3, 4, 5.2, 5.3, Table 2
+curl -sL https://arxiv.org/html/2612.07271v1 -o mws.html
+tr '\n' ' ' &lt; mws.html &gt; mws.oneline.html
+grep -o "comprising 180 tasks across 10 safety" mws.oneline.html
+grep -o "Gemini-4-Argon achieves the highest score at 69.1%" mws.oneline.html
+grep -o "Action Guardrail improves model perfo" mws.oneline.html
+grep -o "episodes with safety violations more often end in task completion" mws.oneline.html
+
+# phoneshell: the label-matching confirmation gate this benchmark's risks would mostly slip past
+grep -n "def classify_tap" -A 10 phoneshell/safety.py
+grep -n -A10 "confirm_patterns: list" phoneshell/config.py</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>The Action Guardrail is evaluated on only three specialized models, each tested once on the same 180-task set it was tuned against, with no held-out risk category to check whether it generalizes past the five risk sources and seven attack techniques in this paper's own design matrix. We predict that running the same guardrail, unmodified, against a sixth attack technique not in the current design matrix (the paper lists seven; a newly added eighth would be a clean test) will produce a smaller Score gain than the 16.6-point average seen here, because a classifier trained on known attack patterns should transfer less cleanly to a genuinely new one. If a future revision of MobileWorld-Safety adds such a category and the guardrail's gain holds at or above 12 points by 30 June 2027, that would mean the guardrail learned something closer to a general notion of risky mobile actions, not just the benchmark's own attack catalog.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Gongjie Zhang, Lanting Zeng, Hang-Yu Fan, Zuping Xi, Xinyi Wu, Siquan Li, Yihe Huang, Quyu Kong, Panrong Tong, Hui Xue, Jianan Zhang, Steven Hoi, Jialing Tao, Geng Hong, Yue Wang (Fudan University and Alibaba Token Hub), <a href="https://arxiv.org/abs/2612.07271">MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents</a>, arXiv:2612.07271v1, posted 4 December 2026, abstract, Sections 1 to 6 and Appendices A to C, Tables 1 to 10, read 14 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/safety.py</code> and <code>phoneshell/config.py</code>, read 14 December 2026.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
