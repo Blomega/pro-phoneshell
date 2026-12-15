@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 4B vision-only grounder ties Claude Opus 4.6 on iOSWorld with zero accessibility trees - Blolabel</title>
+<meta name="description" content="Manina-4B-HD-1.0 (arXiv:2612.00985, 1 December 2026), a 4-billion-parameter single-pass grounding model, cuts mobile icon localization errors 36.4% over its own Qwen3.5-4B base at an identical 1,280-token budget. Paired with the older gpt-4o-2024-11-20 as planner, it reaches 26.3% full-task pass on iOSWorld's 133 tasks under strict Vision-Only observation, tying Claude Opus 4.6 and beating GPT-5.4, with zero XML accessibility trees.">
+<link rel="canonical" href="https://blolabel.ai/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld/">
+<meta property="og:title" content="A 4B vision-only grounder ties Claude Opus 4.6 on iOSWorld with zero accessibility trees - Blolabel">
+<meta property="og:description" content="Manina-4B-HD-1.0 cuts mobile icon localization errors 36.4% over its own base model at the same token budget, and paired with an older GPT-4o planner, ties Claude Opus 4.6 on iOSWorld with zero accessibility trees.">
+<meta property="og:url" content="https://blolabel.ai/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A 4B vision-only grounder ties Claude Opus 4.6 on iOSWorld with zero accessibility trees", "description": "Manina-4B-HD-1.0 (arXiv:2612.00985, 1 December 2026), a 4-billion-parameter single-pass grounding model, cuts mobile icon localization errors 36.4% over its own Qwen3.5-4B base at an identical 1,280-token budget. Paired with the older gpt-4o-2024-11-20 as planner, it reaches 26.3% full-task pass on iOSWorld's 133 tasks under strict Vision-Only observation, tying Claude Opus 4.6 and beating GPT-5.4, with zero XML accessibility trees.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "url": "https://blolabel.ai/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld-hero.png", "citation": ["https://arxiv.org/abs/2612.00985", "https://arxiv.org/html/2612.00985v1", "https://arxiv.org/abs/2606.09764", "https://huggingface.co/manina-ai/Manina-4B-HD-1.0", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAABOCAMAAAD4iTj8AAAAilBMVEVMaXFiXmJhXmEVieRkYGRiXmJiXmJEaZJiX2IWjehNaIJhXmEUjOcVjOdgXWBjX2MWjecUjOZiXmJiXmIUi+UVjehUoN7w9/33+/7q9Pzg7/p8gIlkYGQXjuj///9oZGgWk/JmY2YVjullYWUJh+dtaG0olumr1/dSq+7T6vo6n+tntfCMx/N7vvJEi25LAAAAHHRSTlMAakku/HusA/z7Eo+hwDL30nXizUnjHfvKolE8aPCOgAAAAAlwSFlzAAALEgAACxIB0t1+/AAAB35JREFUeJztmn1zsjoThwMCCaCg4EvbASFA1bZ3v//XO7MJeQFBwJ55nnNP85v+oSYB9mJ3k2yKkJGRkZGRkZGRkZGRkZGRkZGRkdHPhZXQ7xPuGH2P4Gk4P8L6P3slGCOEV7vderNZr3f7I/yEfpEwQqvd1i+FDpt90PWCwBKyF147kiOjxc8VzborvtdI++gV0Grtl2XuC1Vledhh5QQY2e8F17u3yASMQjnSXehVGFnaXReOxUvug3c+WJ9LMQbblbwpRnYdO6CYLgZA25HFEwAKddfxscdVX0eIaPnw6ueR2xw3ZaVZLxiU/k7cFSObkgzkFIsBFE478hkAYuw4AIzWld/TYbvetw6M0Ur69XZ4/GpbCvOrBiQQ5KUgMAeACjM95voAxoJxKH5nAyh7r6+qyrLacAcGAK095RAAjI7K/uZy+/q6fVYtAt8XBKYB6I89wwPu0tTQtZ4GkEMMl/4exkwBQHijhv85nUEfN+kELYFJABjhyA09L7QxQpEtFPQAoMCCTlakJVhucWDDcM9zoU363dMAcnj2A5/NHwLojL6ehb6ED1Q+c6QpABjZqUMhXdM0QuG7Q5lY3tcB2AnvFHuRPsUg24spaykojVMLuP0YQO6Xa3gxDwFgtJfpr/mW9p9Pl0oM2szwAIzcmhLiOA4hNI7CIiYgh3YAvFu2Q6ET62WpBBt4tMjYcN5WJHbrd0sB+FwiFRyC6RDQAuBDATh/d4PgMQAwkvDmLCM09age9QIAqcOklr1I0RLAKErUaDaM1DVLF8sBlEzSBao9ZJcHADDaqwT4qdl/vioA26kQYI3KAuKIL10AGXEcrReJWRSA/e2llYjD8CwHsGbypfvuJgEoB2huOoAPLZIYxocekN6ZMASgZ2R7IZwWyi3kpwzwLAewZ9j2/kwA0NbCyvPmSwcgkwBPJY8AqDb++p0HACDO5eestVFaXVMVImDxYgAVvCssX+sMADuVAUYBQCp5DMBTNlBKVUDfASAFLSQsUoRglPQeSB7KlQiBCHnGAxAKtjyz+9VqCsB6GgC/zKMQCGRuI5ln2558jf0cQJzQtmQzoSnGKIrl1xAj7EkcbOziHLADbVr72/T1aBbQ5oCxHNDOA6MAwAb5/l0gHgoj+gAoS/yyOUsCJCPAoSm7Wtrycdj257lZoOT255C9HgPABwWgupyGZoEZAOz2mUmdsCJCkAx6AKlTFqCyOcsiwNG20jACuVS72E/WAX6Vs1XsQwCBBiBv1ELwfL4tASAs5E+J0cg6gMe8aia1jZDyeS4REVkWPwFAU3XgCWECgLYNbj5PQw4wDUA9Zbt86W5/epsh3SUYgMFJEgBEPwKQ+5s9b57vAdpa+PT5/wDAl8Liy1Me4OtL4bJcT4UAVjthRuDPgP0DADrFNz0EpI+TIQBUNHcBCJ+vO8qeygGlvhb22yXM3FmgyS/N7eN0Pl0vzacqi8zIATJvpcAGYTEt9gC0zWrW5ElQTBlx0pX3xEpww5bCG7+NbLaKnbcOaKrb9eP01TSXz7zJr+ePP5+NXFHvdStpGukKkDaV1xZbvo1Ng5kNzSLPizQnr4uDIMBRFADDIAiCpxdCaN8ucPmGeM5KsLnxreD1dskv3+3nC3eC6nDsLHdJrKm2tIUQyWI3ilyxLLgHEFtRFIooh2kRoSiTCyHobMdJ6rk2cH1mN7jn4Sl/YRviGXsBEfwQ/yc5F3ywVOCXG30v0BVf26ipLCvieHwpTDIaO3LjyI3CqSKQul6cZVAYIUnq/cADkAhteHkdAHdnB6xnZwVw7q0G2h3FMACHAZA+DzYKe4Y3Q5DepQfwiNA2QwXAg8pIRuD44QkAGGLnuBOze+VrAPLK32o6MLugHqCXgro6XRqfQXzsAVpa6+K58wB9KIsAfSeRqXoBrxYsB3DgkiWRTgjkeVXq4gvFbakvgPq6Nv2K0AAAfUvLHl5Y2s8BtV42IZTVvTCyZQHl5wWRiksuCyB8NQDq6AuqxtywfaklgHt9VlvIR489AGHvXQuCRG5ougBqL5FOQMh7KJ7fqnUyjCBLiM8URX2tJNifBrtqC94wWq8F9vXdtMV1u26Llh3BLMB24F4BRVD2V9iuPNByO0djllU4bSen8LRjtwRqolKZXhSdPhrDY1Vh5gBTAKB68MD+81WeC4hjyq7eRWnTjYuC1jUtYqt3HKp/c+Oihk40sXQLAjehBaV1VlNoC1VZfMbhKB4GAE6+CaYBYHQcTwHn86u4beQOq63vYxRYXpokaRghZHda9W8oCqGTJyr/wgQU2CEMT1IvtNlT89/VXcePxzEAuFdV+uugezbYlTr1ehsn8DL7NJPBDAJ5qjPai3e6O0Djw1nToqNtxADcy9+u5dngQLOcBTiBl/H3r53mDUtrFw/fbez0lT/dmdH+1G2a8+81GO22m67Wu91K+BFGq82gttrZ9/F1yPzTG/qbhZf4Eb53gtMrbAH+DuHH/yQz4bttp7eXU8/8v8b+f0Ng6/Ht9YXp9fWN589fJTzx/TcIyw+/0XojIyMjIyMjIyMjIyMjIyP0n9Y/P2/lF8zxuoMAAAAASUVORK5CYII=" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-14">14 December 2026</time>
+    <span>8 min read</span>
+  </div>
+  <h1>A 4B vision-only grounder ties Claude Opus 4.6 on iOSWorld with zero accessibility trees</h1>
+  <p class="standfirst">Manina-4B-HD-1.0 (arXiv:2612.00985v1, posted 1 December 2026) replaces autoregressive coordinate decoding with a single-pass readout head, cutting mobile icon localization errors by 36.4% over its own Qwen/Qwen3.5-4B base at an identical 1,280-token visual budget, to 93.36% icon accuracy and 96.81% overall on ScreenSpot-v2 mobile. Paired with gpt-4o-2024-11-20, a planner more than a year older than the frontier models it is compared against, it reaches 26.3% full-task pass on all 133 native iOS tasks of iOSWorld under strict Vision-Only observation, zero XML accessibility trees, matching Claude Opus 4.6 (26.3%) and beating GPT-5.4 (20.3%).</p>
+
+<p>The paper is a single-author technical report from Manina AI (Henry Yuan), posted 1 December 2026, with open research weights and evaluation code on Hugging Face. iOSWorld (arXiv:2606.09764, posted 8 June 2026) is an interactive native iOS simulator with 133 tasks across 26 apps sharing one persona, and its official leaderboard already reports frontier end-to-end vision-language models under a Vision-Only condition, no accessibility XML at all, for exactly the scenario where third-party app accessibility trees are unavailable or restricted by the operating system. Manina-4B-HD-1.0 is built on Qwen/Qwen3.5-4B and keeps the planner external: a lightweight ManinaLocatorHead reads a target presence score, a normalized bounding box, and a localization-quality score directly from the terminal query representation and visual token grid, in one forward pass, replacing the dozen or more sequential decoding steps a standard VLM spends generating coordinate digits one at a time.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/manina-4b-vision-only-grounder-ties-claude-opus-on-iosworld-hero.png" alt="Abstract technical illustration on a dark background: a single thin glowing beam passes once through a small square panel and branches into a sharp bright point, next to a second, fainter beam that bounces through the same panel a dozen times before reaching a blurrier point, set against a faint grid of phone-sized rectangles, cool slate and blue tones with one amber and one green accent, no text, no logos" width="1600" height="900" loading="eager" style="width:100%;height:auto;border-radius:10px">
+</figure>
+
+<h2 id="method">At the same 1,280-token budget, icon accuracy moves from 89.57% to 93.36%</h2>
+
+<table>
+  <thead><tr><th>Model</th><th>Params</th><th>Max tokens</th><th>Mobile icon (211)</th><th>Mobile total (501)</th><th>Full ScreenSpot-v2 (1,272)</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Qwen/Qwen3.5-4B (base)</td><td>4B</td><td>1,280</td><td>89.57%</td><td>95.21%</td><td>93.08%</td><td>Table 1</td></tr>
+    <tr><td>Qwen/Qwen3.5-4B (base)</td><td>4B</td><td>4,000</td><td>88.15%</td><td>94.61%</td><td>93.40%</td><td>Table 1</td></tr>
+    <tr><td>Manina-4B-HD-1.0 (support_kl)</td><td>4B</td><td>1,280</td><td>93.36%</td><td>96.81%</td><td>94.18%</td><td>Table 1</td></tr>
+    <tr><td>Manina-4B-HD-1.0 (support_kl_iou)</td><td>4B</td><td>1,280</td><td>92.89%</td><td>96.61%</td><td>94.34%</td><td>Table 1</td></tr>
+    <tr><td>UI-Venus-1.5-8B (published, 8B)</td><td>8B</td><td>not reported</td><td>not reported</td><td>not reported</td><td>96.6%</td><td>Table 1</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: arXiv:2612.00985v1, Table 1, read 14 December 2026. All Manina-4B-HD-1.0 and Qwen/Qwen3.5-4B figures are single-model, single-pass, deterministic evaluations with zero zoom-in cropping; the UI-Venus-1.5-8B figure is the published reference score at roughly double the parameter count.</p>
+
+<p>Increasing the base model's resolution budget from 1,280 to 4,000 tokens does not fix the icon gap: mobile icon accuracy on the unmodified Qwen/Qwen3.5-4B actually drops slightly, from 89.57% to 88.15%. Manina-4B-HD-1.0 closes most of that gap without spending any extra tokens, reaching 96.81% on ScreenSpot-v2 mobile overall (485 of 501) and 94.18% to 94.34% on the full 1,272-example benchmark, ahead of the published 96.6% from UI-Venus-1.5-8B, a model with roughly double the parameters. On held-out native Retina screens in English and Simplified Chinese that the paper reports separately from the ScreenSpot-v2 numbers, single-pass grounding holds above 93% (92.6% English, 93.9% Chinese) at about 300 milliseconds warm latency on Hugging Face's shared ZeroGPU hardware, a different and slower environment than a dedicated GPU.</p>
+
+<h2 id="mechanism">One forward pass instead of a dozen decoding steps</h2>
+
+<svg viewBox="0 0 820 324" style="width:100%;height:auto" role="img" aria-label="Flow diagram contrasting standard autoregressive VLM coordinate decoding with Manina-4B-HD-1.0's single-pass spatial readout, from arXiv:2612.00985. The standard path encodes the screenshot and query, then decodes click coordinates digit by digit over a dozen or more steps, and its errors cluster on unlabeled mobile icons, 89.57 percent accuracy at a 1,280-token budget. Manina's path encodes the same screenshot once at the same token budget, reads a presence score, bounding box and localization-quality score directly from a lightweight head, then ranks the top 16 candidate boxes by spatial support consistency, reaching 93.36 percent mobile icon accuracy, a 36.4 percent cut in icon errors."><rect x="0" y="0" width="820" height="324" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Autoregressive decoding (top) vs. Manina's single-pass readout (bottom), arXiv:2612.00985</text>
+<rect x="20.0" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="141.3" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">1. Encode once</text>
+<text x="141.3" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">screenshot + query,</text>
+<text x="141.3" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">1,280 visual tokens,</text>
+<text x="141.3" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Qwen3.5-4B backbone</text>
+<rect x="288.7" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">2. Decode digit by digit</text>
+<text x="410.0" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">autoregressive coordinate</text>
+<text x="410.0" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">tokens, a dozen or more</text>
+<text x="410.0" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">sequential steps</text>
+<rect x="557.4" y="46" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="678.8" y="68" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">3. Icons lag text</text>
+<text x="678.8" y="83" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">89.57% mobile icon acc.</text>
+<text x="678.8" y="97" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">at 1,280 tokens (base</text>
+<text x="678.8" y="111" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">Qwen/Qwen3.5-4B)</text>
+<rect x="20.0" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="141.3" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">4. Encode once</text>
+<text x="141.3" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">same screenshot, same</text>
+<text x="141.3" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">1,280-token budget,</text>
+<text x="141.3" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">single forward pass</text>
+<rect x="288.7" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="410.0" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">5. Read out directly</text>
+<text x="410.0" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">ManinaLocatorHead: presence</text>
+<text x="410.0" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">score, bounding box,</text>
+<text x="410.0" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">IoU quality score</text>
+<rect x="557.4" y="160" width="242.7" height="84" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="678.8" y="182" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e9ecf2">6. Rank by support_kl</text>
+<text x="678.8" y="197" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">top 16 candidates, 93.36%</text>
+<text x="678.8" y="211" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">mobile icon acc., 36.4%</text>
+<text x="678.8" y="225" font-size="9" font-weight="400" text-anchor="middle" fill="#c4ccda">fewer icon errors</text>
+<path d="M262.7 88.0 L286.7 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 88.0 L555.4 88.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 88.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M262.7 202.0 L286.7 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M288.7 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<path d="M531.4 202.0 L555.4 202.0" stroke="#8893a8" stroke-width="1.5"/>
+<path d="M557.4 202.0 l-6 -4 l0 8 z" fill="#8893a8"/>
+<text x="20" y="284" font-size="9.5" fill="#8893a8">Rows 1 to 3 are the base Qwen/Qwen3.5-4B model; rows 4 to 6 are Manina-4B-HD-1.0 at the identical token budget.</text>
+<text x="20" y="299" font-size="9.5" fill="#8893a8">Source: arXiv:2612.00985v1, Sections 2.1, 2.2 and 3.1, Table 1, read 14 December 2026.</text>
+</g></svg>
+
+<p>Under uniform spatial supervision, the paper notes, a ground-truth box's probability mass scales inversely with its own area, so a naive single-patch arg max systematically penalizes wide list rows and banners rather than small, square icons. Manina's fix is to rank the top 16 candidate boxes by minimizing the KL divergence between a uniform support distribution over each candidate and the model's predicted spatial distribution (<code>support_kl</code>), optionally weighted by the predicted IoU quality score (<code>support_kl_iou</code>). Training data for the head went through perceptual (64-bit dHash) and exact SHA-256 decontamination against the ScreenSpot-v2 evaluation images before training, a check the paper reports but that, like every claim in a single-author technical report with no third-party replication yet, is not independently verified here.</p>
+
+<h2 id="what-it-means">Delegating grounding to Manina lets a year-old planner tie a current frontier model</h2>
+
+<table>
+  <thead><tr><th>System (Vision-Only)</th><th>Grounding</th><th>Single-App (27)</th><th>Multi-App (60)</th><th>Full pass (133)</th><th>Rubric satisfaction</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Sonnet 4.6</td><td>End-to-end VLM</td><td>77.8%</td><td>18.3%</td><td>28.6%</td><td>not reported</td><td>Table 2</td></tr>
+    <tr><td>Gemini 3 Flash</td><td>End-to-end VLM</td><td>70.4%</td><td>13.3%</td><td>27.8%</td><td>not reported</td><td>Table 2</td></tr>
+    <tr><td>Claude Opus 4.6</td><td>End-to-end VLM</td><td>70.4%</td><td>20.0%</td><td>26.3%</td><td>not reported</td><td>Table 2</td></tr>
+    <tr><td>Manina-4B-HD-1.0 + GPT-4o</td><td>Manina-4B-HD grounds, GPT-4o plans</td><td>55.6%</td><td>20.0%</td><td>26.3%</td><td>65.5%</td><td>Table 2</td></tr>
+    <tr><td>GPT-5.4</td><td>End-to-end VLM</td><td>63.0%</td><td>11.7%</td><td>20.3%</td><td>not reported</td><td>Table 2</td></tr>
+    <tr><td>Qwen3.5 35B-A3B</td><td>End-to-end VLM</td><td>40.7%</td><td>6.7%</td><td>12.8%</td><td>not reported</td><td>Table 2</td></tr>
+  </tbody>
+</table>
+<p class="table-source">Source: arXiv:2612.00985v1, Table 2, read 14 December 2026. Frontier baselines are official iOSWorld Vision-Only leaderboard figures; the Manina row pairs the 4B grounder with gpt-4o-2024-11-20 as planner.</p>
+
+<svg viewBox="0 0 820 382" style="width:100%;height:auto" role="img" aria-label="Bar chart of Table 2 from arXiv:2612.00985, full-task pass rate on iOSWorld's 133 tasks under strict Vision-Only observation, zero XML accessibility trees. Claude Sonnet 4.6 28.6%, Gemini 3 Flash 27.8%, Claude Opus 4.6 26.3%, Manina-4B-HD-1.0 paired with GPT-4o 26.3%, GPT-5.4 20.3%, Qwen3.5 35B-A3B 12.8%."><rect x="0" y="0" width="820" height="382" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Table 2, arXiv:2612.00985: iOSWorld full-task pass rate, 133 tasks, Vision-Only (0 XML trees)</text>
+<line x1="60" y1="280.0" x2="800" y2="280.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="283.0" font-size="9.5" text-anchor="end" fill="#8893a8">0%</text>
+<line x1="60" y1="241.7" x2="800" y2="241.7" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="244.7" font-size="9.5" text-anchor="end" fill="#8893a8">5%</text>
+<line x1="60" y1="203.3" x2="800" y2="203.3" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="206.3" font-size="9.5" text-anchor="end" fill="#8893a8">10%</text>
+<line x1="60" y1="165.0" x2="800" y2="165.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="168.0" font-size="9.5" text-anchor="end" fill="#8893a8">15%</text>
+<line x1="60" y1="126.7" x2="800" y2="126.7" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="129.7" font-size="9.5" text-anchor="end" fill="#8893a8">20%</text>
+<line x1="60" y1="88.3" x2="800" y2="88.3" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="91.3" font-size="9.5" text-anchor="end" fill="#8893a8">25%</text>
+<line x1="60" y1="50.0" x2="800" y2="50.0" stroke="#2c3344" stroke-width="1"/>
+<text x="50" y="53.0" font-size="9.5" text-anchor="end" fill="#8893a8">30%</text>
+<rect x="79.7" y="60.7" width="83.9" height="219.3" fill="#e8a33d"/>
+<text x="121.7" y="55.7" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">28.6%</text>
+<text x="121.7" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Claude Sonnet 4.6</text>
+<rect x="203.1" y="66.9" width="83.9" height="213.1" fill="#e8a33d"/>
+<text x="245.0" y="61.9" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">27.8%</text>
+<text x="245.0" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Gemini 3 Flash</text>
+<rect x="326.4" y="78.4" width="83.9" height="201.6" fill="#e8a33d"/>
+<text x="368.3" y="73.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">26.3%</text>
+<text x="368.3" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Claude Opus 4.6</text>
+<rect x="449.7" y="78.4" width="83.9" height="201.6" fill="#5ad1a0"/>
+<text x="491.7" y="73.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5ad1a0">26.3%</text>
+<text x="491.7" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Manina-4B + GPT-4o</text>
+<rect x="573.1" y="124.4" width="83.9" height="155.6" fill="#e8a33d"/>
+<text x="615.0" y="119.4" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">20.3%</text>
+<text x="615.0" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">GPT-5.4</text>
+<rect x="696.4" y="181.9" width="83.9" height="98.1" fill="#e8a33d"/>
+<text x="738.3" y="176.9" font-size="9.5" font-weight="600" text-anchor="middle" fill="#e8a33d">12.8%</text>
+<text x="738.3" y="298" font-size="9.5" text-anchor="middle" fill="#c4ccda">Qwen3.5 35B-A3B</text>
+<text x="20" y="362" font-size="9.5" fill="#8893a8">Manina-4B-HD-1.0 is a 4B grounder paired with gpt-4o-2024-11-20, an earlier-generation planner.</text>
+<text x="20" y="377" font-size="9.5" fill="#8893a8">Source: arXiv:2612.00985v1, Table 2, read 14 December 2026.</text>
+</g></svg>
+
+<p>The Single-App column is where the result is less flattering: Manina paired with GPT-4o passes only 55.6% of single-app Vision-Only tasks against 63.0% to 77.8% for the frontier end-to-end models, and the paper's own 65.5% rubric-satisfaction figure (88.0% on Single-App rubrics specifically) shows the system doing partial credit on tasks it does not fully pass. The 26.3% tie with Claude Opus 4.6 happens because Manina's Multi-App score (20.0%) ties the best Vision-Only result on that split, where grounding precision across several app switches seems to matter more than the single-app planning gap. Whether a current frontier planner, rather than a model from November 2024, would widen or close that single-app gap is untested in this paper.</p>
+
+<p>phoneshell's own observation layer takes the opposite default. Its docstring in <code>phoneshell/agent/observation.py</code> states the design plainly: a hybrid of tree and pixels beats either channel alone (53.7% versus 35.2% tree-only versus 15.6% pixels-only, by its own citation of 2026 GUI-agent literature), and because iOS is "the rich-tree case," the tree leads and the screenshot supports it. Where phoneshell does use pixels, it hands the model a numbered overlay plus a matching text list (<code>phoneshell/perception/screen.py</code>), turning grounding into selecting a number rather than naming raw coordinates. Manina's scenario, zero accessibility access at all, is the one phoneshell's hybrid design is built to avoid needing: on an app that exposes a normal accessibility tree, phoneshell would not reach for a vision-only grounder in the first place. The paper's own framing agrees that this matters most "where third-party application accessibility trees are unavailable or restricted by the operating system," which is a real constraint on some apps but not the default phoneshell operates under on iOS.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Sections 1 to 5, Tables 1 and 2
+curl -sL https://arxiv.org/html/2612.00985v1 -o manina.html
+tr '\n' ' ' &lt; manina.html &gt; manina.oneline.html
+grep -o "cutting mobile icon localization errors by 36.4% relative" manina.oneline.html
+grep -o "matching Claude Opus 4.6 (26.3%)" manina.oneline.html
+grep -o "zero XML accessibility trees" manina.oneline.html
+
+# the open model
+python3 -c "
+from huggingface_hub import hf_hub_download
+print(hf_hub_download('manina-ai/Manina-4B-HD-1.0', 'config.json'))
+"
+
+# phoneshell: hybrid tree+vision default and the set-of-mark overlay
+sed -n '1,16p' phoneshell/agent/observation.py
+grep -n "numbered\|overlay" phoneshell/perception/screen.py | head -5
+
+# iOSWorld itself
+curl -sL https://arxiv.org/abs/2606.09764 | grep -o "133 tasks"</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>Manina ties Claude Opus 4.6 only in the aggregate full-pass figure, while trailing every frontier model on Single-App tasks by 7.4 to 22.2 points. We predict that replacing gpt-4o-2024-11-20 with a planner from the same generation as the frontier baselines it is compared against (Claude Opus 4.6, Gemini 3 Flash, or GPT-5.4's own family) would raise the Manina-plus-planner full-pass rate above 32% on iOSWorld's published Vision-Only leaderboard by 30 June 2027, because the single-app gap looks like a planning limitation of the 2024 model, not a grounding limitation of Manina itself. If that substitution instead leaves the full-pass rate at or below 28%, the bottleneck is more likely in how the two models hand off (presence scores, candidate ranking, or action formatting) than in either component alone.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Henry Yuan (Manina AI), <a href="https://arxiv.org/abs/2612.00985">Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget</a>, arXiv:2612.00985v1, posted 1 December 2026, abstract, Sections 1 to 5, Tables 1 and 2, read 14 December 2026.</li>
+      <li>Manina AI, <a href="https://huggingface.co/manina-ai/Manina-4B-HD-1.0">Manina-4B-HD-1.0</a> model card, Hugging Face, read 14 December 2026.</li>
+      <li>iOSWorld authors, arXiv:2606.09764, posted 8 June 2026, referenced for task count and Vision-Only leaderboard baselines, read 14 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/agent/observation.py</code> and <code>phoneshell/perception/screen.py</code>, read 14 December 2026.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
