@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One of 5,152 public GUI agent tasks needed a remembered screenshot, and frontier captions closed it; phoneshell&#x27;s 80 tasks test seeing, never remembering - Blolabel</title>
+<meta name="description" content="arXiv:2612.16433 (Johns Hopkins, Apple and others, 10 December 2026) audits 5,152 tasks across 14 GUI agent benchmarks for pixel memory. Only 5 are candidates, one keeps a pixel advantage, and GPT-6.2-astra captions close it. On a paired suite built to need pixels, OCR memory falls to 26% on medium visual items against 76% for kept screenshots. phoneshell&#x27;s 10 render probes put the picture on the screen the agent answers from, so they measure perception only.">
+<link rel="canonical" href="https://blolabel.ai/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot/">
+<meta property="og:title" content="One of 5,152 public GUI agent tasks needed a remembered screenshot, and frontier captions closed it; phoneshell&#x27;s 80 tasks test seeing, never remembering - Blolabel">
+<meta property="og:description" content="arXiv:2612.16433 (Johns Hopkins, Apple and others, 10 December 2026) audits 5,152 tasks across 14 GUI agent benchmarks for pixel memory. Only 5 are candidates, one keeps a pixel advantage, and GPT-6.2-astra captions close it. On a paired suite built to need pixels, OCR memory falls to 26% on medium visual items against 76% for kept screenshots. phoneshell&#x27;s 10 render probes put the picture on the screen the agent answers from, so they measure perception only.">
+<meta property="og:url" content="https://blolabel.ai/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One of 5,152 public GUI agent tasks needed a remembered screenshot, and frontier captions closed it; phoneshell's 80 tasks test seeing, never remembering", "description": "arXiv:2612.16433 (Johns Hopkins, Apple and others, 10 December 2026) audits 5,152 tasks across 14 GUI agent benchmarks for pixel memory. Only 5 are candidates, one keeps a pixel advantage, and GPT-6.2-astra captions close it. On a paired suite built to need pixels, OCR memory falls to 26% on medium visual items against 76% for kept screenshots. phoneshell's 10 render probes put the picture on the screen the agent answers from, so they measure perception only.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "url": "https://blolabel.ai/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot-hero.png", "about": ["GUI agent memory", "screenshot vs OCR memory", "benchmark validity", "mobile agents"], "citation": ["https://arxiv.org/abs/2612.16433", "https://arxiv.org/html/2612.16433v2", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-22">22 December 2026</time>
+    <span>10 min read</span>
+  </div>
+  <h1>One of 5,152 public GUI agent tasks needed a remembered screenshot, and frontier captions closed it; phoneshell&#x27;s 80 tasks test seeing, never remembering</h1>
+  <p class="standfirst">Auditing 5,152 tasks across 14 public GUI agent benchmarks, Luo and co-authors (arXiv:2612.16433, submitted 10 December 2026, v2 on 14 December) find 5 tasks where a visual item disappears before the agent needs it, all in MemU-Bench. Only one of them, a dress photo in a gallery, keeps a measurable advantage for stored screenshots over text, and task-blind captions from GPT-6.2-astra close that one too. Phoneshell&#x27;s headline result, 100% with the screenshot and 0% without it on pixels-only words, comes from 10 tasks that, by our reading of the same rule, test perception on the current screen and never test memory.</p>
+
+<p>The paper is by Jiaxuan Luo (Johns Hopkins University), Xiangxi Shi (Oregon State), Yingxin Jia (UW Madison), Wenqi Zheng (Syracuse), Yuanyuan Tan (Georgia Tech) and Fiona Gu (Apple), posted to arXiv cs.CV on 10 December 2026 and revised on 14 December. It asks a narrow question with a large price tag attached: when does an agent need to keep a past screen as an image rather than as text? On AndroTMem, the published DualMem memory uses 17.7 thousand prompt tokens per decision with screenshots and 5.0 thousand with OCR or captions. If benchmarks cannot show when the extra 12.7 thousand tokens pay, nobody choosing a memory format is choosing on evidence.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/one-of-5152-gui-benchmark-tasks-needed-a-remembered-screenshot-hero.png" alt="Abstract technical illustration on a dark background: a row of translucent panels recedes into depth, one early panel holds a small bright geometric shape, and a thin line runs from it past many blank panels to a final panel where four similar shapes wait, only one matching.">
+</figure>
+
+<h2 id="evidence">Pixel memory needs three conditions, and public benchmarks almost never meet all three</h2>
+
+<p>The authors' pixel-necessity rule says a task tests pixel memory only when (1) the carried item is visual, (2) the agent cannot reopen its source during the task, and (3) no fair text record suffices. A record is fair if an agent could write it on first sight: OCR and task-blind captions always qualify, and task-aware notes qualify unless the task delays telling the agent which item matters. That third clause is the one that kills most candidates. If the instruction names the item up front, a text note taken on sight is allowed, and it usually works.</p>
+
+<p>GPT-6.2-astra labelled every task, Claude Opus 5.5 independently labelled a 1,069-task sample, and a graduate student outside the project labelled 160 tasks blind. The student found exactly the audit's five candidates and no others.</p>
+
+<table>
+  <thead><tr><th>Measurement</th><th>Value</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Tasks audited, 14 benchmarks (6 memory, 8 mainstream)</td><td>5,152</td><td>Table 1</td></tr>
+    <tr><td>Tasks carrying an item across screens</td><td>2,282</td><td>Table 1</td></tr>
+    <tr><td>Share carrying an item: memory benchmarks vs mainstream</td><td>61% vs 36%</td><td>Section 3.1</td></tr>
+    <tr><td>Tasks whose carried item is visual</td><td>424</td><td>Table 1</td></tr>
+    <tr><td>Candidates (visual and unrecoverable), all in MemU-Bench</td><td>5</td><td>Table 1</td></tr>
+    <tr><td>Dress-photo task: screenshots / OCR / open-model captions</td><td>every sample / 12.5% / none</td><td>Section 3.2</td></tr>
+    <tr><td>Same task with GPT-6.2-astra task-blind captions</td><td>96 of 96 samples</td><td>Section 3.2</td></tr>
+    <tr><td>Candidates if any revisit beyond one extra action counts as unrecoverable</td><td>298, of which 281 name the item in advance</td><td>Section 3.2</td></tr>
+    <tr><td>DualMem screenshots over captions on AndroTMem</td><td>5.3 points [4.2, 6.4]</td><td>Section 4</td></tr>
+    <tr><td>DualMem prompt tokens, screenshots vs OCR or captions</td><td>17.7k vs 5.0k</td><td>Section 1</td></tr>
+    <tr><td>AndroTMem decisions whose answer string is in the current screen's accessibility text</td><td>1,945 of 2,115</td><td>Section 4.1</td></tr>
+    <tr><td>OCR interaction (screenshot lead on visual minus on text), drawn, coarse / medium / fine</td><td>68 [58, 77] / 36 / 10 points</td><td>Section 5.1</td></tr>
+    <tr><td>Same, real photos</td><td>73 / 59 / 48 points</td><td>Section 5.1</td></tr>
+    <tr><td>Live Android emulator, coarse visual: all screenshots vs all OCR</td><td>88% vs 12%</td><td>Table 2</td></tr>
+    <tr><td>Claude Opus 5.5 task-blind captions vs its screenshots, finer drawn items</td><td>54% vs 95% (41 points [29, 52])</td><td>Table 3, Section 5.2</td></tr>
+    <tr><td>Look-alike captions up to 1,800 words, 12 products on screen</td><td>trail screenshots by 20.8 points [10.4, 33.3]</td><td>Section 5.2</td></tr>
+    <tr><td>Visual share at which DualMem-img and DualMem-cap cross</td><td>about 39% (undecided from 10% to 69%)</td><td>Section 5.3</td></tr>
+  </tbody>
+</table>
+
+<svg viewBox="0 0 820 380" style="width:100%;height:auto" role="img" aria-label="Log-scale bar chart from Table 1 and Section 3.2 of arXiv:2612.16433. Of 5,152 tasks in 14 public GUI agent benchmarks, 2,282 carry an item across screens, 424 carry a visual item, 18 have an unrecoverable item of which 13 are text, 5 are candidates for pixel memory because the item is both visual and unrecoverable, 1 keeps a pixel advantage over OCR and open-model captions, and 0 keep it once GPT-6.2-astra writes task-blind captions." font-family="Montserrat, system-ui, sans-serif">
+<rect x="0" y="0" width="820" height="380" rx="10" fill="#151a24"/>
+<text x="20" y="26" font-size="13.5" font-weight="600" fill="#e9ecf2">Table 1 and Section 3.2, arXiv:2612.16433: how many of 5,152 tasks test pixel memory (log scale)</text>
+<line x1="330.0" y1="50" x2="330.0" y2="336" stroke="#2c3344" stroke-width="1"/>
+<text x="330.0" y="352" font-size="9.5" text-anchor="middle" fill="#8893a8">1</text>
+<line x1="442.5" y1="50" x2="442.5" y2="336" stroke="#2c3344" stroke-width="1"/>
+<text x="442.5" y="352" font-size="9.5" text-anchor="middle" fill="#8893a8">10</text>
+<line x1="555.0" y1="50" x2="555.0" y2="336" stroke="#2c3344" stroke-width="1"/>
+<text x="555.0" y="352" font-size="9.5" text-anchor="middle" fill="#8893a8">100</text>
+<line x1="667.5" y1="50" x2="667.5" y2="336" stroke="#2c3344" stroke-width="1"/>
+<text x="667.5" y="352" font-size="9.5" text-anchor="middle" fill="#8893a8">1,000</text>
+<line x1="780.0" y1="50" x2="780.0" y2="336" stroke="#2c3344" stroke-width="1"/>
+<text x="780.0" y="352" font-size="9.5" text-anchor="middle" fill="#8893a8">10,000</text>
+<text x="555" y="370" font-size="10" text-anchor="middle" fill="#8893a8">number of tasks (log10 axis; counts are filters, not strictly nested)</text>
+<text x="320" y="78" font-size="10.5" text-anchor="end" fill="#c4ccda">All tasks, 14 benchmarks</text>
+<rect x="330" y="64" width="417.6" height="22" rx="3" fill="#7d8799"/>
+<text x="755.6" y="79" font-size="10.5" font-weight="600" fill="#7d8799">5,152</text>
+<text x="320" y="118" font-size="10.5" text-anchor="end" fill="#c4ccda">Carry an item across screens</text>
+<rect x="330" y="104" width="377.8" height="22" rx="3" fill="#7d8799"/>
+<text x="715.8" y="119" font-size="10.5" font-weight="600" fill="#7d8799">2,282</text>
+<text x="320" y="158" font-size="10.5" text-anchor="end" fill="#c4ccda">Carried item is visual</text>
+<rect x="330" y="144" width="295.6" height="22" rx="3" fill="#7d8799"/>
+<text x="633.6" y="159" font-size="10.5" font-weight="600" fill="#7d8799">424</text>
+<text x="320" y="198" font-size="10.5" text-anchor="end" fill="#c4ccda">Unrecoverable item (13 of 18 are text)</text>
+<rect x="330" y="184" width="141.2" height="22" rx="3" fill="#7d8799"/>
+<text x="479.2" y="199" font-size="10.5" font-weight="600" fill="#7d8799">18</text>
+<text x="320" y="238" font-size="10.5" text-anchor="end" fill="#c4ccda">Candidates: visual and unrecoverable</text>
+<rect x="330" y="224" width="78.6" height="22" rx="3" fill="#e8a33d"/>
+<text x="416.6" y="239" font-size="10.5" font-weight="600" fill="#e8a33d">5</text>
+<text x="320" y="278" font-size="10.5" text-anchor="end" fill="#c4ccda">Pixel advantage over OCR and open captions</text>
+<rect x="330" y="264" width="6.0" height="22" rx="3" fill="#e8a33d"/>
+<text x="344.0" y="279" font-size="10.5" font-weight="600" fill="#e8a33d">1</text>
+<text x="320" y="318" font-size="10.5" text-anchor="end" fill="#c4ccda">Pixel advantage after GPT-6.2-astra captions</text>
+<circle cx="334" cy="315" r="4" fill="none" stroke="#5ad1a0" stroke-width="2"/>
+<text x="346" y="319" font-size="10.5" font-weight="600" fill="#5ad1a0">0</text>
+</svg>
+
+<p>Memory benchmarks do carry items across screens more often (61% of tasks against 36% for mainstream ones), but their carried items are no more often visual. Thirteen of the 18 unrecoverable items are text, such as one-time codes, which OCR keeps verbatim. VisualWebArena has 241 visual tasks and zero candidates, because every page reloads. OSWorld 2.0 has 45 of its 108 tasks carrying a visual item, and every one of those can be reopened.</p>
+
+<p>Loosening condition (2) does not rescue the benchmarks. Counting any revisit longer than one extra action as unrecoverable raises the candidates to 298, but 281 of those instructions name or describe the item in advance, so a task-aware note is fair. Replaying released trajectories on 53 VisualWebArena candidates found a pixel advantage on 6, all of them questions about how an image looks, such as a bike's red handlebars.</p>
+
+<h2 id="androtmem">DualMem's 5.3-point screenshot lead on AndroTMem comes mostly from the agent's own trajectory, not the remembered item</h2>
+
+<p>AndroTMem has no unrecoverable items, yet DualMem's screenshot variant beats its caption variant there by 5.3 points [4.2, 6.4] for the three 8B to 9B models (GUI-Owl-1.5, UI-Venus-2, Qwen3-VL-8B). The authors trace the gap to context. In 1,945 of the 2,115 decisions with an answer string, that string is already in the current screen's accessibility text. A neighbouring screen from the same trajectory, one that does not contain the carried item, is equivalent to the annotated source screen within 2.5 points as a screenshot and as OCR, for all four open models. When DualMem retrieves from another trajectory's screens instead, DualMem-img drops 3.9 points and the lead roughly halves to 2.5.</p>
+
+<p>Grey images matched to the same token count score like captions, and pixelated screenshots score like grey images, so the gain is not from image tokens as such or from coarse layout. It needs fine screen content, and the screen in question is usually not the one that holds the answer.</p>
+
+<h2 id="mechanism">When the item really is gone, OCR collapses to chance and kept screenshots do not</h2>
+
+<p>To show the controls can detect pixel memory when it exists, the authors built a paired suite. Each template (part, colour, chart; a map-pin template failed calibration and was dropped) has a text version and a visual version sharing layout and question. The source screen appears once and never returns. Then 8 or 24 unrelated filler screens pass. The decision page names only the source screen's title and offers four options, so chance is 25% and the agent learns what mattered only after it is gone.</p>
+
+<svg viewBox="0 0 820 420" style="width:100%;height:auto" role="img" aria-label="Diagram of the paired-suite delayed-reveal test in arXiv:2612.16433 and the accuracy each memory format reaches on medium visual items for three 8B to 9B open models, chance 25%. A drawn item is shown once on a source screen, 8 or 24 filler screens follow, and the decision page names only the source title with four options. Retrieving 3 screenshots reaches 88%, keeping all screenshots 76%, task-blind captions 30%, OCR text 26%, keeping only the last 4 screenshots 26%, no history 23%. Phoneshell&#x27;s benchmark runner keeps the last 3 screenshots and replaces older ones with a placeholder, which is the shape of the Last 4 and OCR rows." font-family="Montserrat, system-ui, sans-serif">
+<rect x="0" y="0" width="820" height="420" rx="10" fill="#151a24"/>
+<text x="20" y="26" font-size="13.5" font-weight="600" fill="#e9ecf2">The delayed-reveal test in the paired suite, and what each memory keeps (Table 2, medium visual items)</text>
+<rect x="20.0" y="46" width="230" height="76" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="135.0" y="70" font-size="11" font-weight="600" text-anchor="middle" fill="#e9ecf2">1. Source screen</text>
+<text x="135.0" y="89" font-size="9.5" text-anchor="middle" fill="#c4ccda">a drawn part, colour, chart</text>
+<text x="135.0" y="105" font-size="9.5" text-anchor="middle" fill="#c4ccda">shown once, never returns</text>
+<line x1="254.0" y1="84" x2="285.0" y2="84" stroke="#c4ccda" stroke-width="1.5"/>
+<polygon points="291.0,84 283.0,79 283.0,89" fill="#c4ccda"/>
+<rect x="295.0" y="46" width="230" height="76" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="70" font-size="11" font-weight="600" text-anchor="middle" fill="#e9ecf2">2. Filler screens</text>
+<text x="410.0" y="89" font-size="9.5" text-anchor="middle" fill="#c4ccda">8 or 24 unrelated screens</text>
+<text x="410.0" y="105" font-size="9.5" text-anchor="middle" fill="#c4ccda">from MemU-Bench histories</text>
+<line x1="529.0" y1="84" x2="560.0" y2="84" stroke="#c4ccda" stroke-width="1.5"/>
+<polygon points="566.0,84 558.0,79 558.0,89" fill="#c4ccda"/>
+<rect x="570.0" y="46" width="230" height="76" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="685.0" y="70" font-size="11" font-weight="600" text-anchor="middle" fill="#e9ecf2">3. Decision page</text>
+<text x="685.0" y="89" font-size="9.5" text-anchor="middle" fill="#c4ccda">names only the source title</text>
+<text x="685.0" y="105" font-size="9.5" text-anchor="middle" fill="#c4ccda">4 options, chance is 25%</text>
+<text x="20" y="156" font-size="11" font-weight="600" fill="#e9ecf2">Accuracy at the decision, medium visual items, three 8B to 9B models pooled</text>
+<line x1="300.0" y1="170" x2="300.0" y2="350" stroke="#2c3344" stroke-width="1"/>
+<text x="300.0" y="364" font-size="9.5" text-anchor="middle" fill="#8893a8">0%</text>
+<line x1="415.0" y1="170" x2="415.0" y2="350" stroke="#2c3344" stroke-width="1"/>
+<text x="415.0" y="364" font-size="9.5" text-anchor="middle" fill="#8893a8">25%</text>
+<line x1="530.0" y1="170" x2="530.0" y2="350" stroke="#2c3344" stroke-width="1"/>
+<text x="530.0" y="364" font-size="9.5" text-anchor="middle" fill="#8893a8">50%</text>
+<line x1="645.0" y1="170" x2="645.0" y2="350" stroke="#2c3344" stroke-width="1"/>
+<text x="645.0" y="364" font-size="9.5" text-anchor="middle" fill="#8893a8">75%</text>
+<line x1="760.0" y1="170" x2="760.0" y2="350" stroke="#2c3344" stroke-width="1"/>
+<text x="760.0" y="364" font-size="9.5" text-anchor="middle" fill="#8893a8">100%</text>
+<line x1="415.0" y1="170" x2="415.0" y2="350" stroke="#8893a8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="419.0" y="168" font-size="9" fill="#8893a8">chance 25%</text>
+<text x="290" y="189" font-size="10" text-anchor="end" fill="#c4ccda">Retrieve 3 screenshots by caption overlap</text>
+<rect x="300" y="176" width="404.8" height="18" rx="3" fill="#5ad1a0"/>
+<text x="710.8" y="189" font-size="10" font-weight="600" fill="#5ad1a0">88%</text>
+<text x="290" y="219" font-size="10" text-anchor="end" fill="#c4ccda">All screenshots kept</text>
+<rect x="300" y="206" width="349.6" height="18" rx="3" fill="#5ad1a0"/>
+<text x="655.6" y="219" font-size="10" font-weight="600" fill="#5ad1a0">76%</text>
+<text x="290" y="249" font-size="10" text-anchor="end" fill="#c4ccda">All task-blind captions</text>
+<rect x="300" y="236" width="138.0" height="18" rx="3" fill="#e8a33d"/>
+<text x="444.0" y="249" font-size="10" font-weight="600" fill="#e8a33d">30%</text>
+<text x="290" y="279" font-size="10" text-anchor="end" fill="#c4ccda">All OCR text</text>
+<rect x="300" y="266" width="119.6" height="18" rx="3" fill="#e8a33d"/>
+<text x="425.6" y="279" font-size="10" font-weight="600" fill="#e8a33d">26%</text>
+<text x="290" y="309" font-size="10" text-anchor="end" fill="#c4ccda">Last 4 screenshots only</text>
+<rect x="300" y="296" width="119.6" height="18" rx="3" fill="#7d8799"/>
+<text x="425.6" y="309" font-size="10" font-weight="600" fill="#7d8799">26%</text>
+<text x="290" y="339" font-size="10" text-anchor="end" fill="#c4ccda">No history</text>
+<rect x="300" y="326" width="105.8" height="18" rx="3" fill="#7d8799"/>
+<text x="411.8" y="339" font-size="10" font-weight="600" fill="#7d8799">23%</text>
+<rect x="20" y="380" width="780" height="44" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.2"/>
+<text x="34" y="398" font-size="10" font-weight="600" fill="#e8a33d">phoneshell bench today: keep_images=3 in phoneshell/bench/openrouter.py</text>
+<text x="34" y="414" font-size="9.5" fill="#c4ccda">older screenshots become "[earlier screenshot omitted]"; the tree text stays. That is the shape of the paper's "Last 4" and "OCR" rows.</text>
+</svg>
+
+<p>On text items, OCR is close to screenshots: 81% against 91% with all screens kept. On visual items it falls to the floor: 24% coarse, 26% medium, 32% fine, against 96%, 76% and 54% for kept screenshots. Keeping only the last 4 screenshots sits at chance on everything (26 to 28%), because the source is further back than the window. Retrieving 3 screenshots by caption overlap with the decision's title is the best row at every level, 98, 100, 88 and 66.</p>
+
+<svg viewBox="0 0 820 400" style="width:100%;height:auto" role="img" aria-label="Grouped bar chart of Table 2 in arXiv:2612.16433, episode replay on drawn items with the source 8 or 24 screens back, three 8B to 9B models pooled, chance 25%. Text items: last 4 screenshots 26, all screenshots 91, all OCR 81, all captions 79, retrieve 3 screenshots 98. Coarse visual: 27, 96, 24, 75, 100. Medium visual: 26, 76, 26, 30, 88. Fine visual: 28, 54, 32, 37, 66. OCR matches screenshots on text items and sits near chance on every visual level." font-family="Montserrat, system-ui, sans-serif">
+<rect x="0" y="0" width="820" height="400" rx="10" fill="#151a24"/>
+<text x="20" y="26" font-size="13.5" font-weight="600" fill="#e9ecf2">Table 2, arXiv:2612.16433: episode replay on drawn items, source 8 or 24 screens back</text>
+<line x1="60" y1="320.0" x2="800" y2="320.0" stroke="#2c3344" stroke-width="1"/>
+<text x="52" y="323.0" font-size="9.5" text-anchor="end" fill="#8893a8">0%</text>
+<line x1="60" y1="255.0" x2="800" y2="255.0" stroke="#2c3344" stroke-width="1"/>
+<text x="52" y="258.0" font-size="9.5" text-anchor="end" fill="#8893a8">25%</text>
+<line x1="60" y1="190.0" x2="800" y2="190.0" stroke="#2c3344" stroke-width="1"/>
+<text x="52" y="193.0" font-size="9.5" text-anchor="end" fill="#8893a8">50%</text>
+<line x1="60" y1="125.0" x2="800" y2="125.0" stroke="#2c3344" stroke-width="1"/>
+<text x="52" y="128.0" font-size="9.5" text-anchor="end" fill="#8893a8">75%</text>
+<line x1="60" y1="60.0" x2="800" y2="60.0" stroke="#2c3344" stroke-width="1"/>
+<text x="52" y="63.0" font-size="9.5" text-anchor="end" fill="#8893a8">100%</text>
+<text x="16" y="190" font-size="10" fill="#8893a8" transform="rotate(-90 16 190)" text-anchor="middle">accuracy, chance 25%</text>
+<rect x="74.8" y="252.4" width="26.6" height="67.6" fill="#6ea8fe"/>
+<text x="88.1" y="248.4" font-size="9" font-weight="600" text-anchor="middle" fill="#6ea8fe">26</text>
+<rect x="104.4" y="249.8" width="26.6" height="70.2" fill="#5ad1a0"/>
+<text x="117.7" y="245.8" font-size="9" font-weight="600" text-anchor="middle" fill="#5ad1a0">27</text>
+<rect x="134.0" y="252.4" width="26.6" height="67.6" fill="#e8a33d"/>
+<text x="147.3" y="248.4" font-size="9" font-weight="600" text-anchor="middle" fill="#e8a33d">26</text>
+<rect x="163.6" y="247.2" width="26.6" height="72.8" fill="#d46a6a"/>
+<text x="176.9" y="243.2" font-size="9" font-weight="600" text-anchor="middle" fill="#d46a6a">28</text>
+<text x="134.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">Last 4 screenshots</text>
+<rect x="222.8" y="83.4" width="26.6" height="236.6" fill="#6ea8fe"/>
+<text x="236.1" y="79.4" font-size="9" font-weight="600" text-anchor="middle" fill="#6ea8fe">91</text>
+<rect x="252.4" y="70.4" width="26.6" height="249.6" fill="#5ad1a0"/>
+<text x="265.7" y="66.4" font-size="9" font-weight="600" text-anchor="middle" fill="#5ad1a0">96</text>
+<rect x="282.0" y="122.4" width="26.6" height="197.6" fill="#e8a33d"/>
+<text x="295.3" y="118.4" font-size="9" font-weight="600" text-anchor="middle" fill="#e8a33d">76</text>
+<rect x="311.6" y="179.6" width="26.6" height="140.4" fill="#d46a6a"/>
+<text x="324.9" y="175.6" font-size="9" font-weight="600" text-anchor="middle" fill="#d46a6a">54</text>
+<text x="282.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">All screenshots</text>
+<rect x="370.8" y="109.4" width="26.6" height="210.6" fill="#6ea8fe"/>
+<text x="384.1" y="105.4" font-size="9" font-weight="600" text-anchor="middle" fill="#6ea8fe">81</text>
+<rect x="400.4" y="257.6" width="26.6" height="62.4" fill="#5ad1a0"/>
+<text x="413.7" y="253.6" font-size="9" font-weight="600" text-anchor="middle" fill="#5ad1a0">24</text>
+<rect x="430.0" y="252.4" width="26.6" height="67.6" fill="#e8a33d"/>
+<text x="443.3" y="248.4" font-size="9" font-weight="600" text-anchor="middle" fill="#e8a33d">26</text>
+<rect x="459.6" y="236.8" width="26.6" height="83.2" fill="#d46a6a"/>
+<text x="472.9" y="232.8" font-size="9" font-weight="600" text-anchor="middle" fill="#d46a6a">32</text>
+<text x="430.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">All OCR</text>
+<rect x="518.8" y="114.6" width="26.6" height="205.4" fill="#6ea8fe"/>
+<text x="532.1" y="110.6" font-size="9" font-weight="600" text-anchor="middle" fill="#6ea8fe">79</text>
+<rect x="548.4" y="125.0" width="26.6" height="195.0" fill="#5ad1a0"/>
+<text x="561.7" y="121.0" font-size="9" font-weight="600" text-anchor="middle" fill="#5ad1a0">75</text>
+<rect x="578.0" y="242.0" width="26.6" height="78.0" fill="#e8a33d"/>
+<text x="591.3" y="238.0" font-size="9" font-weight="600" text-anchor="middle" fill="#e8a33d">30</text>
+<rect x="607.6" y="223.8" width="26.6" height="96.2" fill="#d46a6a"/>
+<text x="620.9" y="219.8" font-size="9" font-weight="600" text-anchor="middle" fill="#d46a6a">37</text>
+<text x="578.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">All captions</text>
+<rect x="666.8" y="65.2" width="26.6" height="254.8" fill="#6ea8fe"/>
+<text x="680.1" y="61.2" font-size="9" font-weight="600" text-anchor="middle" fill="#6ea8fe">98</text>
+<rect x="696.4" y="60.0" width="26.6" height="260.0" fill="#5ad1a0"/>
+<text x="709.7" y="56.0" font-size="9" font-weight="600" text-anchor="middle" fill="#5ad1a0">100</text>
+<rect x="726.0" y="91.2" width="26.6" height="228.8" fill="#e8a33d"/>
+<text x="739.3" y="87.2" font-size="9" font-weight="600" text-anchor="middle" fill="#e8a33d">88</text>
+<rect x="755.6" y="148.4" width="26.6" height="171.6" fill="#d46a6a"/>
+<text x="768.9" y="144.4" font-size="9" font-weight="600" text-anchor="middle" fill="#d46a6a">66</text>
+<text x="726.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">Retrieve 3 screenshots</text>
+<rect x="60" y="360" width="12" height="12" fill="#6ea8fe"/>
+<text x="78" y="370" font-size="10" fill="#c4ccda">Text items</text>
+<rect x="230" y="360" width="12" height="12" fill="#5ad1a0"/>
+<text x="248" y="370" font-size="10" fill="#c4ccda">Visual, coarse</text>
+<rect x="400" y="360" width="12" height="12" fill="#e8a33d"/>
+<text x="418" y="370" font-size="10" fill="#c4ccda">Visual, medium</text>
+<rect x="570" y="360" width="12" height="12" fill="#d46a6a"/>
+<text x="588" y="370" font-size="10" fill="#c4ccda">Visual, fine</text>
+</svg>
+
+<p>The effect survives three changes of setting. On real photos (Amazon Berkeley Objects products and Wikimedia Commons images) the OCR interaction is 73, 59 and 48 points at coarse, medium and fine. In live Android emulator episodes, where agents build their own history, all screenshots reach 88% on coarse visual items against 12% for OCR, and greying out the source item in reruns cuts the screenshot arm from 85% to 14%. GPT-6.2-astra answers all 216 single-reference items from the source screenshot, and only 1% of visual items from OCR.</p>
+
+<p>Frontier captions narrow the gap but do not close it under realistic density. Claude Opus 5.5's task-blind captions reach 54% on finer drawn items against 95% for its screenshots, a 41-point gap [29, 52]. Told to list measurable attributes, or to tell the screen apart from look-alikes, its captions catch up. Put the answer among 11 other products on the source screen and the look-alike captions, capped at 1,800 words and costing more tokens than the screenshot, still trail by 20.8 points [10.4, 33.3].</p>
+
+<h2 id="what-it-means">Phoneshell's 100-or-zero result measures seeing, and its runner keeps the 3-screenshot window the memory test defeats</h2>
+
+<p>Phoneshell's Experiment 2 (FINDINGS.md section 26, pre-registered in <code>docs/EXPERIMENT-2.md</code>) ran 120 paired runs: on the 10 render tasks, where a word exists only inside an image, the screenshot arm passed 30 of 30 and the tree-only arm 0 of 30, p &lt; 0.0001. That result stands. What the paper's rule makes clear is which question it answers. Every render task asks "tell me the word shown in the picture" on a page with one panel in the first screenful. The item is named in advance, is on the screen the agent answers from, and can be reloaded. Under the pixel-necessity rule none of the 80 tasks is a candidate. That classification is our reading of the task files, not a run.</p>
+
+<table>
+  <thead><tr><th>phoneshell task group</th><th>Tasks</th><th>Carried item?</th><th>Visual item?</th><th>Recoverable?</th><th>Pixel-memory candidate?</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Render probes, "tell me the word shown in the picture"</td><td>10</td><td>No: picture is on the answering screen</td><td>Yes</td><td>Yes: one panel per page, first screenful</td><td>No</td><td><code>environments/probe_image_*.yaml</code></td></tr>
+    <tr><td>Tree probes, "tell me the written word"</td><td>10</td><td>No</td><td>No</td><td>Yes</td><td>No</td><td><code>environments/probe_text_*.yaml</code></td></tr>
+    <tr><td>Detour tasks, e.g. Calculator, then Notes, then back</td><td>2</td><td>Only "which app to return to", named in the instruction</td><td>No</td><td>Yes</td><td>No</td><td><code>multi_return_after_detour.yaml</code>, <code>multi_app_switch.yaml</code></td></tr>
+    <tr><td>Everything else (navigation, typing, pickers, settings reads)</td><td>58</td><td>No</td><td>No</td><td>Yes</td><td>No</td><td><code>environments/</code></td></tr>
+  </tbody>
+</table>
+
+<p>The runner's memory policy matches the paper's losing rows. <code>run_task</code> in <code>phoneshell/bench/openrouter.py</code> defaults to <code>keep_images=3</code>, and <code>_trim_images</code> replaces every older screenshot with the string "[earlier screenshot omitted]" while the text observations stay in the transcript. That is the paper's "Last 4 screenshots" arm combined with an OCR-like text arm. On a delayed-reveal task with the source more than three screens back, the paper's numbers say to expect chance on visual items. The app memory in <code>phoneshell/memory.py</code> is text too: it stores control labels (first 60 characters) and a structural fingerprint, and on a known screen it skips the screenshot outright. For Apple's own apps, where FINDINGS.md section 25 found the tree exposes essentially everything, that is the right call. For a gallery, a shopping grid or a chart, it discards exactly what the suite shows text cannot replace.</p>
+
+<p>For someone building a phone agent, the decision rule from these numbers is concrete. Keep text for text items: OCR stayed within two points of screenshots on AndroTMem and within 10 points on the suite's text items, at under a third of the tokens. Keep a screenshot only of screens whose visual items may matter later, and retrieve it rather than relying on a recency window: retrieving 3 by caption overlap beat keeping every screenshot at every visual level. If the agent's task mix is mostly text items, the paper's crossover says captions win below roughly 39% visual share, with the suite unable to call it anywhere between 10% and 69%. And when evaluating any memory claim, ask whether the benchmark has a delayed reveal and a neighbour control. Without them, a screenshot memory's lead may be trajectory context.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper (v2): Table 1 audit, Table 2 suite, Sections 3.2, 4, 5.2, 5.3
+curl -sL https://arxiv.org/html/2612.16433v2 -o pm.html
+tr '\n' ' ' &lt; pm.html | sed 's/&lt;[^&gt;]*&gt;//g' &gt; pm.txt
+grep -o "Auditing 5,152 tasks across 14 benchmarks" pm.txt
+grep -o "uses 17.7 thousand prompt tokens with screenshots and only 5.0 thousand" pm.txt
+grep -o "1,945 of the 2,115 decisions" pm.txt
+grep -o "Screenshots answer it in every sample, OCR in 12.5%" pm.txt
+grep -o "trail it by 20.8" pm.txt
+
+# phoneshell: the runner's screenshot window and the text-only app memory
+git clone https://github.com/Blomega/phoneshell &amp;&amp; cd phoneshell
+grep -n "keep_images" phoneshell/bench/openrouter.py
+grep -n -A18 "def _trim_images" phoneshell/bench/openrouter.py
+grep -n "screenshot is skipped" phoneshell/memory.py
+
+# the 10 render probes: picture named in the instruction, one panel per page
+grep -l "stratum:render" environments/*.yaml | wc -l
+grep -h "^instruction:" environments/probe_image_*.yaml
+grep -n -A4 "^notes:" environments/probe_image_one.yaml
+
+# Experiment 2: 30/30 with the image, 0/30 without, on those tasks
+grep -n -A6 "## 26. Vision is decisive" FINDINGS.md</code></pre>
+
+<p>No code or data release is linked from the paper as of 22 December 2026, so the suite itself cannot yet be rerun. The audit rubric is in its Appendix H.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>Our claim about phoneshell is a prediction from the paper's numbers, not a measurement. If phoneshell adds a delayed-reveal pair to its set (a picture shown once on one page, the question asked only after navigating four or more screens away) and the default runner with <code>keep_images=3</code> passes the visual version in more than 50% of runs on any of its three Experiment 2 models before 30 June 2027, our reading is wrong: something in the text transcript or the model's own replies is carrying the picture. We expect it to sit near the tree-only arm, and to rise toward the text version's pass rate once the source screenshot is retrieved rather than windowed. On the paper's side, a public benchmark released before 30 June 2027 that meets its four conditions and still shows caption memory beating screenshot memory with visual items above 69% of tasks would contradict Section 5.3.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Jiaxuan Luo, Xiangxi Shi, Yingxin Jia, Wenqi Zheng, Yuanyuan Tan, Fiona Gu, <a href="https://arxiv.org/abs/2612.16433">Screenshot or Text Memory for GUI Agents? Public Benchmarks Almost Never Test When Pixels Matter</a>, arXiv:2612.16433, v1 submitted 10 December 2026, v2 14 December 2026; full text <a href="https://arxiv.org/html/2612.16433v2">arxiv.org/html/2612.16433v2</a> (Table 1, Table 2, Table 3, Sections 3 to 6), read 22 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/bench/openrouter.py</code> (<code>keep_images</code>, <code>_trim_images</code>), <code>phoneshell/memory.py</code>, <code>environments/probe_image_*.yaml</code>, FINDINGS.md sections 25 and 26, read 22 December 2026.</li>
+      <li>Related Blolabel notes: <a href="/blog/screenshot-removed-agents-substitute/">Take the screenshot away and phone agents do not abstain</a>; <a href="/blog/memu-bench-best-agent-16-4-spl-end-to-end-under-5-percent/">MemU-Bench's best model reaches 16.4% SPL</a>; <a href="/blog/phone-memory-keeps-what-the-screen-said/">phoneshell's screen memory stores 16,815 labels with no provenance</a>.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
