@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlinkAgent runs a 3B phone agent at 2.05 seconds a step on a Galaxy S26 Ultra by not writing its actions out as text - Blolabel</title>
+<meta name="description" content="BlinkAgent (arXiv:2612.26032, 16 December 2026) cuts on-device mobile agent inference to 2.05 seconds per step on a Galaxy S26 Ultra NPU, 2.2 times faster than the fastest small-VLM baseline, while raising task success to 49.33%, 10.7 points above the most accurate one. It predicts the action from one prefill pass instead of decoding it token by token, and uses the accessibility tree to decide which screenshot patches to keep.">
+<link rel="canonical" href="https://blolabel.ai/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding/">
+<meta property="og:title" content="BlinkAgent runs a 3B phone agent at 2.05 seconds a step on a Galaxy S26 Ultra by not writing its actions out as text - Blolabel">
+<meta property="og:description" content="BlinkAgent (arXiv:2612.26032, 16 December 2026) cuts on-device mobile agent inference to 2.05 seconds per step on a Galaxy S26 Ultra NPU, 2.2 times faster than the fastest small-VLM baseline, while raising task success to 49.33%, 10.7 points above the most accurate one. It predicts the action from one prefill pass instead of decoding it token by token, and uses the accessibility tree to decide which screenshot patches to keep.">
+<meta property="og:url" content="https://blolabel.ai/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "BlinkAgent runs a 3B phone agent at 2.05 seconds a step on a Galaxy S26 Ultra by not writing its actions out as text", "description": "BlinkAgent (arXiv:2612.26032, 16 December 2026) cuts on-device mobile agent inference to 2.05 seconds per step on a Galaxy S26 Ultra NPU, 2.2 times faster than the fastest small-VLM baseline, while raising task success to 49.33%, 10.7 points above the most accurate one. It predicts the action from one prefill pass instead of decoding it token by token, and uses the accessibility tree to decide which screenshot patches to keep.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "url": "https://blolabel.ai/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "BlinkAgent: Rethinking On-Device VLM Inference for Low-Latency Mobile GUI Agents", "url": "https://arxiv.org/abs/2612.26032", "datePublished": "2026-12-16"}], "citation": ["https://arxiv.org/abs/2612.26032", "https://arxiv.org/html/2612.26032v1", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind event">event</span>
+    <time datetime="2026-12-22">22 December 2026</time>
+    <span>8 min read</span>
+  </div>
+  <h1>BlinkAgent runs a 3B phone agent at 2.05 seconds a step on a Galaxy S26 Ultra by not writing its actions out as text</h1>
+  <p class="standfirst">BlinkAgent (arXiv:2612.26032, 16 December 2026) cuts on-device mobile agent inference to 2.05 seconds per step on a Galaxy S26 Ultra NPU, 2.2 times faster than the fastest small-VLM baseline, while raising task success to 49.33%, 10.7 points above the most accurate one. It predicts the action from one prefill pass instead of decoding it token by token, and uses the accessibility tree to decide which screenshot patches to keep.</p>
+
+<p>On a Samsung Galaxy S26 Ultra NPU, BlinkAgent chooses a phone action in 2.05 seconds per step, 2.2 times faster than the fastest small-VLM baseline, and completes 49.33% of tasks, 10.7 points above the most accurate one. The paper (arXiv:2612.26032v1, posted 16 December 2026) gets there by not writing the action out as text: an action type and a tap location come out of dedicated heads after one prefill pass, and decoding runs only when the agent has to type. The accessibility tree, not pixel statistics, decides which parts of the screenshot are worth tokens.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/blinkagent-2-05-seconds-a-step-on-a-galaxy-s26-by-skipping-text-decoding-hero.png" alt="Abstract technical illustration on a dark background: a dense grid of small tiles thins out into a few bright representative tiles that feed a single short pulse, beside a long chain of faint sequential beads that the pulse skips.">
+</figure>
+
+<h2 id="method">Korea University's team found decoding, not model size, eats the step</h2>
+
+<p>The authors are Chihun Choi, Jungyoon Shin and Sangeun Oh (Korea University), Hyosu Kim (Chung-Ang University) and Sunjae Lee (Sungkyunkwan University). Before building anything they measured three GUI-specialized models with reasoning on, UI-TARS-2B, ScaleCUA-3B and InfiGUI-R1-3B, on the phone's NPU with 8-bit weights and 540 x 1200 screenshots. Two-step MobileAgentBench tasks took 26.1 to 32.5 seconds; medium and hard ones reached 95.2 seconds. Inference was at least 79.6% of task time for every model.</p>
+
+<p>Inside that inference, on medium and hard tasks, vision encoding averaged 12.1% of task time, prefill 10.5% and decoding 59.7%. Decoding is slow per token on the phone, about 97.8 ms, and the NPU barely helps it: averaged over six agents, the NPU speeds prefill up 39.02 times over the CPU but decoding only 1.14 times (the GPU: 8.88 and 1.51). A reasoning agent writes a median 98 tokens per step, 9.50 seconds. Dropping reasoning still leaves a median 35 tokens, 3.48 seconds, which is 57.0% of per-step inference time.</p>
+
+<p>Prefill has its own problem. At the native 1080 x 2400 the current and past screenshots produce 5,646 visual tokens on average, 88.5% of the input; past screenshots alone are 40.6% of the visual tokens. Downscaling to 540 x 1200 brings that to about 1,375 tokens with step accuracy nearly unchanged, and prefill still costs 2.06 seconds per step. Going lower hurts accuracy, which the authors attribute to small elements becoming unreadable.</p>
+
+<table>
+  <thead><tr><th>Measurement</th><th>Value</th><th>Condition</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>BlinkAgent inference per step</td><td>2.05 s</td><td>Mean over AndroidWorld, AndroidLab, MobileAgentBench</td><td>Section 5.2</td></tr>
+    <tr><td>Speedup over fastest baseline (ShowUI-2B)</td><td>2.2x</td><td>ShowUI-2B success is 47.0 points lower</td><td>Section 5.2</td></tr>
+    <tr><td>BlinkAgent task success</td><td>49.33%</td><td>+10.7 points over ScaleCUA-3B</td><td>Section 5.2</td></tr>
+    <tr><td>ScaleCUA-3B slowdown vs BlinkAgent</td><td>3.6x (OFF), 8.2x (ON)</td><td>Reasoning off / on</td><td>Section 5.2</td></tr>
+    <tr><td>BlinkAgent prefill</td><td>0.48 s</td><td>Up to 9.2x shorter than baselines</td><td>Section 5.2</td></tr>
+    <tr><td>Added overhead (reduction + new modules)</td><td>85.2 ms</td><td>One decoded token costs 97.8 ms</td><td>Section 5.2</td></tr>
+    <tr><td>Vision encoding share of a BlinkAgent step</td><td>about 70%</td><td>Encoder still processes every patch</td><td>Section 6</td></tr>
+    <tr><td>End-to-end speedup on ten everyday tasks</td><td>1.74x to 3.46x</td><td>Includes the 2-second wait after each action</td><td>Section 5.2</td></tr>
+    <tr><td>Pretrained Qwen2.5-VL-3B success</td><td>24.89%</td><td>Same backbone, no changes</td><td>Section 5.3</td></tr>
+    <tr><td>Gain from fine-tuning with text decoding</td><td>+3.5 points</td><td>"Decoding" variant</td><td>Section 5.3</td></tr>
+    <tr><td>Further gain from direct action prediction</td><td>+17.7 points, 1.8x faster</td><td>"Direct" variant, same data</td><td>Section 5.3</td></tr>
+    <tr><td>Success lost without the accessibility tree</td><td>2.9 points</td><td>FL-w/o-tree, grouping by window only</td><td>Sections 5.3 and 6</td></tr>
+    <tr><td>Four past screenshots instead of history tokens</td><td>+1.2 points, 2.9x slower</td><td>Needs 8,192-token context</td><td>Section 5.3</td></tr>
+    <tr><td>Typing steps</td><td>6.12% of steps, +0.48 s each</td><td>4.3 generated tokens on average</td><td>Section 5.3</td></tr>
+    <tr><td>Peak memory, BlinkAgent vs ScaleCUA-3B</td><td>7.02 GB vs 6.36 GB</td><td>Ten tasks back to back</td><td>Table 1</td></tr>
+    <tr><td>Energy, ten tasks</td><td>2.92 kJ vs 5.81 (ON), 3.79 (OFF)</td><td>Whole device, Perfetto at 400 ms</td><td>Table 1</td></tr>
+    <tr><td>Result on iOS or a physical iPhone</td><td>not reported</td><td>Android benchmarks only</td><td>Sections 5 and 6</td></tr>
+  </tbody>
+</table>
+
+<h2 id="mechanism">The tree picks the patches, two learned tokens pick the action</h2>
+
+<p>BlinkAgent is Qwen2.5-VL-3B with 153.5M added parameters (4.1% of the backbone), compiled for the NPU with Qualcomm's QAIRT SDK. Three changes stack. First, each 28 x 28 pixel patch is assigned to the accessibility-tree element it covers best (leaf nodes and clickable or editable ancestors, layout containers excluded); within each 4 x 4 window of patches the patches sharing an owner form a group, and only a few representatives per group are kept before the vision encoder. Second, two learnable tokens appended to the input feed an action-type head and a location head, so the action comes out of the same prefill pass. An aLoRA adapter writes text only when the predicted action needs it. Third, each past step is condensed into 30 history tokens instead of a screenshot, at most 85 tokens per step, which fits 33 steps in the 4,096-token context even in the authors' worst case.</p>
+
+<svg viewBox="0 0 860 400" style="width:100%;height:auto" role="img" aria-label="Flow diagram comparing a conventional on-device VLM phone agent with BlinkAgent, from arXiv:2612.26032. Conventional: the 540 by 1200 screenshot plus past screenshots becomes about 1,375 visual tokens, prefill takes 2.06 seconds per step, then the action is decoded as text at 97.8 milliseconds per token, a median 35 tokens (3.48 seconds) for action-only agents and 98 tokens (9.50 seconds) for reasoning agents. BlinkAgent: the accessibility tree assigns each 28-pixel patch to a UI element, a few representatives per element per 4 by 4 window are kept, prefill takes 0.48 seconds, two learned tokens feed an action-type head and a location head with no decoding, text is generated by an aLoRA adapter only on typing steps (6.12% of steps, plus 0.48 seconds), and each past step is carried as 30 history tokens. The whole step averages 2.05 seconds, about 70% of it vision encoding."><rect x="0" y="0" width="860" height="400" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20.0" y="28.0" font-size="13.5" font-weight="600">One step of an on-device phone agent, before and after BlinkAgent (Galaxy S26 Ultra NPU, arXiv:2612.26032)</text>
+<text x="20.0" y="62.0" font-size="10.5" fill="#8893a8" font-weight="600">CONVENTIONAL SMALL-VLM AGENT</text>
+<rect x="20" y="74" width="150" height="78" rx="8" fill="#5b6b8c"/>
+<text x="95.0" y="102.0" font-size="11.5" text-anchor="middle" font-weight="600">Screenshot</text>
+<text x="95.0" y="117.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">540 x 1200</text>
+<text x="95.0" y="132.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">+ past screenshots</text>
+<line x1="170" y1="113.0" x2="190" y2="113.0" stroke="#8893a8" stroke-width="1.6"/><polygon points="196,113.0 189,109.0 189,117.0" fill="#8893a8"/>
+<rect x="196" y="74" width="150" height="78" rx="8" fill="#5b6b8c"/>
+<text x="271.0" y="102.0" font-size="11.5" text-anchor="middle" font-weight="600">Vision encoder</text>
+<text x="271.0" y="117.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">~1,375 visual</text>
+<text x="271.0" y="132.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">tokens (65.2%)</text>
+<line x1="346" y1="113.0" x2="366" y2="113.0" stroke="#8893a8" stroke-width="1.6"/><polygon points="372,113.0 365,109.0 365,117.0" fill="#8893a8"/>
+<rect x="372" y="74" width="150" height="78" rx="8" fill="#5b6b8c"/>
+<text x="447.0" y="109.5" font-size="11.5" text-anchor="middle" font-weight="600">Prefill</text>
+<text x="447.0" y="124.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4">2.06 s per step</text>
+<line x1="522" y1="113.0" x2="542" y2="113.0" stroke="#8893a8" stroke-width="1.6"/><polygon points="548,113.0 541,109.0 541,117.0" fill="#8893a8"/>
+<rect x="548" y="74" width="292" height="78" rx="8" fill="#7a4b2a"/>
+<text x="694.0" y="102.0" font-size="11.5" text-anchor="middle" font-weight="600">Decode the action as text</text>
+<text x="694.0" y="117.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">97.8 ms per token</text>
+<text x="694.0" y="132.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">35 tokens = 3.48 s, 98 tokens = 9.50 s</text>
+<text x="20.0" y="192.0" font-size="10.5" fill="#e8a33d" font-weight="600">BLINKAGENT (Qwen2.5-VL-3B + 153.5M added parameters)</text>
+<rect x="20" y="204" width="128" height="78" rx="8" fill="#5b6b8c"/>
+<text x="84.0" y="232.0" font-size="11.5" text-anchor="middle" font-weight="600">Screenshot</text>
+<text x="84.0" y="247.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">+ accessibility</text>
+<text x="84.0" y="262.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">tree</text>
+<line x1="148" y1="243.0" x2="164" y2="243.0" stroke="#e8a33d" stroke-width="1.6"/><polygon points="170,243.0 163,239.0 163,247.0" fill="#e8a33d"/>
+<rect x="170" y="204" width="150" height="78" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="245.0" y="232.0" font-size="11.5" text-anchor="middle" font-weight="600">Token reduction</text>
+<text x="245.0" y="247.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">patch to UI element,</text>
+<text x="245.0" y="262.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">few per 4x4 window</text>
+<line x1="320" y1="243.0" x2="336" y2="243.0" stroke="#e8a33d" stroke-width="1.6"/><polygon points="342,243.0 335,239.0 335,247.0" fill="#e8a33d"/>
+<rect x="342" y="204" width="128" height="78" rx="8" fill="#5b6b8c"/>
+<text x="406.0" y="232.0" font-size="11.5" text-anchor="middle" font-weight="600">Vision encoder</text>
+<text x="406.0" y="247.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">~70% of the</text>
+<text x="406.0" y="262.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">2.05 s step</text>
+<line x1="470" y1="243.0" x2="486" y2="243.0" stroke="#e8a33d" stroke-width="1.6"/><polygon points="492,243.0 485,239.0 485,247.0" fill="#e8a33d"/>
+<rect x="492" y="204" width="128" height="78" rx="8" fill="#5b6b8c"/>
+<text x="556.0" y="232.0" font-size="11.5" text-anchor="middle" font-weight="600">Prefill 0.48 s</text>
+<text x="556.0" y="247.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">2 action tokens +</text>
+<text x="556.0" y="262.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">30 history per step</text>
+<line x1="620" y1="243.0" x2="636" y2="243.0" stroke="#e8a33d" stroke-width="1.6"/><polygon points="642,243.0 635,239.0 635,247.0" fill="#e8a33d"/>
+<rect x="642" y="204" width="198" height="78" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="741.0" y="232.0" font-size="11.5" text-anchor="middle" font-weight="600">Heads, no decoding</text>
+<text x="741.0" y="247.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">action type + location</text>
+<text x="741.0" y="262.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4">text via aLoRA on typing</text>
+<text x="20.0" y="318.0" font-size="10.5" fill="#cfd6e4">Typing steps are 6.12% of steps and add 0.48 s (4.3 tokens on average). Added overhead: 85.2 ms per step, less than one decoded token.</text>
+<text x="20.0" y="338.0" font-size="10.5" fill="#cfd6e4">Result, averaged over AndroidWorld (90 tasks), AndroidLab (90) and MobileAgentBench (100): 2.05 s per step, 49.33% task success.</text>
+<text x="20.0" y="358.0" font-size="10.5" fill="#cfd6e4">Without the tree (grouping by window only) success drops 2.9 points; keeping 4 past screenshots instead adds 1.2 points but is 2.9x slower.</text>
+<text x="20.0" y="386.0" font-size="9.5" fill="#8893a8">Source: arXiv:2612.26032v1, Sections 1, 2.2, 3.2 to 3.4, 5.2, 5.3 and 6, read 22 December 2026.</text>
+</g></svg>
+
+<p>The ablation is the useful part. Fine-tuning the backbone on the same 18,213 trajectories and keeping text decoding added 3.5 points over the pretrained 24.89%. Switching to direct action prediction added another 17.7 points and ran 1.8 times faster. Of the 62 tasks the direct variant solved and the decoding variant failed on its first run, 50 failures (80.6%) were wrong locations and 12 (19.4%) wrong action types; none were text errors. The authors' reading, marked here as theirs: choosing a target from the screen's own visual tokens is easier than spelling coordinates through the full vocabulary. Token reduction also behaves differently under the two outputs: it cost 7.2 points with decoding and nothing with direct prediction.</p>
+
+<svg viewBox="0 0 860 356" style="width:100%;height:auto" role="img" aria-label="Horizontal bar chart of per-step seconds on a Galaxy S26 Ultra NPU from arXiv:2612.26032. Decoding alone costs 9.50 seconds for reasoning agents and 3.48 seconds for action-only agents; prefill alone costs 2.06 seconds for baselines at 540 by 1200. BlinkAgent finishes the whole step in 2.05 seconds, with prefill at 0.48 seconds and 85.2 milliseconds of added overhead, so a full BlinkAgent step is cheaper than the decoding stage alone of any baseline."><rect x="0" y="0" width="860" height="356" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20.0" y="28.0" font-size="13.5" font-weight="600">Seconds per step: a whole BlinkAgent step costs less than decoding alone in the baselines</text>
+<line x1="330.0" y1="48" x2="330.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="330.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">0 s</text>
+<line x1="424.0" y1="48" x2="424.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="424.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">2 s</text>
+<line x1="518.0" y1="48" x2="518.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="518.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">4 s</text>
+<line x1="612.0" y1="48" x2="612.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="612.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">6 s</text>
+<line x1="706.0" y1="48" x2="706.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="706.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">8 s</text>
+<line x1="800.0" y1="48" x2="800.0" y2="296" stroke="#2c3344" stroke-width="1"/>
+<text x="800.0" y="312.0" font-size="9.5" text-anchor="middle" fill="#8893a8">10 s</text>
+<text x="320.0" y="76.0" font-size="10.5" text-anchor="end">Reasoning agents: decoding only (98 tokens)</text>
+<rect x="330" y="62" width="446.5" height="22" fill="#7a4b2a"/>
+<text x="782.5" y="77.0" font-size="10.5" fill="#cfd6e4" font-weight="600">9.50 s</text>
+<text x="320.0" y="116.0" font-size="10.5" text-anchor="end">Action-only agents: decoding only (35 tokens)</text>
+<rect x="330" y="102" width="163.6" height="22" fill="#7a4b2a"/>
+<text x="499.6" y="117.0" font-size="10.5" fill="#cfd6e4" font-weight="600">3.48 s</text>
+<text x="320.0" y="156.0" font-size="10.5" text-anchor="end">Baselines: prefill only, 540 x 1200</text>
+<rect x="330" y="142" width="96.8" height="22" fill="#5b6b8c"/>
+<text x="432.8" y="157.0" font-size="10.5" fill="#cfd6e4" font-weight="600">2.06 s</text>
+<text x="320.0" y="196.0" font-size="10.5" text-anchor="end">BlinkAgent: whole step, all stages</text>
+<rect x="330" y="182" width="96.3" height="22" fill="#e8a33d"/>
+<text x="432.4" y="197.0" font-size="10.5" fill="#cfd6e4" font-weight="600">2.05 s</text>
+<text x="320.0" y="236.0" font-size="10.5" text-anchor="end">BlinkAgent: prefill only</text>
+<rect x="330" y="222" width="22.6" height="22" fill="#e8a33d"/>
+<text x="358.6" y="237.0" font-size="10.5" fill="#cfd6e4" font-weight="600">0.48 s</text>
+<text x="320.0" y="276.0" font-size="10.5" text-anchor="end">BlinkAgent: added overhead</text>
+<rect x="330" y="262" width="4.0" height="22" fill="#e8a33d"/>
+<text x="340.0" y="277.0" font-size="10.5" fill="#cfd6e4" font-weight="600">85.2 ms</text>
+<text x="565.0" y="330.0" font-size="10" text-anchor="middle" fill="#8893a8">seconds per step (x axis)</text>
+<text x="20.0" y="346.0" font-size="9.5" fill="#8893a8">Source: arXiv:2612.26032v1, Section 2.2 (decoding and prefill cost) and Section 5.2 (BlinkAgent breakdown), read 22 December 2026.</text>
+</g></svg>
+
+<p>The savings show up off the chart too. Running the ten MobileAgentBench tasks back to back with no cool-down, BlinkAgent took 347.97 seconds against 731.63 for ScaleCUA-3B with reasoning and 490.57 without, and drew 2.92 kJ against 5.81 and 3.79. The cost is memory: 7.02 GB peak against 6.36 GB, about 10% more. Average application-processor temperature was 48.38 C against 51.76 C and 49.41 C; the peak was comparable (52.90 C against 54.30 C and 52.70 C).</p>
+
+<svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="Two bar charts from Table 1 of arXiv:2612.26032, ten MobileAgentBench tasks run back to back on a Galaxy S26 Ultra. Total time: ScaleCUA-3B with reasoning 731.63 seconds, without reasoning 490.57 seconds, BlinkAgent 347.97 seconds. Whole-device energy: 5.81, 3.79 and 2.92 kilojoules. BlinkAgent uses more peak memory, 7.02 GB against 6.36 GB, and runs the application processor at 48.38 degrees Celsius on average against 51.76 and 49.41."><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20.0" y="28.0" font-size="13.5" font-weight="600">Ten tasks back to back on the phone: BlinkAgent finishes sooner and draws less energy (Table 1)</text>
+<text x="60.0" y="58.0" font-size="11" fill="#cfd6e4" font-weight="600">Total time for the ten tasks (seconds, y axis)</text>
+<line x1="60" y1="250.0" x2="420" y2="250.0" stroke="#2c3344" stroke-width="1"/>
+<text x="54.0" y="253.0" font-size="9.5" text-anchor="end" fill="#8893a8">0</text>
+<line x1="60" y1="207.5" x2="420" y2="207.5" stroke="#2c3344" stroke-width="1"/>
+<text x="54.0" y="210.5" font-size="9.5" text-anchor="end" fill="#8893a8">200</text>
+<line x1="60" y1="165.0" x2="420" y2="165.0" stroke="#2c3344" stroke-width="1"/>
+<text x="54.0" y="168.0" font-size="9.5" text-anchor="end" fill="#8893a8">400</text>
+<line x1="60" y1="122.5" x2="420" y2="122.5" stroke="#2c3344" stroke-width="1"/>
+<text x="54.0" y="125.5" font-size="9.5" text-anchor="end" fill="#8893a8">600</text>
+<line x1="60" y1="80.0" x2="420" y2="80.0" stroke="#2c3344" stroke-width="1"/>
+<text x="54.0" y="83.0" font-size="9.5" text-anchor="end" fill="#8893a8">800</text>
+<rect x="90" y="94.5" width="80" height="155.5" fill="#5b6b8c"/>
+<text x="130.0" y="88.5" font-size="10.5" text-anchor="middle" font-weight="600">731.63 s</text>
+<text x="130.0" y="266.0" font-size="9.5" text-anchor="middle">ScaleCUA-3B</text>
+<text x="130.0" y="279.0" font-size="9.5" text-anchor="middle" fill="#8893a8">(ON)</text>
+<rect x="200" y="145.8" width="80" height="104.2" fill="#5b6b8c"/>
+<text x="240.0" y="139.8" font-size="10.5" text-anchor="middle" font-weight="600">490.57 s</text>
+<text x="240.0" y="266.0" font-size="9.5" text-anchor="middle">ScaleCUA-3B</text>
+<text x="240.0" y="279.0" font-size="9.5" text-anchor="middle" fill="#8893a8">(OFF)</text>
+<rect x="310" y="176.1" width="80" height="73.9" fill="#e8a33d"/>
+<text x="350.0" y="170.1" font-size="10.5" text-anchor="middle" font-weight="600">347.97 s</text>
+<text x="350.0" y="266.0" font-size="9.5" text-anchor="middle">BlinkAgent</text>
+<text x="480.0" y="58.0" font-size="11" fill="#cfd6e4" font-weight="600">Whole-device energy (kilojoules, y axis)</text>
+<line x1="480" y1="250.0" x2="840" y2="250.0" stroke="#2c3344" stroke-width="1"/>
+<text x="474.0" y="253.0" font-size="9.5" text-anchor="end" fill="#8893a8">0</text>
+<line x1="480" y1="193.3" x2="840" y2="193.3" stroke="#2c3344" stroke-width="1"/>
+<text x="474.0" y="196.3" font-size="9.5" text-anchor="end" fill="#8893a8">2</text>
+<line x1="480" y1="136.7" x2="840" y2="136.7" stroke="#2c3344" stroke-width="1"/>
+<text x="474.0" y="139.7" font-size="9.5" text-anchor="end" fill="#8893a8">4</text>
+<line x1="480" y1="80.0" x2="840" y2="80.0" stroke="#2c3344" stroke-width="1"/>
+<text x="474.0" y="83.0" font-size="9.5" text-anchor="end" fill="#8893a8">6</text>
+<rect x="510" y="85.4" width="80" height="164.6" fill="#5b6b8c"/>
+<text x="550.0" y="79.4" font-size="10.5" text-anchor="middle" font-weight="600">5.81 kJ</text>
+<text x="550.0" y="266.0" font-size="9.5" text-anchor="middle">ScaleCUA-3B</text>
+<text x="550.0" y="279.0" font-size="9.5" text-anchor="middle" fill="#8893a8">(ON)</text>
+<rect x="620" y="142.6" width="80" height="107.4" fill="#5b6b8c"/>
+<text x="660.0" y="136.6" font-size="10.5" text-anchor="middle" font-weight="600">3.79 kJ</text>
+<text x="660.0" y="266.0" font-size="9.5" text-anchor="middle">ScaleCUA-3B</text>
+<text x="660.0" y="279.0" font-size="9.5" text-anchor="middle" fill="#8893a8">(OFF)</text>
+<rect x="730" y="167.3" width="80" height="82.7" fill="#e8a33d"/>
+<text x="770.0" y="161.3" font-size="10.5" text-anchor="middle" font-weight="600">2.92 kJ</text>
+<text x="770.0" y="266.0" font-size="9.5" text-anchor="middle">BlinkAgent</text>
+<text x="20.0" y="316.0" font-size="9.5" fill="#8893a8">Source: arXiv:2612.26032v1, Section 5.4, Table 1 (energy sampled by Perfetto every 400 ms), read 22 December 2026.</text>
+</g></svg>
+
+<h2 id="what-it-means">For an agent on a physical iPhone, the tree now decides how many pixels to pay for</h2>
+
+<p>phoneshell drives a physical iPhone 17 Pro Max with cloud models, so its per-step cost is dominated by the network model call rather than an NPU, and the two numbers below are not a like-for-like comparison. They are what a reader comparing designs should hold side by side. phoneshell's public board in <code>site/results.json</code> records average wall-clock seconds and turns per task for six models across 58 scored tasks. Divided out, that is 7.75 seconds per turn for qwen3-max, 7.85 for gpt-5.1, 9.79 for gemini-3.1-pro-preview, 10.19 for deepseek-v3.2, 10.66 for claude-opus-4.8 and 13.04 for kimi-k3, every one including settle waits, the tree read and the action itself. BlinkAgent's 2.05 seconds is inference only, measured from screenshot arrival to the chosen action.</p>
+
+<table>
+  <thead><tr><th>Model (phoneshell, cloud)</th><th>Avg seconds per task</th><th>Avg turns</th><th>Seconds per turn</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>qwen/qwen3-max</td><td>43.4</td><td>5.6</td><td>7.75</td><td>site/results.json board</td></tr>
+    <tr><td>openai/gpt-5.1</td><td>37.7</td><td>4.8</td><td>7.85</td><td>site/results.json board</td></tr>
+    <tr><td>google/gemini-3.1-pro-preview</td><td>47.0</td><td>4.8</td><td>9.79</td><td>site/results.json board</td></tr>
+    <tr><td>deepseek/deepseek-v3.2</td><td>68.3</td><td>6.7</td><td>10.19</td><td>site/results.json board</td></tr>
+    <tr><td>anthropic/claude-opus-4.8</td><td>46.9</td><td>4.4</td><td>10.66</td><td>site/results.json board</td></tr>
+    <tr><td>moonshotai/kimi-k3</td><td>66.5</td><td>5.1</td><td>13.04</td><td>site/results.json board</td></tr>
+    <tr><td>BlinkAgent (on-device, inference only)</td><td>not comparable</td><td>not reported per task</td><td>2.05</td><td>arXiv:2612.26032, Section 5.2</td></tr>
+  </tbody>
+</table>
+
+<p>The design overlap matters more than the clock. phoneshell already treats the accessibility tree as the primary channel and the picture as support: <code>phoneshell/agent/observation.py</code> sends a 512-pixel-wide frame (about 760 tokens, against about 4,000 for full resolution), and <code>MemoryConfig.skip_image_on_known</code> in <code>phoneshell/config.py</code> drops the image entirely on screens the agent has seen before, saving roughly 700 tokens a step. That is a binary choice, image or no image. BlinkAgent makes it continuous: the tree tells the encoder which regions can be represented by one token and which small controls need all of theirs. Its own attention measurement supports this, with background patches making up 29.6% of visual tokens but drawing 15.9% of attention, and the top 11.1% of tokens in large elements (50,000 pixels or more) taking 80% of the attention.</p>
+
+<p>Three consequences for anyone building this on iOS. iOS exposes a rich accessibility tree through XCUITest, so the input BlinkAgent depends on is available; where it is missing, the paper's own fallback (window-only grouping) costs 2.9 points, not the whole task. Direct action prediction is a model change, not a prompt change: it needs the added heads and roughly 38 GPU hours of training on one RTX PRO 6000, and a cloud API that only returns text cannot use it. And the remaining floor is the encoder, about 70% of a 2.05-second step, plus the 2-second post-action wait that already makes up most of the non-model time in the paper's end-to-end runs. phoneshell's equivalent knob is <code>fast_settle_on_known</code>, which tightens stability polling on familiar apps.</p>
+
+<p>Two caveats limit how far the result travels. The benchmark runs used an Android emulator on a host that forwarded each screenshot and tree to the phone; only the end-to-end and runtime-overhead experiments ran entirely on the device. And BlinkAgent has no answer action, so question-answering tasks were excluded: 90 of 116 AndroidWorld tasks and 90 of 138 AndroidLab tasks were kept, plus all 100 MobileAgentBench tasks. One backbone and one phone were tested.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Sections 2.2, 5.2, 5.3, 5.4, 6, Table 1
+curl -sL https://arxiv.org/html/2612.26032v1 -o blink.html
+tr '\n' ' ' &lt; blink.html | sed 's/&lt;[^&gt;]*&gt;//g' &gt; blink.txt
+grep -o "takes 2.05.s per step" blink.txt
+grep -o "succeeds on 49.33% of tasks" blink.txt
+grep -o "costs about 97.8.ms" blink.txt
+grep -o "only 85.2.ms per step" blink.txt
+grep -o "accounts for about 70% of a step" blink.txt
+grep -o "costs only 2.9 percentage points" blink.txt
+grep -o "731.63 *6.36 *5.81" blink.txt
+
+# phoneshell: seconds per turn from the public board
+python3 -c "import json;b=json.load(open('site/results.json'))['board'];[print(m,round(v['avg_seconds']/v['avg_turns'],2)) for m,v in b.items()]"
+
+# phoneshell: where the tree-first, image-optional choice lives
+sed -n 1,16p phoneshell/agent/observation.py
+grep -n -A12 "class MemoryConfig" phoneshell/config.py</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>The claim that most of BlinkAgent's accuracy comes from direct action prediction rests on one backbone (Qwen2.5-VL-3B), one training set and one phone. We predict that if the method is ported to a second backbone, the direct-prediction variant will beat the same model fine-tuned with text decoding by at least 10 points of task success on AndroidWorld. If a port or replication published by 30 June 2027 shows a gap under 5 points, the 17.7-point gain was specific to this backbone or recipe, and the speedup is the only part that transfers. Separately, if a fully on-device agent on a physical iPhone reports under 3 seconds of inference per step by 31 December 2027 without an accessibility-tree-guided reduction step, the tree is less central to the speedup than this paper's ablation suggests.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Chihun Choi, Jungyoon Shin, Hyosu Kim, Sunjae Lee, Sangeun Oh (Korea University, Chung-Ang University, Sungkyunkwan University), <a href="https://arxiv.org/abs/2612.26032">BlinkAgent: Rethinking On-Device VLM Inference for Low-Latency Mobile GUI Agents</a>, arXiv:2612.26032v1, posted 16 December 2026, abstract, Sections 1 to 6, Table 1, Appendices A to D, <a href="https://arxiv.org/html/2612.26032v1">HTML full text</a> read 22 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>site/results.json</code> (board), <code>phoneshell/agent/observation.py</code> and <code>phoneshell/config.py</code>, read 22 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
