@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A quarter of a web agent&#x27;s memory went stale after 80 interface changes, and deleting the suspects scored within 1.1 points of repairing them - Blolabel</title>
+<meta name="description" content="WebArena-Drift (arXiv:2612.11614, 7 December 2026) changed 80 interface elements across four sites and found 25.9% and 23.1% of two Gemini agents&#x27; memories stale. Repairing suspect memories reached 51.2% and 54.3% task success; deleting them reached 50.8% and 53.2% for about 17% of the cost. We ran the same kinds of change through phoneshell&#x27;s screen memory: two of four mislead it.">
+<link rel="canonical" href="https://blolabel.ai/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing/">
+<meta property="og:title" content="A quarter of a web agent&#x27;s memory went stale after 80 interface changes, and deleting the suspects scored within 1.1 points of repairing them - Blolabel">
+<meta property="og:description" content="WebArena-Drift (arXiv:2612.11614, 7 December 2026) changed 80 interface elements across four sites and found 25.9% and 23.1% of two Gemini agents&#x27; memories stale. Repairing suspect memories reached 51.2% and 54.3% task success; deleting them reached 50.8% and 53.2% for about 17% of the cost. We ran the same kinds of change through phoneshell&#x27;s screen memory: two of four mislead it.">
+<meta property="og:url" content="https://blolabel.ai/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A quarter of a web agent's memory went stale after 80 interface changes, and deleting the suspects scored within 1.1 points of repairing them", "description": "WebArena-Drift (arXiv:2612.11614, 7 December 2026) changed 80 interface elements across four sites and found 25.9% and 23.1% of two Gemini agents' memories stale. Repairing suspect memories reached 51.2% and 54.3% task success; deleting them reached 50.8% and 53.2% for about 17% of the cost. We ran the same kinds of change through phoneshell's screen memory: two of four mislead it.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "url": "https://blolabel.ai/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift", "url": "https://arxiv.org/abs/2612.11614", "datePublished": "2026-12-07"}], "citation": ["https://arxiv.org/abs/2612.11614", "https://arxiv.org/html/2612.11614v1", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-22">22 December 2026</time>
+    <span>9 min read</span>
+  </div>
+  <h1>A quarter of a web agent&#x27;s memory went stale after 80 interface changes, and deleting the suspects scored within 1.1 points of repairing them</h1>
+  <p class="standfirst">WebArena-Drift (arXiv:2612.11614, 7 December 2026) changed 80 interface elements across four sites and found 25.9% and 23.1% of two Gemini agents&#x27; memories stale. Repairing suspect memories reached 51.2% and 54.3% task success; deleting them reached 50.8% and 53.2% for about 17% of the cost. We ran the same kinds of change through phoneshell&#x27;s screen memory: two of four mislead it.</p>
+
+<p>After 80 scripted changes to four websites, 25.9% of the memories a Gemini-2.5-Flash agent had stored, and 23.1% of Gemini-2.5-Pro's, gave directions that no longer matched the interface. The result is from WebArena-Drift (arXiv:2612.11614v1, posted 7 December 2026). The authors' fix, redoing the original task to rewrite each suspect memory, reached 51.2% and 54.3% task success. Simply deleting the suspects reached 50.8% and 53.2%, at about 17% of the maintenance cost.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/a-quarter-of-agent-memory-went-stale-deleting-nearly-matched-repairing-hero.png" alt="Abstract technical illustration on a dark background: a lattice of glowing index cards linked to a shifting grid, about a quarter of the cards dimmed and misaligned with the grid beneath them, a few being lifted out.">
+</figure>
+
+<h2 id="method">Samsung and KT researchers changed the sites and left the memories alone</h2>
+
+<p>Jinmyeong An (Samsung Electronics), Solee Im (KT) and Seonjeong Hwang (listed as an independent researcher) split 655 WebArena tasks across shopping, shopping_admin, gitlab and reddit into 526 for building memory and 129 for testing. Memories come from ReasoningBank's extraction procedure: up to three written tips per training task, with the single closest source task retrieved at test time. Then a Playwright script altered each page on load. It applied 43 renames, 27 menu moves (19 into a new menu, 8 into an existing one) and 10 inserted confirmation prompts, 20 rules per site. Every task stayed solvable.</p>
+
+<p>One worked example: a memory says to click the main "Reports" link. The script renames Reports to Analytics. Gemini-2.5-Pro, citing the memory, clicks "Go to Advanced Reporting" instead and fails shopping_admin task 710, which it had passed before the rename.</p>
+
+<p>The 25% figure is a stress-test result, not a forecast. The authors picked elements that memories retrieved for the test queries mention by name, so the changes land where memory is most exposed. How often real sites or apps break stored tips is not reported.</p>
+
+<table>
+  <thead><tr><th>Measurement</th><th>Gemini-2.5-Flash</th><th>Gemini-2.5-Pro</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Memories judged stale after the changes</td><td>25.9%</td><td>23.1%</td><td>Table 3</td></tr>
+    <tr><td>Stale share after MemoryRepair</td><td>20.5%</td><td>20.3%</td><td>Table 3</td></tr>
+    <tr><td>Stale share after a full rebuild</td><td>7.9%</td><td>6.3%</td><td>Table 6</td></tr>
+    <tr><td>Gain from memory before the changes</td><td>+6.2 points</td><td>+5.4 points</td><td>Table 3</td></tr>
+    <tr><td>Gain from the same memory after</td><td>+3.1 points</td><td>-3.9 points</td><td>Table 3</td></tr>
+    <tr><td>Shrinkage of that gain, 95% interval</td><td>3.1 [-7.0, 12.4]</td><td>9.3 [-0.8, 20.2]</td><td>Table 11</td></tr>
+    <tr><td>Success with old memory, before to after</td><td>52.7% to 44.2% (p = .043)</td><td>61.2% to 50.4% (p = .004)</td><td>Tables 5, 10</td></tr>
+    <tr><td>Success with no memory, before to after</td><td>46.5% to 41.1% (p = .248)</td><td>55.8% to 54.3% (p = .851)</td><td>Tables 5, 10</td></tr>
+    <tr><td>Repair lift over unrepaired memory</td><td>+7.0 points (p = .093)</td><td>+3.9 points (p = .442)</td><td>Table 10</td></tr>
+    <tr><td>Success: suspects deleted / repaired</td><td>50.8% / 51.2%</td><td>53.2% / 54.3%</td><td>Table 6</td></tr>
+    <tr><td>Maintenance cost: delete / repair / rebuild</td><td>$0.6 / $3.5 / $35.2</td><td>$3.6 / $21.1 / $179.0</td><td>Table 13</td></tr>
+    <tr><td>Tasks that later used a repaired memory</td><td>9.3%</td><td>8.5%</td><td>Table 4</td></tr>
+    <tr><td>Result on a phone or a native app</td><td>not reported</td><td>not reported</td><td>Section 6</td></tr>
+  </tbody>
+</table>
+
+<p>Read the p-values before the headline. Success with old memory fell significantly for both models. But the agent without memory slipped too, and the quantity that isolates memory, the shrinkage of its gain, has a 95% interval that includes zero for both models. The repair lift is not significant either, which the authors state. What the paper establishes firmly is that the memories went stale: its judge agreed with human labels on 96.8% of 526 entries, and humans found slightly more staleness (27.2%) than the judge did.</p>
+
+<h2 id="mechanism">Repair waits for a failure, so most stale memories are never looked at</h2>
+
+<p>MemoryRepair acts when two model calls agree: an automatic evaluator says the task failed, and a Memory Tracer says the retrieved memory caused it. Only then is the memory's source task run again on the changed site and the entry rewritten. That happened in 24.8% of Flash test tasks and 19.4% of Pro's. The rewritten entry helps only if a later task retrieves it, which 9.3% and 8.5% did.</p>
+
+<svg viewBox="0 0 860 368" style="width:100%;height:auto" role="img" aria-label="Flow diagram of MemoryRepair from arXiv:2612.11614. Memories built from 526 training tasks on the original site meet 80 interface changes: 43 renames, 27 menu moves and 10 confirmation prompts. Each test task retrieves one memory. If an automatic evaluator says the task failed and a Memory Tracer says the memory caused it, the memory&#x27;s source task is redone on the changed site and the memory rewritten for later tasks. Otherwise nothing changes. The tracer flags 35 of 59 failures with a stale memory and 22 of 67 failures with a memory that was not stale."><rect x="0" y="0" width="860" height="368" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2"><text x="20.0" y="28.0" font-size="13.5" text-anchor="start" fill="#e9ecf2" font-weight="600">MemoryRepair: a failed task is the only signal that a stored memory may be stale (arXiv:2612.11614)</text><rect x="20" y="56" width="150" height="78" rx="8" fill="#5b6b8c"/><text x="95.0" y="84.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Old site, E0</text><text x="95.0" y="99.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">526 training tasks</text><text x="95.0" y="114.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">become memories</text><line x1="170" y1="95" x2="196" y2="95" stroke="#8893a8" stroke-width="1.6"/><polygon points="196,95 189.0,91.0 189.0,99.0" fill="#8893a8"/><rect x="196" y="56" width="150" height="78" rx="8" fill="#7a4b2a"/><text x="271.0" y="84.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">80 UI changes</text><text x="271.0" y="99.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">43 renames, 27 menu</text><text x="271.0" y="114.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">moves, 10 confirms</text><line x1="346" y1="95" x2="372" y2="95" stroke="#8893a8" stroke-width="1.6"/><polygon points="372,95 365.0,91.0 365.0,99.0" fill="#8893a8"/><rect x="372" y="56" width="150" height="78" rx="8" fill="#5b6b8c"/><text x="447.0" y="84.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Test task in E1</text><text x="447.0" y="99.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">top-1 memory</text><text x="447.0" y="114.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">is retrieved</text><line x1="522" y1="95" x2="548" y2="95" stroke="#8893a8" stroke-width="1.6"/><polygon points="548,95 541.0,91.0 541.0,99.0" fill="#8893a8"/><rect x="548" y="56" width="132" height="78" rx="8" fill="#5b6b8c"/><text x="614.0" y="84.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Autoeval</text><text x="614.0" y="99.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">did the task</text><text x="614.0" y="114.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">fail?</text><line x1="680" y1="95" x2="706" y2="95" stroke="#8893a8" stroke-width="1.6"/><polygon points="706,95 699.0,91.0 699.0,99.0" fill="#8893a8"/><rect x="706" y="56" width="134" height="78" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="773.0" y="84.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Memory Tracer</text><text x="773.0" y="99.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">did this memory</text><text x="773.0" y="114.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">cause it?</text><line x1="773" y1="134" x2="773" y2="190" stroke="#e8a33d" stroke-width="1.6"/><polygon points="773,190 777.0,183.0 769.0,183.0" fill="#e8a33d"/><text x="763.0" y="166.0" font-size="10.5" text-anchor="end" fill="#cfd6e4" font-weight="400">fail + yes</text><line x1="614" y1="134" x2="614" y2="190" stroke="#8893a8" stroke-width="1.6"/><polygon points="614,190 618.0,183.0 610.0,183.0" fill="#8893a8"/><text x="604.0" y="166.0" font-size="10.5" text-anchor="end" fill="#cfd6e4" font-weight="400">pass: keep as is</text><rect x="548" y="190" width="132" height="70" rx="8" fill="#5b6b8c"/><text x="614.0" y="221.5" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">No change</text><text x="614.0" y="236.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">memory untouched</text><rect x="706" y="190" width="134" height="70" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="773.0" y="214.0" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Repair</text><text x="773.0" y="229.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">redo source task</text><text x="773.0" y="244.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">without memory</text><path d="M773 260 V286 H447 V141" fill="none" stroke="#e8a33d" stroke-width="1.6"/><polygon points="447,134 443,141 451,141" fill="#e8a33d"/><text x="610.0" y="302.0" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">rewritten memory serves later tasks only; the failed task is not rerun</text><text x="20.0" y="206.0" font-size="11" text-anchor="start" fill="#e9ecf2" font-weight="600">What the tracer flags among failed tasks</text><text x="20.0" y="226.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="400">memory really was stale: 35 of 59 (59.3%)</text><text x="20.0" y="244.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="400">memory was not stale: 22 of 67 (32.8%)</text><text x="20.0" y="330.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="400">A stale memory that does not lead to a detected failure is never examined, so staleness falls only to 20.5% (Flash) and 20.3% (Pro).</text><text x="20.0" y="354.0" font-size="9.5" text-anchor="start" fill="#8893a8" font-weight="400">Source: arXiv:2612.11614v1, Section 4, Tables 1, 2 and 3, Appendix C.6, read 22 December 2026.</text></g></svg>
+
+<p>The tracer is a weak detector. Across both models it flagged 35 of 59 failures where the memory really was stale (59.3%), and 22 of 67 where it was not (32.8%). The authors note that these labels measure staleness and not cause. Even so, a filter that misses four in ten stale entries and accuses a third of the sound ones explains why the stale share only moved from 25.9% to 20.5%, and from 23.1% to 20.3%.</p>
+
+<svg viewBox="0 0 860 386" style="width:100%;height:auto" role="img" aria-label="Two horizontal bar charts of task success on the changed sites from arXiv:2612.11614. Gemini-2.5-Flash: no memory 41.1%, unrepaired old memory 44.2%, random 20% deleted 39.5%, suspects deleted 50.8%, suspects repaired 51.2%, all memory rebuilt 58.1%. Gemini-2.5-Pro: 54.3%, 50.4%, 51.2%, 53.2%, 54.3% and 61.2%. Deleting suspect memories scores within 0.4 and 1.1 points of repairing them at about 17% of the maintenance cost."><rect x="0" y="0" width="860" height="386" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2"><text x="20.0" y="28.0" font-size="13.5" text-anchor="start" fill="#e9ecf2" font-weight="600">Task success on the changed sites: deleting suspect memories lands next to repairing them</text><text x="200.0" y="58.0" font-size="11" text-anchor="start" fill="#cfd6e4" font-weight="600">Gemini-2.5-Flash</text><line x1="200.0" y1="68" x2="200.0" y2="290" stroke="#2c3344" stroke-width="1"/><text x="200.0" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0%</text><line x1="260.0" y1="68" x2="260.0" y2="290" stroke="#2c3344" stroke-width="1"/><text x="260.0" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">20%</text><line x1="320.0" y1="68" x2="320.0" y2="290" stroke="#2c3344" stroke-width="1"/><text x="320.0" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">40%</text><line x1="380.0" y1="68" x2="380.0" y2="290" stroke="#2c3344" stroke-width="1"/><text x="380.0" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">60%</text><text x="190.0" y="89.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">No memory</text><rect x="200" y="74" width="123.3" height="22" fill="#46516a"/><text x="329.3" y="89.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">41.1%</text><text x="190.0" y="125.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Old memory, unrepaired</text><rect x="200" y="110" width="132.6" height="22" fill="#7a4b2a"/><text x="338.6" y="125.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">44.2%</text><text x="190.0" y="161.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Random 20% deleted</text><rect x="200" y="146" width="118.5" height="22" fill="#5b6b8c"/><text x="324.5" y="161.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">39.5%</text><text x="190.0" y="197.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Suspects deleted</text><rect x="200" y="182" width="152.4" height="22" fill="#e8a33d"/><text x="358.4" y="197.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">50.8%</text><text x="190.0" y="233.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Suspects repaired</text><rect x="200" y="218" width="153.6" height="22" fill="#e8a33d"/><text x="359.6" y="233.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">51.2%</text><text x="190.0" y="269.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">All memory rebuilt</text><rect x="200" y="254" width="174.3" height="22" fill="#5b6b8c"/><text x="380.3" y="269.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">58.1%</text><text x="620.0" y="58.0" font-size="11" text-anchor="start" fill="#cfd6e4" font-weight="600">Gemini-2.5-Pro</text><line x1="620.0" y1="68" x2="620.0" y2="290" stroke="#2c3344" stroke-width="1"/><text x="620.0" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0%</text><line x1="671.4" y1="68" x2="671.4" y2="290" stroke="#2c3344" stroke-width="1"/><text x="671.4" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">20%</text><line x1="722.9" y1="68" x2="722.9" y2="290" stroke="#2c3344" stroke-width="1"/><text x="722.9" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">40%</text><line x1="774.3" y1="68" x2="774.3" y2="290" stroke="#2c3344" stroke-width="1"/><text x="774.3" y="305.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">60%</text><text x="610.0" y="89.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">No memory</text><rect x="620" y="74" width="139.6" height="22" fill="#46516a"/><text x="765.6" y="89.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">54.3%</text><text x="610.0" y="125.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Old memory, unrepaired</text><rect x="620" y="110" width="129.6" height="22" fill="#7a4b2a"/><text x="755.6" y="125.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">50.4%</text><text x="610.0" y="161.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Random 20% deleted</text><rect x="620" y="146" width="131.7" height="22" fill="#5b6b8c"/><text x="757.7" y="161.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">51.2%</text><text x="610.0" y="197.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Suspects deleted</text><rect x="620" y="182" width="136.8" height="22" fill="#e8a33d"/><text x="762.8" y="197.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">53.2%</text><text x="610.0" y="233.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Suspects repaired</text><rect x="620" y="218" width="139.6" height="22" fill="#e8a33d"/><text x="765.6" y="233.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">54.3%</text><text x="610.0" y="269.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">All memory rebuilt</text><rect x="620" y="254" width="157.4" height="22" fill="#5b6b8c"/><text x="783.4" y="269.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">61.2%</text><text x="305.0" y="326.0" font-size="10" text-anchor="middle" fill="#8893a8" font-weight="400">task success rate, x axis</text><text x="710.0" y="326.0" font-size="10" text-anchor="middle" fill="#8893a8" font-weight="400">task success rate, x axis</text><text x="20.0" y="350.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="400">Extra maintenance cost, Flash / Pro: delete $0.6 / $3.6, repair $3.5 / $21.1, rebuild $35.2 / $179.0.</text><text x="20.0" y="372.0" font-size="9.5" text-anchor="start" fill="#8893a8" font-weight="400">Source: arXiv:2612.11614v1, Tables 5, 6 and 13, 129 test tasks, read 22 December 2026.</text></g></svg>
+
+<p>Deletion holds up because the alternative to a bad tip is an agent that looks at the page. On Pro, unrepaired memory (50.4%) was worse than none (54.3%), and repair only got back to level. The targeting matters: deleting a random 20% left Flash at 39.5%, below both. A full rebuild won outright at 58.1% and 61.2%, for roughly ten times the price of repair on Flash and 8.5 times on Pro.</p>
+
+<p>One caution about the deletion figures, from our own arithmetic. With 129 tasks and missing runs counted as failures, a success rate must be a whole number of tasks over 129. The values 50.8% and 53.2% are not: 65 of 129 is 50.4% and 66 is 51.2%. Both fit a denominator of 124 or 126. The paper does not explain this, so treat the gap between deleting and repairing as approximate. The repair, rebuild and no-memory rates all check out against 129.</p>
+
+<h2 id="what-it-means">phoneshell forgets safely when a button is renamed and misleads when a step is added</h2>
+
+<p>phoneshell keeps a comparable store for iPhone apps. <code>phoneshell/memory.py</code> fingerprints each screen's layout, counts where each control led, and on a screen seen at least twice tells the model what those controls did and drops the screenshot. We ran the paper's kinds of change through that code with synthetic screens, after nine visits in which "Reports" opened a reports page. No phone was involved.</p>
+
+<table>
+  <thead><tr><th>Change (paper's operator)</th><th>Does phoneshell still recognise the screen?</th><th>What the model is told</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Button renamed, no accessibility identifier</td><td>No</td><td>Nothing; the screen is treated as new</td><td>our script, below</td></tr>
+    <tr><td>Button renamed, same identifier</td><td>Yes</td><td>The old name, "Reports", for a button now reading "Analytics"</td><td>our script, below</td></tr>
+    <tr><td>Button moved into a menu</td><td>No</td><td>Nothing; the screen is treated as new</td><td>our script, below</td></tr>
+    <tr><td>Confirmation sheet inserted after the tap</td><td>Yes</td><td>The old destination, until the 10th contrary visit</td><td>our script, below</td></tr>
+  </tbody>
+</table>
+
+<p>Two of the four fail safe. A rename or a move changes the fingerprint, the screen counts as unknown, and the agent pays for a full look. That is the useful side of a fingerprint that <a href="/blog/fingerprint-splits-more-than-it-merges/">splits screens more than it merges them</a>.</p>
+
+<p>The other two do not. With a stable identifier the screen is still "known", the hint prints the label stored on first sight, and the picture that would expose the mismatch is withheld. We had previously flagged that stored label as a <a href="/blog/phone-memory-keeps-what-the-screen-said/">security problem</a>; an app update makes it an accuracy problem as well. With an added confirmation sheet, the hint keeps naming the old destination until contrary visits outnumber the old ones: ten, after nine good ones. The module's docstring says "a transition that stops holding decays". The code has no decay. <code>record_action</code> only increments a count, and <code>best_outcome</code> returns the largest.</p>
+
+<p>Nothing in the store records the app's version either, so an App Store update invalidates nothing. The only removal path is <code>forget</code>, called by hand for one app or for all of them. Recorded macros are stricter: <code>replay</code> checks for expected text before a step, stops when it is missing and hands the screen back to the model. A macro's failure count is stored and displayed, but no failure count retires it.</p>
+
+<p>What we would change, as a judgement drawn from one paper and one script:</p>
+
+<ul>
+  <li><strong>Drop before you repair.</strong> When a control leads somewhere its memory did not predict, stop printing that route. The next visit relearns it for free, since phoneshell's memory is written by ordinary use and needs no paid re-exploration.</li>
+  <li><strong>Store the app version with the screens.</strong> On a version change, keep the entries but require a fresh confirmation before hinting or withholding the screenshot. This needs no failure signal, which is the part the paper's tracer gets wrong most.</li>
+  <li><strong>Print the live label.</strong> The current element is already in hand when the hint is built.</li>
+</ul>
+
+<p>The transfer has limits. The paper's agent reads prose advice and can be talked into a wrong plan; phoneshell's hint is a short line attached to a control that is on screen now. A wrong hint there probably costs less. We have not measured it.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>The paper's code is promised on publication, so today only its tables can be checked. These commands pull the figures and recompute the p-values and the denominator problem.</p>
+
+<pre><code>curl -sL https://arxiv.org/html/2612.11614v1 -o drift.html
+tr '\n' ' ' &lt; drift.html | sed 's/&lt;[^&gt;]*&gt;/ /g' | tr -s ' ' &gt; drift.txt
+grep -oE "MSR values of 25.9.{1,20} for Flash and 23.1" drift.txt
+grep -oE "MemoryRepair-Delete 200 0 0.6 MemoryRepair 200 387 3.5" drift.txt
+grep -o "Delete 50.8 21.1 53.2 22.1" drift.txt
+
+python3 - &lt;&lt;'EOF'
+from math import comb
+for name, b, c in [("Flash drift",18,7),("Pro drift",18,4),("Flash repair",7,16),("Pro repair",11,16)]:
+    n = b + c; k = min(b, c)
+    print(name, round(min(1, 2*sum(comb(n,i) for i in range(k+1))/2**n), 3))
+for rate in (50.8, 53.2, 51.2, 54.3):
+    print(rate, [n for n in range(120,130) if any(round(100*k/n,1)==rate for k in range(n+1))])
+EOF</code></pre>
+
+<p>The phoneshell table comes from this script. Save it as <code>drift_check.py</code> in a checkout of the repository and run <code>python3 drift_check.py</code>. It writes to temporary folders and leaves your real memory store alone.</p>
+
+<pre><code>import sys, tempfile, pathlib
+sys.path.insert(0, ".")
+import phoneshell.memory as m
+from phoneshell.perception.tree import Element
+def scr(*c): return [Element(idx=i, type="Button", label=l, identifier=d, x=20, y=100+60*i, w=200, h=40) for i,(l,d) in enumerate(c)]
+A, REP = "com.example.shop", scr(("Sales",""),("Orders",""))
+def learned(home):
+    m.STORE = pathlib.Path(tempfile.mkdtemp()); mem = m.AppMemory()
+    mem.see(A, REP); mem.name_screen(A, REP, "Reports page")
+    for _ in range(9): mem.see(A, home); mem.record_action(A, home, home[0], A, REP)
+    mem.name_screen(A, home, "Home"); return mem
+def show(tag, mem, now):
+    s = mem.recall(A, now); print(tag, "| known:", bool(s and s.known), "|", (mem.hint(s, now) or "(no hint)").split("\n")[-1].strip())
+old, oldid = scr(("Reports",""),("Cart","")), scr(("Reports","nav.reports"),("Cart","nav.cart"))
+show("rename, no identifier ", learned(old), scr(("Analytics",""),("Cart","")))
+show("rename, same identifier", learned(oldid), scr(("Analytics","nav.reports"),("Cart","nav.cart")))
+show("moved into a menu     ", learned(old), scr(("More actions",""),("Cart","")))
+mem, modal, n = learned(old), scr(("Confirm",""),("Cancel","")), 0
+mem.see(A, modal); mem.name_screen(A, modal, "Confirm sheet")
+while "Reports page" in mem.hint(mem.recall(A, old), old): mem.see(A, old); mem.record_action(A, old, old[0], A, modal); n += 1
+show(f"confirmation added, after {n} contrary visits", mem, old)</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>Our claim is that dropping suspect memories is close enough to repairing them that repair has to justify its cost. We predict that when the benchmark's code is released, or in any independent replication published by 30 September 2027, delete and repair will land within 3 points of each other on the 129 tasks for both Gemini models. A repair lead of 5 points or more on either one would prove us wrong. So would a longer run: these tests end after 129 tasks, and deletion keeps shrinking the store while repair does not.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Jinmyeong An, Solee Im, Seonjeong Hwang, <a href="https://arxiv.org/abs/2612.11614">When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift</a>, arXiv:2612.11614v1, posted 7 December 2026, Sections 3 to 6, Tables 1 to 13, Appendices A to C, <a href="https://arxiv.org/html/2612.11614v1">HTML full text</a> read 22 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/memory.py</code>, <code>phoneshell/actions.py</code>, <code>phoneshell/agent/macros.py</code> at commit bdefd96, read and run 22 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
