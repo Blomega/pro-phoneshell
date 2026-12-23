@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight frames of screen history drop Qwen3-VL-8B from 85% to 9% on moving targets, and phoneshell&#x27;s benchmark runner keeps three - Blolabel</title>
+<meta name="description" content="Clicking the Past (arXiv:2612.33907, 21 December 2026) shows that prepending earlier screenshots pulls clicks to where a moved target used to be: on 167 real moving desktop recordings Qwen3-VL-8B falls from 85% to 9%, with 53% of clicks on the old slot. Reading history in one call and clicking on the current frame alone in a second call restores 81%. phoneshell already takes coordinates from the current tree, but hands the choice over as a positional id while keeping three numbered screenshots in context.">
+<link rel="canonical" href="https://blolabel.ai/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent/">
+<meta property="og:title" content="Eight frames of screen history drop Qwen3-VL-8B from 85% to 9% on moving targets, and phoneshell&#x27;s benchmark runner keeps three - Blolabel">
+<meta property="og:description" content="Prepending earlier screenshots pulls an agent&#x27;s click to where a moved target used to be. One call to read history and a second call on the current frame alone fixes it without retraining.">
+<meta property="og:url" content="https://blolabel.ai/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Eight frames of screen history drop Qwen3-VL-8B from 85% to 9% on moving targets, and phoneshell's benchmark runner keeps three", "description": "Clicking the Past (arXiv:2612.33907, 21 December 2026) shows that prepending earlier screenshots pulls clicks to where a moved target used to be: on 167 real moving desktop recordings Qwen3-VL-8B falls from 85% to 9%, with 53% of clicks on the old slot. Reading history in one call and clicking on the current frame alone in a second call restores 81%. phoneshell already takes coordinates from the current tree, but hands the choice over as a positional id while keeping three numbered screenshots in context.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "url": "https://blolabel.ai/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent-hero.png", "citation": ["https://arxiv.org/abs/2612.33907", "https://arxiv.org/html/2612.33907v1", "https://arxiv.org/abs/2611.41659", "https://openai.com/index/meet-skydive/", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-22">22 December 2026</time>
+    <span>9 min read</span>
+  </div>
+  <h1>Eight frames of screen history drop Qwen3-VL-8B from 85% to 9% on moving targets, and phoneshell&#x27;s benchmark runner keeps three</h1>
+  <p class="standfirst">Give a vision-language agent the last eight screenshots instead of only the current one, and it clicks where the target used to be. On 167 real desktop recordings in which the target moved, Qwen3-VL-8B hits 142 targets (85%) from the final frame alone and 15 (9%) when the seven earlier frames are prepended, with 88 clicks (53%) landing in the target's old box. The paper is <a href="https://arxiv.org/abs/2612.33907">Clicking the Past</a>, arXiv:2612.33907v1, posted 21 December 2026.</p>
+
+<p>The fix needs no training. The same frozen model is called twice: once with the history, to say which element is meant, and once with the current frame alone, to say where it is. That restores Qwen3-VL-8B to 136 of 167 (81%) with zero old-slot clicks while keeping all eight frames available. Three closed models given the same eight frames in a single call did not have the problem at all: GPT-6.3 Astra 139 (83%), Gemini 4 Carbon 143 (86%) and Claude Fable 5.2 147 (88%), each with 0 of 167 old-slot clicks.</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent-hero.png" alt="Abstract technical illustration on a dark background: a stack of translucent offset panels fading into the distance, with a faint glowing marker left behind on an older panel and a bright marker on the front panel, slightly displaced from it.">
+</figure>
+
+<h2 id="method">A named target on a settled screen still loses up to 195 of 200 hits once history is prepended</h2>
+
+<p>The authors are Tianyu Ding, Jinxin Zhou and Luming Liang; the corresponding address is at microsoft.com. Their motivation is the move from turn-by-turn screenshot loops to desktop video streams, and they name OpenAI's Skydive, for which they cite response-time speedups of 17 to 26 times. The controlled benchmark is 300 lossless 1280 by 800 Chromium sequences across 20 interface views, eight frames each at 2 Hz. In every sequence the target moves before frame 8 (insertion, scrolling, reordering or sliding) and then sits still on the final screen. A click inside the current box scores; a click inside any earlier box of the target is an old-slot error; unparseable replies stay in the denominator as misses.</p>
+
+<p>There are two tracks. Track 1 (200 sequences) names the target in the prompt, so the final frame alone is sufficient and the earlier frames carry zero needed information. Track 2 (100 sequences) asks for whichever of four controls briefly showed an Urgent badge in frames 1 to 4, a badge that is gone by frame 8. Track 2 is built in 25 quartets that share the same prompt and frames 5 to 8, so any single-frame model is capped at 25 of 100.</p>
+
+<table>
+  <thead><tr><th>Model</th><th>T1 Single</th><th>T1 Direct-8</th><th>T1 old-slot</th><th>T1 Final x8</th><th>T2 Single</th><th>T2 Direct-8</th><th>T2 Joint name / hit</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Qwen3-VL-8B</td><td>197</td><td>2</td><td>184</td><td>192</td><td>16</td><td>0</td><td>100 / 2</td><td>Table 1</td></tr>
+    <tr><td>Qwen3-VL-4B</td><td>196</td><td>31</td><td>152</td><td>187</td><td>11</td><td>2</td><td>99 / 6</td><td>Table 1</td></tr>
+    <tr><td>GUI-Owl 4B</td><td>199</td><td>112</td><td>71</td><td>190</td><td>15</td><td>12</td><td>96 / 18</td><td>Table 1</td></tr>
+    <tr><td>UI-TARS 7B</td><td>200</td><td>42</td><td>114</td><td>170</td><td>12</td><td>0</td><td>no names / 1</td><td>Table 1</td></tr>
+    <tr><td>MOSS (images)</td><td>185</td><td>58</td><td>87</td><td>168</td><td>11</td><td>3</td><td>89 / 8</td><td>Table 1</td></tr>
+    <tr><td>Molmo2-O-7B</td><td>190</td><td>24</td><td>142</td><td>166</td><td>15</td><td>3</td><td>69 / 6</td><td>Table 1</td></tr>
+    <tr><td>Kimi-VL-A3B</td><td>200</td><td>45</td><td>147</td><td>198</td><td>15</td><td>3</td><td>no names / 9</td><td>Table 1</td></tr>
+    <tr><td>InternVL3-9B</td><td>188</td><td>95</td><td>46</td><td>139</td><td>14</td><td>16</td><td>62 / 1</td><td>Table 1</td></tr>
+  </tbody>
+</table>
+
+<p>Columns: Single is frame 8 only. Direct-8 is frames 1 to 8 in one call. Final x8 is eight copies of frame 8, the same image-token budget as Direct-8 with no history in it. Track 1 counts are out of 200, Track 2 out of 100. Joint asks for the target's name on line one and the click on line two of a single reply; UI-TARS and Kimi-VL answer in an action template and emit no standalone names.</p>
+
+<p>Three rows carry the argument. Qwen3-VL-8B goes from 197 to 2 of 200 on Track 1, with 184 clicks in old boxes and zero invalid replies, while Final x8 keeps 192: token load is not the cause, the earlier pictures of the same target are. On Track 2 the same model writes the right title on 100 of 100 histories and puts the click in the current box on 2 of them. Scale does not cure it either: on 64 vanished-cue tasks the 235B and 397B open models score 8 and 30 of 64 under Direct-8 (the abstract rounds these to 13% and 47%), and 64 of 64 with decoupling.</p>
+
+<svg viewBox="0 0 820 344" style="width:100%;height:auto" role="img" aria-label="Bar chart of click accuracy on 167 real moving desktop recordings from ScreenSpot-Efficiency, from arXiv:2612.33907 Figure 4a. Qwen3-VL-8B hits 142 of 167 targets (85 percent) when given only the current frame, falls to 15 of 167 (9 percent) when the seven earlier frames are prepended in one call, with 88 of 167 clicks (53 percent) landing where the target used to be, and recovers to 136 of 167 (81 percent) with Decoupled Grounding. With the same eight frames in one call, GPT-6.3 Astra hits 139 (83 percent), Gemini 4 Carbon 143 (86 percent) and Claude Fable 5.2 147 (88 percent), each with zero old-slot clicks.">
+<rect x="0" y="0" width="820" height="344" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="28" font-size="13.5" font-weight="600">Hits on 167 real moving recordings, target box in the final frame (arXiv:2612.33907, Fig. 4a)</text>
+<line x1="330.0" y1="50" x2="330.0" y2="306" stroke="#2a3245" stroke-width="1"/>
+<text x="330.0" y="322" font-size="10" text-anchor="middle" fill="#c4ccda">0%</text>
+<line x1="442.5" y1="50" x2="442.5" y2="306" stroke="#2a3245" stroke-width="1"/>
+<text x="442.5" y="322" font-size="10" text-anchor="middle" fill="#c4ccda">25%</text>
+<line x1="555.0" y1="50" x2="555.0" y2="306" stroke="#2a3245" stroke-width="1"/>
+<text x="555.0" y="322" font-size="10" text-anchor="middle" fill="#c4ccda">50%</text>
+<line x1="667.5" y1="50" x2="667.5" y2="306" stroke="#2a3245" stroke-width="1"/>
+<text x="667.5" y="322" font-size="10" text-anchor="middle" fill="#c4ccda">75%</text>
+<line x1="780.0" y1="50" x2="780.0" y2="306" stroke="#2a3245" stroke-width="1"/>
+<text x="780.0" y="322" font-size="10" text-anchor="middle" fill="#c4ccda">100%</text>
+<text x="555.0" y="338" font-size="10" text-anchor="middle" fill="#c4ccda">share of 167 clips where the click lands inside the current target box</text>
+<text x="320" y="75.0" font-size="10.5" text-anchor="end">Qwen3-VL-8B, current frame only (Single)</text>
+<rect x="330" y="58" width="382.6" height="26" rx="3" fill="#6b7a99"/>
+<text x="718.6" y="75.0" font-size="10.5" font-weight="600">142/167 (85%)</text>
+<text x="320" y="115.0" font-size="10.5" text-anchor="end">Qwen3-VL-8B, 8 frames in one call (Direct-8)</text>
+<rect x="330" y="98" width="40.4" height="26" rx="3" fill="#e8a33d"/>
+<text x="376.4" y="115.0" font-size="10.5" font-weight="600">15/167 (9%)</text>
+<text x="320" y="155.0" font-size="10.5" text-anchor="end">Qwen3-VL-8B, Decoupled Grounding (8 frames)</text>
+<rect x="330" y="138" width="366.5" height="26" rx="3" fill="#6b7a99"/>
+<text x="702.5" y="155.0" font-size="10.5" font-weight="600">136/167 (81%)</text>
+<text x="320" y="195.0" font-size="10.5" text-anchor="end">GPT-6.3 Astra, Direct-8</text>
+<rect x="330" y="178" width="374.6" height="26" rx="3" fill="#6b7a99"/>
+<text x="710.6" y="195.0" font-size="10.5" font-weight="600">139/167 (83%)</text>
+<text x="320" y="235.0" font-size="10.5" text-anchor="end">Gemini 4 Carbon, Direct-8</text>
+<rect x="330" y="218" width="385.3" height="26" rx="3" fill="#6b7a99"/>
+<text x="721.3" y="235.0" font-size="10.5" font-weight="600">143/167 (86%)</text>
+<text x="320" y="275.0" font-size="10.5" text-anchor="end">Claude Fable 5.2, Direct-8</text>
+<rect x="330" y="258" width="396.1" height="26" rx="3" fill="#6b7a99"/>
+<text x="732.1" y="275.0" font-size="10.5" font-weight="600">147/167 (88%)</text>
+</g></svg>
+
+<p>On live, unmodified web apps the error writes to a database. Across unmodified Gitea 1.23.8, Discord and Gridly, the 8B model under Direct-8 scored 0 of 48 settled tasks (47 wrong objects, 42 at old positions). In the paper's own Figure 1 case, two new issues push issue #11 down two rows, the page sits still for 1.5 s, and the model opens #13. Decoupled Grounding took both Qwen3-VL-8B and GUI-Owl to 48 of 48. In five-step autonomous runs, after 19 wrong openings the 8B model pressed back 0 times.</p>
+
+<table>
+  <thead><tr><th>Setting (Qwen3-VL-8B unless named)</th><th>Direct-8</th><th>Decoupled</th><th>Single</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>167 moving SS-E recordings, hits</td><td>15 (88 old-slot)</td><td>136 (0 old-slot)</td><td>142</td><td>Section 4.2</td></tr>
+    <tr><td>220 stationary SS-E controls, hits</td><td>146</td><td>178</td><td>183</td><td>Section 4.2</td></tr>
+    <tr><td>Live Gitea, Discord, Gridly, 48 settled tasks</td><td>0/48</td><td>48/48</td><td>not reported for all 48</td><td>Section 4.3</td></tr>
+    <tr><td>Kimi-VL, same 48 live tasks</td><td>not reported for all 48</td><td>37/48</td><td>not reported for all 48</td><td>Section 4.3</td></tr>
+    <tr><td>Gitea five-step autonomous, target-only closures of 32</td><td>0/32</td><td>15/32 full, 27/32 Name-only</td><td>24/32</td><td>Section 4.3, Fig. 5</td></tr>
+    <tr><td>235B / 397B open models, 64 vanished cues</td><td>8/64 and 30/64</td><td>64/64 and 64/64</td><td>not reported</td><td>Fig. 4c</td></tr>
+  </tbody>
+</table>
+
+<h2 id="mechanism">The stale position enters during prefill, before a single coordinate token is generated</h2>
+
+<p>The authors masked attention in the frozen checkpoints to find where the old coordinates get in. Blocking the history frames only while the model generates the coordinate tokens moved Qwen3-VL-8B from 2 to 20 of 200 on Track 1. Blocking them from the frame-8 visual queries and the post-image prompt queries during prefill moved it to 151 of 200, and either block alone left it at 2 and 24. UI-TARS-1.5-7B, from an earlier Qwen2.5-VL generation, reached 177 of 200 with both blocks. The catch is Track 2: there the history is needed to know which element is meant, and the same single-pass prefill mask leaves 8B at 5 of 100. One pass cannot both see the cue and ignore where it was, which is why the fix is two calls.</p>
+
+<svg viewBox="0 0 820 348" style="width:100%;height:auto" role="img" aria-label="Mechanism diagram of clicking the past and Decoupled Grounding from arXiv:2612.33907. Top row: eight frames go into one call, earlier visual keys contaminate the current-frame and prompt states during prefill, and the click lands on the target's old position; on vanished cues Qwen3-VL-8B names all 100 targets but hits only 2 of 100 current boxes. Bottom row: pass 1 reads the history and returns only the target's visible text, pass 2 is a fresh call on the final frame alone, and accuracy on vanished cues rises from 0 to 16 percent to 90 to 97 percent across seven models with zero losses in 700 paired tests. Masking during coordinate decoding alone lifts Qwen3-VL-8B from 2 to 20 of 200 named targets, while masking during prefill lifts it to 151.">
+<rect x="0" y="0" width="820" height="348" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">Where the stale coordinate enters, and how two calls keep it out (arXiv:2612.33907, Sections 3.2, 3.3)</text>
+<defs><marker id="ah102" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b97b0"/></marker></defs>
+<rect x="20" y="70" width="240" height="92" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="140.0" y="90" font-size="10.5" font-weight="600" text-anchor="middle">Frames 1 to 7 + frame 8</text>
+<text x="140.0" y="106" font-size="9.5" text-anchor="middle" fill="#c4ccda">8 screenshots, 2 Hz,</text>
+<text x="140.0" y="120" font-size="9.5" text-anchor="middle" fill="#c4ccda">target moved before frame 8,</text>
+<text x="140.0" y="134" font-size="9.5" text-anchor="middle" fill="#c4ccda">settled on the final screen</text>
+<rect x="290" y="70" width="240" height="92" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="410.0" y="90" font-size="10.5" font-weight="600" text-anchor="middle">Direct-8: one call</text>
+<text x="410.0" y="106" font-size="9.5" text-anchor="middle" fill="#c4ccda">earlier visual keys leak into</text>
+<text x="410.0" y="120" font-size="9.5" text-anchor="middle" fill="#c4ccda">frame-8 and prompt states</text>
+<text x="410.0" y="134" font-size="9.5" text-anchor="middle" fill="#c4ccda">during prefill</text>
+<rect x="560" y="70" width="240" height="92" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="680.0" y="90" font-size="10.5" font-weight="600" text-anchor="middle">Click lands on the old slot</text>
+<text x="680.0" y="106" font-size="9.5" text-anchor="middle" fill="#c4ccda">Qwen3-VL-8B Track 2:</text>
+<text x="680.0" y="120" font-size="9.5" text-anchor="middle" fill="#c4ccda">names 100/100 targets,</text>
+<text x="680.0" y="134" font-size="9.5" text-anchor="middle" fill="#c4ccda">hits 2/100 current boxes</text>
+<rect x="20" y="214" width="240" height="92" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="140.0" y="234" font-size="10.5" font-weight="600" text-anchor="middle">Pass 1: history in, name out</text>
+<text x="140.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">same frozen model reads</text>
+<text x="140.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">frames 1 to 8, returns the</text>
+<text x="140.0" y="278" font-size="9.5" text-anchor="middle" fill="#c4ccda">target's visible text only</text>
+<rect x="290" y="214" width="240" height="92" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="234" font-size="10.5" font-weight="600" text-anchor="middle">Pass 2: frame 8 only</text>
+<text x="410.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">fresh call, no history keys;</text>
+<text x="410.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">prompt + Pass 1 name are</text>
+<text x="410.0" y="278" font-size="9.5" text-anchor="middle" fill="#c4ccda">the only carry-over</text>
+<rect x="560" y="214" width="240" height="92" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="680.0" y="234" font-size="10.5" font-weight="600" text-anchor="middle">Click lands on the target</text>
+<text x="680.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">Track 2, seven models:</text>
+<text x="680.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">0 to 16% becomes 90 to 97%,</text>
+<text x="680.0" y="278" font-size="9.5" text-anchor="middle" fill="#c4ccda">zero losses in 700 pairs</text>
+<line x1="260" y1="116" x2="288" y2="116" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah102)"/>
+<line x1="530" y1="116" x2="558" y2="116" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah102)"/>
+<line x1="260" y1="260" x2="288" y2="260" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah102)"/>
+<line x1="530" y1="260" x2="558" y2="260" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah102)"/>
+<text x="20" y="58" font-size="10.5" font-weight="600" fill="#e8a33d">One call: history decides what AND where</text>
+<text x="20" y="202" font-size="10.5" font-weight="600" fill="#9fd0a7">Decoupled Grounding: history decides what, the current frame decides where</text>
+<text x="20" y="334" font-size="9.5" fill="#c4ccda">Masking test (Qwen3-VL-8B, Track 1, n=200): blocking history only while coordinates decode: 2 to 20 hits; blocking it from frame-8 and prompt queries in prefill: 151.</text>
+</g></svg>
+
+<p>Two details of the fix matter for anyone copying it. Pass 2 keeps the user's original prompt next to the Pass 1 name: dropping it (Name-only) cut Track 1 to 76 of 200 on Kimi-VL and 138 on UI-TARS, against 199 with it, because a short name can lose a constraint such as which account row in a table. And the handoff is the element's visible text, or a short visual description when labels repeat; for 96 histories with no unique labels a pixel-difference selector picked the right frame 96 of 96 times. The cost is a second call. Shrinking Pass 1's history to half-resolution thumbnails made the two-pass median latency 18 to 65% lower than full-resolution Direct-8 locally (8B: 1,001 ms to 600 ms); against a hosted API it is still a second round trip.</p>
+
+<h2 id="phoneshell">phoneshell already points from the current screen; what it hands over is a slot number</h2>
+
+<p>phoneshell's benchmark runner for OpenRouter models, <code>run_task</code> in <code>phoneshell/bench/openrouter.py</code>, has <code>keep_images=3</code>: <code>_trim_images</code> keeps the last three screenshots in the conversation and replaces older ones with "[earlier screenshot omitted]". Every screenshot goes in as its own user message whose text is "the screen now:", and the two retained older ones keep that label. So the leaderboard's vision models see up to three frames per call, two of them stale and all three captioned as current. That is the paper's Direct setup with three frames instead of eight.</p>
+
+<p>The difference is the action. The model never outputs a coordinate. It calls <code>phone_tap(id)</code>, and <code>PhoneTools._element</code> takes a new snapshot at tap time, finds the element with that index, and <code>tap_element</code> in <code>phoneshell/actions.py</code> taps that element's centre. No pixel from history reaches the coordinate, which is the property Decoupled Grounding's Pass 2 exists to guarantee. On this axis phoneshell's design already follows the paper's rule.</p>
+
+<svg viewBox="0 0 820 348" style="width:100%;height:auto" role="img" aria-label="Flow diagram of phoneshell's OpenRouter benchmark path, read from phoneshell/bench/openrouter.py, phoneshell/perception/tree.py and phoneshell/actions.py. Each observation numbers elements 1 to N in order of clickability, then row (y divided by 4), then x, and draws those numbers on the screenshot. run_task keeps the last three screenshots in the conversation, each labelled the screen now. The model answers with phone_tap and an id number. _element takes a new snapshot at tap time and looks up that id, and tap_element taps the centre of that element from the fresh tree, so no pixels from history reach the coordinate. The handoff between the two is a positional number, so a row inserted above the target shifts every id below it by one.">
+<rect x="0" y="0" width="820" height="348" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2">
+<text x="20" y="26" font-size="13.5" font-weight="600">How phoneshell's benchmark runner turns a choice into a tap (phoneshell/bench/openrouter.py)</text>
+<defs><marker id="ah92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b97b0"/></marker></defs>
+<rect x="20" y="46" width="240" height="106" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="140.0" y="66" font-size="10.5" font-weight="600" text-anchor="middle">phone_observe / any action</text>
+<text x="140.0" y="82" font-size="9.5" text-anchor="middle" fill="#c4ccda">tree ranked by (clickable,</text>
+<text x="140.0" y="96" font-size="9.5" text-anchor="middle" fill="#c4ccda">round(y/4), x), ids 1..N;</text>
+<text x="140.0" y="110" font-size="9.5" text-anchor="middle" fill="#c4ccda">screenshot with numbered boxes</text>
+<rect x="290" y="46" width="240" height="106" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="410.0" y="66" font-size="10.5" font-weight="600" text-anchor="middle">History kept by run_task</text>
+<text x="410.0" y="82" font-size="9.5" text-anchor="middle" fill="#c4ccda">keep_images=3: last three</text>
+<text x="410.0" y="96" font-size="9.5" text-anchor="middle" fill="#c4ccda">screenshots stay in the call,</text>
+<text x="410.0" y="110" font-size="9.5" text-anchor="middle" fill="#c4ccda">each labelled 'the screen now:'</text>
+<rect x="560" y="46" width="240" height="106" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="680.0" y="66" font-size="10.5" font-weight="600" text-anchor="middle">Model chooses</text>
+<text x="680.0" y="82" font-size="9.5" text-anchor="middle" fill="#c4ccda">phone_tap(id): a number,</text>
+<text x="680.0" y="96" font-size="9.5" text-anchor="middle" fill="#c4ccda">not a coordinate and not</text>
+<text x="680.0" y="110" font-size="9.5" text-anchor="middle" fill="#c4ccda">the element's text</text>
+<rect x="20" y="200" width="240" height="106" rx="8" fill="#1d2433" stroke="#e8a33d" stroke-width="1.5"/>
+<text x="140.0" y="220" font-size="10.5" font-weight="600" text-anchor="middle">_element(id)</text>
+<text x="140.0" y="236" font-size="9.5" text-anchor="middle" fill="#c4ccda">takes a NEW snapshot</text>
+<text x="140.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">at tap time and looks up</text>
+<text x="140.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">the element with that idx</text>
+<rect x="290" y="200" width="240" height="106" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="410.0" y="220" font-size="10.5" font-weight="600" text-anchor="middle">tap_element</text>
+<text x="410.0" y="236" font-size="9.5" text-anchor="middle" fill="#c4ccda">taps the element centre</text>
+<text x="410.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">(cx, cy) from that fresh</text>
+<text x="410.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">tree: no pixels involved</text>
+<rect x="560" y="200" width="240" height="106" rx="8" fill="#1d2433" stroke="#3a4560" stroke-width="1.5"/>
+<text x="680.0" y="220" font-size="10.5" font-weight="600" text-anchor="middle">Returned to the model</text>
+<text x="680.0" y="236" font-size="9.5" text-anchor="middle" fill="#c4ccda">'tapped [id] text' plus</text>
+<text x="680.0" y="250" font-size="9.5" text-anchor="middle" fill="#c4ccda">the new screen: the only</text>
+<text x="680.0" y="264" font-size="9.5" text-anchor="middle" fill="#c4ccda">place a mismatch shows</text>
+<line x1="260" y1="99" x2="288" y2="99" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah92)"/>
+<line x1="530" y1="99" x2="558" y2="99" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah92)"/>
+<line x1="680" y1="152" x2="140" y2="198" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah92)"/>
+<line x1="260" y1="253" x2="288" y2="253" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah92)"/>
+<line x1="530" y1="253" x2="558" y2="253" stroke="#8b97b0" stroke-width="1.5" marker-end="url(#ah92)"/>
+<text x="20" y="334" font-size="9.5" fill="#c4ccda">Where pixels are concerned this is already Pass 2: coordinates come from the current tree. The handoff is the weak link: a row inserted above shifts every id below it by one.</text>
+</g></svg>
+
+<p>The weak link is the handoff. In <code>phoneshell/perception/tree.py</code> ids are assigned by sorting on clickable first, then <code>round(e.y / 4)</code>, then x, and numbering from 1. An id is a rank by screen position. If a message, notification row or ad inserts above the target between the screenshot the model read and the snapshot <code>_element</code> takes, every id below it shifts by one, and the numbered boxes drawn on the two older screenshots still show the old numbering. The paper's handoff is the element's visible text precisely because a position goes stale; phoneshell's handoff is a position. The only signal back is the action's return string, "tapped [id] text", after the tap has fired.</p>
+
+<p>Our judgement on exposure: the paper found zero old-slot clicks for all three closed flagships on 167 recordings, and phoneshell's board runs frontier models (four with screenshots; <code>qwen/qwen3-max</code> and <code>deepseek/deepseek-v3.2</code> are in <code>VISIONLESS</code> and get none). So the measured collapse most likely applies to anyone running an open 4B to 9B model through this runner, not to the current board. We have not tested either case on the phone.</p>
+
+<h2 id="what-it-means">What to change if you run a phone agent with screen history</h2>
+
+<p>If your model emits coordinates and sees more than one frame, you are in the configuration that dropped an 8B model from 85% to 9%. Run it once with the current frame only and once with history on a task where a list moves; the old-slot rate tells you which side of the paper you are on. If you run a closed flagship, the paper's own numbers say history did not hurt pointing, and Claude Fable 5.2 went from 129 to 147 of 167 with history, and the paper notes that 27 of its single-frame replies added prose.</p>
+
+<p>If your agent acts by element id, the cheap fix is on the handoff, not the model: pass the element's label with the id and refuse the tap when the label at tap time differs from the label the model saw. For phoneshell that is one string comparison inside <code>phone_tap</code>, and it converts a silent wrong tap into a re-observe. Captioning the retained older frames as earlier, rather than "the screen now:", costs nothing.</p>
+
+<p>Do not trust your agent to notice afterwards. In the paper's autonomous Gitea runs the 8B model never pressed back after a wrong opening (0 of 19), and re-sending a static "close issue" prompt after a correct close made the decoupled agent toggle Reopen in 12 of 28 trials. Grade the persisted state, which is what phoneshell's checks already read.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<pre><code># the paper: abstract, Table 1, Sections 3.2, 4.2, 4.3
+curl -sL https://arxiv.org/html/2612.33907v1 | tr '\n' ' ' | sed 's/&lt;[^&gt;]*&gt;//g' &gt; ctp.txt
+grep -o "names all 100 targets but hits only 2/100 current boxes" ctp.txt
+grep -o "plunges under Direct-8 to 15/167 (9%)" ctp.txt
+grep -o "each record 0/167 old-slot errors" ctp.txt
+grep -o "restoring 8B to 136/167 (81%)" ctp.txt
+grep -o "8B presses back 0/19 times" ctp.txt
+
+# phoneshell: three frames kept, all captioned as current
+grep -n "keep_images" phoneshell/bench/openrouter.py
+grep -n "the screen now:" phoneshell/bench/openrouter.py
+# the id is resolved against a fresh snapshot, and ids are ranks by position
+grep -n "def _element" -A6 phoneshell/bench/openrouter.py
+grep -n "def rank" -A1 phoneshell/perception/tree.py
+grep -n "e.idx = i" phoneshell/perception/tree.py</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>Our claim has two parts. First, that clicking the past is an open-model failure that closed flagships have already trained out: the paper's own limitation is that it tested discrete 2 Hz frames and could not inspect closed streaming agents such as Skydive. If any published evaluation by 30 June 2027 shows a closed flagship (GPT, Gemini or Claude) with an old-slot rate above 10% on ScreenSpot-Efficiency moving clips or an equivalent moving-target set under multi-frame input, the first part is wrong. Second, that phoneshell's id handoff is the remaining exposure. If a phoneshell run with an open 8B vision model through <code>run_task</code>, on tasks where a list grows above the target between observe and tap, shows no more wrong-element taps with <code>keep_images=3</code> than with <code>keep_images=1</code> and no wrong taps from id shifts, then the handoff is not the problem we say it is.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Tianyu Ding, Jinxin Zhou, Luming Liang, <a href="https://arxiv.org/abs/2612.33907">Clicking the Past: When Screen History Misdirects Computer-Use Agents</a>, arXiv:2612.33907v1 [cs.CV], posted 21 December 2026, abstract, Sections 1 to 5, Table 1, Figures 1 to 5, read 22 December 2026 (<a href="https://arxiv.org/html/2612.33907v1">HTML</a>).</li>
+      <li>C. Dang, J. Song, T. Wang et al., <a href="https://arxiv.org/abs/2611.41659">Time to Ground: Can GUI Grounding Match Human Efficiency?</a>, arXiv:2611.41659, 2026: the ScreenSpot-Efficiency recordings used for the 167 moving clips, as cited in arXiv:2612.33907.</li>
+      <li>OpenAI, <a href="https://openai.com/index/meet-skydive/">Meet Skydive</a>, 2026, as cited in arXiv:2612.33907 reference 1; not read independently for this note.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/bench/openrouter.py</code>, <code>phoneshell/bench/runner.py</code>, <code>phoneshell/perception/tree.py</code>, <code>phoneshell/actions.py</code>, read 22 December 2026 at commit 7c23a27.</li>
+    </ul>
+  </section>
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
