@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExecDroid&#x27;s success check for minimum brightness also passes maximum brightness, at 0.997 against a 0.7 threshold - Blolabel</title>
+<meta name="description" content="ExecDroid (arXiv:2612.36465, 22 December 2026) cuts a repeated phone task from 374 seconds to 62 and compares the final screen with a recording. Our run of the released check shows it cannot tell on from off: brightness at 100% matches brightness at 0% with 0.997.">
+<link rel="canonical" href="https://blolabel.ai/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum/">
+<meta property="og:title" content="ExecDroid&#x27;s success check for minimum brightness also passes maximum brightness, at 0.997 against a 0.7 threshold - Blolabel">
+<meta property="og:description" content="ExecDroid (arXiv:2612.36465, 22 December 2026) cuts a repeated phone task from 374 seconds to 62 and compares the final screen with a recording. Our run of the released check shows it cannot tell on from off: brightness at 100% matches brightness at 0% with 0.997.">
+<meta property="og:url" content="https://blolabel.ai/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ExecDroid's success check for minimum brightness also passes maximum brightness, at 0.997 against a 0.7 threshold", "description": "ExecDroid (arXiv:2612.36465, 22 December 2026) cuts a repeated phone task from 374 seconds to 62 and compares the final screen with a recording. Our run of the released check shows it cannot tell on from off: brightness at 100% matches brightness at 0% with 0.997.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://blolabel.ai/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation", "url": "https://arxiv.org/abs/2612.36465", "datePublished": "2026-12-22"}], "citation": ["https://arxiv.org/abs/2612.36465", "https://arxiv.org/html/2612.36465v1", "https://github.com/zjn-astonishe/ExecDroid", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding">
+    <span class="kind analysis">analysis</span>
+    <time datetime="2026-12-23">23 December 2026</time>
+    <span>8 min read</span>
+  </div>
+  <h1>ExecDroid&#x27;s success check for minimum brightness also passes maximum brightness, at 0.997 against a 0.7 threshold</h1>
+  <p class="standfirst">ExecDroid (arXiv:2612.36465, 22 December 2026) cuts a repeated phone task from 374 seconds to 62 and compares the final screen with a recording. Our run of the released check shows it cannot tell on from off: brightness at 100% matches brightness at 0% with 0.997.</p>
+
+<p>ExecDroid compiles phone-agent runs into programs that replay in 62 seconds instead of 374, and checks the final screen before reporting success. We ran that check on the 84 programs its authors released: the end screen for "set brightness to maximum" passes the check for "set brightness to minimum" with a similarity of 0.997, where 0.7 is enough. All eight on/off pairs that end on the same screen pass each other's check (arXiv:2612.36465v1, 22 December 2026; code commit 8ef58b5).</p>
+
+<figure class="hero-image">
+  <img src="/images/blog/execdroid-postcondition-passes-minimum-brightness-at-maximum-hero.png" alt="Abstract technical illustration on a dark background: two almost identical translucent panels overlaid, differing only in one small slider mark that glows amber at opposite ends.">
+</figure>
+
+<h2 id="method">ExecDroid trades a model call per step for a compiled script</h2>
+
+<p>Jianning Zhang, Shengyuan Ye, LieKang Zeng and Xu Chen turn a successful agent trajectory into an Agentic Execution Program: a Python generator with branches, loops and parameters, plus a recorded screen for before and after. On AndroidWorld's 116 templates with Qwen3.6-Plus, the system reaches 88.8%. DroidRun, which calls the model at every step, reaches 91.4%.</p>
+
+<p>Reuse is the point. A stored program costs 62 seconds and 659 tokens per run, against 374 seconds and 258K tokens for DroidRun. Those averages cover successful tasks only and leave out compiling and failure recovery, which the authors say and price separately: by their estimate a full failed-then-repaired run costs 460 seconds and 273K tokens. Each success rate in Table 1 is also the best of five rounds, not the mean.</p>
+
+<table>
+  <thead><tr><th>Measurement</th><th>Value</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Success, ExecDroid / DroidRun</td><td>88.8% / 91.4%</td><td>Paper, Table 1, best of five rounds</td></tr>
+    <tr><td>Cost of one reuse</td><td>62 s, 659 tokens</td><td>Paper, successful tasks only</td></tr>
+    <tr><td>Same task, model at every step</td><td>374 s, 258K tokens</td><td>Paper, DroidRun</td></tr>
+    <tr><td>Success without repair after failure</td><td>79.3%</td><td>Paper, Table 2</td></tr>
+    <tr><td>Success without state-aware execution</td><td>54.3%</td><td>Paper, Table 2</td></tr>
+    <tr><td>Raw trajectory replay</td><td>14.7%</td><td>Paper, Table 2</td></tr>
+    <tr><td>Programs, paper / release</td><td>106 / 84</td><td>Paper; our count at commit 8ef58b5</td></tr>
+    <tr><td>Brightness max vs min end screens</td><td>0.997 and 0.992</td><td>Our run of the released check</td></tr>
+    <tr><td>Bluetooth on vs off end screens</td><td>0.965 and 0.821</td><td>Our run of the released check</td></tr>
+    <tr><td>Wi-Fi on vs off end screens</td><td>0.816, 0.812, 0.807, 0.703</td><td>Our run of the released check</td></tr>
+    <tr><td>Program pairs whose end screens are interchangeable</td><td>94 pairs, 65 of 84 programs</td><td>Our run of the released check</td></tr>
+    <tr><td>Yielded actions whose result the script discards</td><td>435 of 939</td><td>Our static count</td></tr>
+    <tr><td>iOS support</td><td>not available, reserved</td><td>Repository README</td></tr>
+  </tbody>
+</table>
+
+<h2 id="mechanism">The on/off value carries a tenth of one element's weight</h2>
+
+<p>The check matches elements one to one between the recorded and current screens and averages their similarity. For elements with a resource id the weights are 0.4 for the id, 0.2 each for text and bounds, and 0.1 each for class and state. State is also 0.1 for elements without an id. A toggle that reads ON instead of OFF therefore lowers the whole score by 0.1 divided by the number of elements.</p>
+
+<svg viewBox="0 0 860 298" style="width:100%;height:auto" role="img" aria-label="Flow diagram of the ExecDroid postcondition. A finished program passes if the app matches and the final screen is at least 0.7 similar to the recorded one. Element weights are id 0.4, text 0.2, bounds 0.2, class 0.1 and state 0.1, so one flipped state among 32 elements lowers the score by only 0.003, and a brightness panel at 100% matches the one at 0% with 0.997."><rect x="0" y="0" width="860" height="298" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2"><text x="20.0" y="28.0" font-size="13.5" text-anchor="start" fill="#e9ecf2" font-weight="600">What a finished program is checked against, and what the check cannot see</text><rect x="20" y="58" width="150" height="60" rx="8" fill="#5b6b8c"/><text x="95.0" y="84.5" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">AEP script runs</text><text x="95.0" y="99.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">84 released programs</text><rect x="206" y="58" width="150" height="60" rx="8" fill="#5b6b8c"/><text x="281.0" y="84.5" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Same app?</text><text x="281.0" y="99.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">package, activity</text><line x1="170" y1="88" x2="206" y2="88" stroke="#8893a8" stroke-width="1.6"/><polygon points="206,88 199.0,84.0 199.0,92.0" fill="#8893a8"/><rect x="392" y="58" width="190" height="60" rx="8" fill="#5b6b8c"/><text x="487.0" y="84.5" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">Screen similarity</text><text x="487.0" y="99.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">one-to-one element match</text><line x1="356" y1="88" x2="392" y2="88" stroke="#8893a8" stroke-width="1.6"/><polygon points="392,88 385.0,84.0 385.0,92.0" fill="#8893a8"/><rect x="618" y="58" width="222" height="60" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="729.0" y="84.5" font-size="11.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">0.7 or higher: success</text><text x="729.0" y="99.5" font-size="10.5" text-anchor="middle" fill="#cfd6e4" font-weight="400">brightness 100% vs 0%: 0.997</text><line x1="582" y1="88" x2="618" y2="88" stroke="#8893a8" stroke-width="1.6"/><polygon points="618,88 611.0,84.0 611.0,92.0" fill="#8893a8"/><line x1="487" y1="118" x2="487" y2="150" stroke="#8893a8" stroke-width="1.6"/><polygon points="487,150 491.0,143.0 483.0,143.0" fill="#8893a8"/><text x="20.0" y="166.0" font-size="10.5" text-anchor="start" fill="#e8a33d" font-weight="600">WEIGHT OF EACH FIELD IN ONE ELEMENT (ELEMENT HAS A RESOURCE ID)</text><rect x="20" y="178" width="326" height="34" fill="#5b6b8c"/><text x="184.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">id 0.4</text><rect x="348" y="178" width="162" height="34" fill="#475673"/><text x="430.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">text 0.2</text><rect x="512" y="178" width="162" height="34" fill="#5b6b8c"/><text x="594.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">bounds 0.2</text><rect x="676" y="178" width="80" height="34" fill="#475673"/><text x="717.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#e9ecf2" font-weight="600">class 0.1</text><rect x="758" y="178" width="80" height="34" fill="#e8a33d"/><text x="799.0" y="199.0" font-size="10.5" text-anchor="middle" fill="#151a24" font-weight="600">state 0.1</text><text x="20.0" y="240.0" font-size="11" text-anchor="start" fill="#cfd6e4" font-weight="400">On or off, 0% or 100%, lives in the state field. One flipped element among n lowers the score by 0.1 / n.</text><text x="20.0" y="260.0" font-size="11" text-anchor="start" fill="#cfd6e4" font-weight="400">On the 32-element brightness panel that is 0.003. The threshold leaves room for 0.3.</text><text x="20.0" y="284.0" font-size="9.5" text-anchor="start" fill="#8893a8" font-weight="400">Source: ExecDroid commit 8ef58b5, screen_similarity.py and condition.py, read and run 23 December 2026.</text></g></svg>
+
+<p>The brightness panel has 32 elements, so 0% against 100% costs 0.003. Even on a screen with a single element, a wrong state alone would score 0.9 and pass. No threshold tuning repairs this, because a harmless change such as a new notification moves the score more than the thing the task was about.</p>
+
+<svg viewBox="0 0 860 388" style="width:100%;height:auto" role="img" aria-label="Bar chart of similarity between recorded end screens of opposite ExecDroid programs, all above the 0.7 threshold: brightness maximum against minimum 0.997 and 0.992, Bluetooth on against off 0.965 and 0.821, Wi-Fi on against off 0.816, 0.812, 0.807 and 0.703."><rect x="0" y="0" width="860" height="388" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2"><text x="20.0" y="28.0" font-size="13.5" text-anchor="start" fill="#e9ecf2" font-weight="600">Opposite tasks whose recorded end screens pass each other&#x27;s check</text><line x1="250.0" y1="54" x2="250.0" y2="316" stroke="#2c3344" stroke-width="1"/><text x="250.0" y="331.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0</text><line x1="380.0" y1="54" x2="380.0" y2="316" stroke="#2c3344" stroke-width="1"/><text x="380.0" y="331.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0.25</text><line x1="510.0" y1="54" x2="510.0" y2="316" stroke="#2c3344" stroke-width="1"/><text x="510.0" y="331.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0.5</text><line x1="770.0" y1="54" x2="770.0" y2="316" stroke="#2c3344" stroke-width="1"/><text x="770.0" y="331.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">1.0</text><text x="240.0" y="75.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Brightness: max / min</text><rect x="250" y="60" width="518.4" height="22" fill="#e8a33d"/><text x="774.4" y="75.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.997</text><text x="240.0" y="107.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Brightness: maximize / min_1</text><rect x="250" y="92" width="515.8" height="22" fill="#e8a33d"/><text x="771.8" y="107.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.992</text><text x="240.0" y="139.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Bluetooth: enable / turn off</text><rect x="250" y="124" width="501.8" height="22" fill="#e8a33d"/><text x="757.8" y="139.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.965</text><text x="240.0" y="171.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Bluetooth: enable_1 / turn off_1</text><rect x="250" y="156" width="426.9" height="22" fill="#e8a33d"/><text x="682.9" y="171.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.821</text><text x="240.0" y="203.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Wi-Fi: enable / turn off</text><rect x="250" y="188" width="424.3" height="22" fill="#e8a33d"/><text x="680.3" y="203.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.816</text><text x="240.0" y="235.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Wi-Fi: enable / turn off_1</text><rect x="250" y="220" width="422.2" height="22" fill="#e8a33d"/><text x="678.2" y="235.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.812</text><text x="240.0" y="267.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Wi-Fi: via settings / turn off</text><rect x="250" y="252" width="419.6" height="22" fill="#e8a33d"/><text x="675.6" y="267.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.807</text><text x="240.0" y="299.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Wi-Fi: via settings / turn off_1</text><rect x="250" y="284" width="365.6" height="22" fill="#e8a33d"/><text x="621.6" y="299.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">0.703</text><line x1="614.0" y1="48" x2="614.0" y2="316" stroke="#e9ecf2" stroke-width="1.6" stroke-dasharray="5 4"/><text x="614.0" y="42.0" font-size="10" text-anchor="middle" fill="#e9ecf2" font-weight="600">pass threshold 0.7</text><text x="510.0" y="350.0" font-size="10" text-anchor="middle" fill="#8893a8" font-weight="400">similarity of the two recorded end screens (x axis)</text><text x="20.0" y="374.0" font-size="9.5" text-anchor="start" fill="#8893a8" font-weight="400">Source: Blolabel run of the released code on 84 released condition files, exact text match in place of MiniLM.</text></g></svg>
+
+<p>By name, the release holds 12 such opposite pairs. The other four end in different apps, for example the quick panel against the Settings page, and are rejected on that ground, not on the value.</p>
+
+<p>Toggles are the clean case, and not the only one. The recorded end screen of "create calendar event" scores 1.0 against that of "search and delete calendar event": both finish on the same calendar view, with identical elements. "Create note" matches "delete all notes" at 0.955.</p>
+
+<h2 id="grader">The 9.5 points of self-repair need a grader you will not have</h2>
+
+<p>The authors are open about the limit. Their appendix says the checks "verify screen conditions rather than semantic task completion", and the README calls <code>result.success</code> an execution status, not verification of the task. A second component, the Reflector, is meant to judge the outcome.</p>
+
+<p>In the AndroidWorld evaluation the Reflector is AndroidWorld's own <code>is_successful</code> function. It decides which programs failed and so which get repaired, and repair is what moves the system from 79.3% to 88.8%. The final score stays honest, since the benchmark grades it. But on a real phone nothing plays that role unless you build it, so 79.3% is the safer planning number. That last step is our judgement; the paper reports no run with a different Reflector.</p>
+
+<svg viewBox="0 0 860 270" style="width:100%;height:auto" role="img" aria-label="Bar chart of the ExecDroid ablation on AndroidWorld: raw trajectory replay 14.7%, compiled programs without state-aware execution 54.3%, with state-aware execution 79.3%, and the full system with repair after graded failures 88.8%."><rect x="0" y="0" width="860" height="270" rx="12" fill="#151a24"/><g font-family="Montserrat, system-ui, sans-serif" fill="#e9ecf2"><text x="20.0" y="28.0" font-size="13.5" text-anchor="start" fill="#e9ecf2" font-weight="600">Where ExecDroid&#x27;s 88.8% comes from (AndroidWorld, 116 templates, Table 2)</text><line x1="250.0" y1="50" x2="250.0" y2="200" stroke="#2c3344" stroke-width="1"/><text x="250.0" y="215.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">0%</text><line x1="380.0" y1="50" x2="380.0" y2="200" stroke="#2c3344" stroke-width="1"/><text x="380.0" y="215.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">25%</text><line x1="510.0" y1="50" x2="510.0" y2="200" stroke="#2c3344" stroke-width="1"/><text x="510.0" y="215.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">50%</text><line x1="640.0" y1="50" x2="640.0" y2="200" stroke="#2c3344" stroke-width="1"/><text x="640.0" y="215.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">75%</text><line x1="770.0" y1="50" x2="770.0" y2="200" stroke="#2c3344" stroke-width="1"/><text x="770.0" y="215.0" font-size="9.5" text-anchor="middle" fill="#8893a8" font-weight="400">100%</text><text x="240.0" y="71.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">Raw trajectory replay</text><rect x="250" y="56" width="76.4" height="24" fill="#5b6b8c"/><text x="332.4" y="71.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">14.7%</text><text x="240.0" y="107.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">+ compiled into programs</text><rect x="250" y="92" width="282.4" height="24" fill="#5b6b8c"/><text x="538.4" y="107.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">54.3%</text><text x="240.0" y="143.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">+ state-aware execution</text><rect x="250" y="128" width="412.4" height="24" fill="#5b6b8c"/><text x="668.4" y="143.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">79.3%</text><text x="240.0" y="179.0" font-size="10.5" text-anchor="end" fill="#e9ecf2" font-weight="400">+ repair after graded failures</text><rect x="250" y="164" width="461.8" height="24" fill="#e8a33d"/><text x="717.8" y="179.0" font-size="10.5" text-anchor="start" fill="#cfd6e4" font-weight="600">88.8%</text><text x="510.0" y="232.0" font-size="10" text-anchor="middle" fill="#8893a8" font-weight="400">task success rate (x axis)</text><text x="20.0" y="256.0" font-size="9.5" text-anchor="start" fill="#8893a8" font-weight="400">The last step is triggered by the benchmark&#x27;s own is_successful verifier. Source: arXiv:2612.36465v1, Table 2.</text></g></svg>
+
+<h2 id="what-it-means">What to change if you cache agent runs</h2>
+
+<ul>
+  <li><strong>Assert the value, not the screen.</strong> Store one predicate per program (this switch reads ON, this row is gone) next to the screen match. For the eight pairs above, one string comparison on the switch or slider settles it wherever the control is recorded.</li>
+  <li><strong>Diff before and after.</strong> A delete that changed nothing leaves the list as it was. Comparing against a recording from another day cannot show that.</li>
+  <li><strong>Read the action result.</strong> The released <code>turn_off_bluetooth</code> swipes, taps the switch and returns, without looking at the switch again. The executor does catch a missing switch. A tap that lands and does nothing goes on to a check that passes at 0.965.</li>
+</ul>
+
+<p>Our own phoneshell macros have a milder form of the same hole. Each step can carry an <code>expect</code> string that must appear on screen, and nothing stops that string from being a label, "Bluetooth", instead of its value. We covered what such caches cost in <a href="/blog/compiled-routines-pay-back-after-reuse/">an earlier note on compiled routines</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>No phone or model is needed. We replaced the MiniLM text embedding with exact string equality, which scores differing text as 0, so the real embedding should mostly push these similarities up.</p>
+
+<pre><code>git clone -q https://github.com/zjn-astonishe/ExecDroid &amp;&amp; cd ExecDroid
+git checkout -q 8ef58b5 &amp;&amp; pip install -q numpy scipy cachetools
+cat &gt; /tmp/post.py &lt;&lt;'EOF'
+import json, sys, types, importlib.util as iu
+for n in ("execdroid", "execdroid.utils", "execdroid.utils.embedding"):
+    sys.modules[n] = types.ModuleType(n)
+e = sys.modules["execdroid.utils.embedding"]
+e.OllamaEmbedding = e.LocalHuggingFaceEmbedding = object
+s = iu.spec_from_file_location("ss", "execdroid/analysis/screen_similarity.py")
+m = iu.module_from_spec(s); s.loader.exec_module(m)
+class Eq:
+    def encode(self, t, **k): return list(t)
+    def similarity(self, a, b): return float(a == b)
+C = m.ScreenSimilarityComputer(embedding_model=Eq())
+def end(n):
+    p = json.load(open(f"output/aeps/documents/{n}/condition.json"))["postcondition"]
+    ui = [dict(resourceId=u["resource_id"] or "", className=u["class_name"] or "",
+               text=u["content"] or "", bounds=u["bounds"] or "",
+               state_desc=u["state"] or "") for u in p["ui_state"]]
+    return ui, p["screen_width"], p["screen_height"]
+for a, b in [("set_brightness_to_maximum", "set_brightness_to_minimum"),
+             ("enable_bluetooth", "turn_off_bluetooth"),
+             ("enable_wifi", "turn_off_wifi")]:
+    (x, w, h), (y, v, k) = end(a), end(b)
+    print(a, b, round(C.calculate_ui_similarity(x, y, w, h, v, k), 3))
+EOF
+python3 /tmp/post.py</code></pre>
+
+<p>Expect 0.997, 0.965 and 0.816. The pairs are recorded end states compared with each other, not failures observed on a device: we did not run ExecDroid on a phone, and we do not know how often a silent failure reaches this check.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>We predict that ExecDroid's repair loop loses most of its gain when its trigger is the screen check alone. If a run on the same 116 templates, with <code>is_successful</code> used only for final scoring and no other task-level judge, reaches 86% or more by 31 December 2027, the screen check is a better failure detector than its weights suggest, and we are wrong.</p>
+
+<section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Jianning Zhang, Shengyuan Ye, LieKang Zeng, Xu Chen, <a href="https://arxiv.org/abs/2612.36465">ExecDroid: A State-Aware Compilation and Execution Framework for Efficient Mobile Automation</a>, arXiv:2612.36465v1, posted 22 December 2026, Tables 1 and 2 and appendices, <a href="https://arxiv.org/html/2612.36465v1">HTML full text</a> read 23 December 2026.</li>
+      <li><a href="https://github.com/zjn-astonishe/ExecDroid">zjn-astonishe/ExecDroid</a>, commit <code>8ef58b5</code>, 23 December 2026: <code>execdroid/core/condition.py</code>, <code>execdroid/analysis/screen_similarity.py</code>, <code>execdroid/execution/executor.py</code>, <code>output/aeps/</code>. Similarities and counts marked as ours are computed from it.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>, <code>phoneshell/agent/macros.py</code>, commit <code>ea5d890</code>, read 23 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
