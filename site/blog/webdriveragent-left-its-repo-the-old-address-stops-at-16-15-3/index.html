@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebDriverAgent left its repo 69 releases ago: a pin that clones appium/WebDriverAgent cannot go past 16.15.3 - Blolabel</title>
+<meta name="description" content="Since 17 October 2026 WebDriverAgent has shipped from appium/appium-ios. The old repo&#x27;s last tag is v16.15.3, while npm reached 17.7.1 on 24 December. We cloned both, applied phoneshell&#x27;s source patches to 17.7.1 and built it: only the address breaks.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/">
+<meta property="og:title" content="WebDriverAgent left its repo 69 releases ago: a pin that clones appium/WebDriverAgent cannot go past 16.15.3 - Blolabel">
+<meta property="og:description" content="Since 17 October 2026 WebDriverAgent has shipped from appium/appium-ios. The old repo&#x27;s last tag is v16.15.3, while npm reached 17.7.1 on 24 December. We cloned both, applied phoneshell&#x27;s source patches to 17.7.1 and built it: only the address breaks.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WebDriverAgent left its repo 69 releases ago: a pin that clones appium/WebDriverAgent cannot go past 16.15.3", "description": "Since 17 October 2026 WebDriverAgent has shipped from appium/appium-ios. The old repo's last tag is v16.15.3, while npm reached 17.7.1 on 24 December. We cloned both, applied phoneshell's source patches to 17.7.1 and built it: only the address breaks.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "url": "https://blolabel.ai/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "url": "https://github.com/appium/appium-ios", "softwareVersion": "17.7.1", "applicationCategory": "DeveloperApplication"}], "citation": ["https://github.com/appium/WebDriverAgent", "https://github.com/appium/appium-ios", "https://registry.npmjs.org/appium-webdriveragent", "https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.7.1/packages/webdriveragent/CHANGELOG.md", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind event">event</span><time datetime="2026-12-24">24 December 2026</time><span>4 min read</span></div>
+  <h1>WebDriverAgent left its repo 69 releases ago: a pin that clones appium/WebDriverAgent cannot go past 16.15.3</h1>
+  <p class="standfirst">The old address still answers and old pins still clone, so nothing fails until the day you try to upgrade. We ran that upgrade against phoneshell's own installer settings.</p>
+
+<p>WebDriverAgent, the runner that Appium and phoneshell use to tap a real iPhone, has published 69 versions since its old GitHub repository received its last version tag, v16.15.3, on 16 October 2026. The newest is 17.7.1, released today, 24 December. Ask the old repository for it and git answers <code>Remote branch v17.7.1 not found in upstream origin</code>. Any installer that pins a WebDriverAgent tag by cloning <code>appium/WebDriverAgent</code>, ours included, is capped at 16.15.3 until its address changes too.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3-hero.png" alt="Abstract dark render of a row of glowing cubes that breaks off and continues on a second track beside the first"></figure>
+
+<h2 id="method">What moved, and what we ran against it</h2>
+
+<p>Version 16.16.0, published to npm on 17 October 2026 at 19:41 UTC, has one changelog line: "move WebDriverAgent into the monorepo as packages/webdriveragent" (#76). The code now lives in <code>appium/appium-ios</code>. The old README says the repository has moved and is only for pre-built downloads. It is not archived, and old tags still clone, which is why a working pin gives no hint.</p>
+
+<table><caption>The cut-over and the versions around it. Dates are npm publish times, UTC.</caption><thead><tr><th>Version</th><th>Date</th><th>What changed for someone building from source</th><th>Source</th></tr></thead><tbody><tr><td>16.12.4</td><td>6 Sep 2026</td><td>phoneshell's pin; clones from the old repo today</td><td>device.py line 53, our clone</td></tr><tr><td>16.15.3</td><td>16 Oct 2026</td><td>Last version tag on appium/WebDriverAgent</td><td>git ls-remote</td></tr><tr><td>16.16.0</td><td>17 Oct 2026</td><td>Moved to appium-ios; tags become appium-webdriveragent@X.Y.Z</td><td>CHANGELOG, #76</td></tr><tr><td>17.0.0</td><td>11 Nov 2026</td><td>Breaking for the npm package: Appium 4, and Node 22.22.2+, 24.15.0+ or 26+</td><td>CHANGELOG, npm engines</td></tr><tr><td>17.5.1</td><td>21 Dec 2026</td><td>No extra taps from pointer moves after lift-off</td><td>CHANGELOG, #330</td></tr><tr><td>17.6.1</td><td>23 Dec 2026</td><td>A find over 1,024 elements returns the first 1,024</td><td>CHANGELOG, #349</td></tr><tr><td>17.7.1</td><td>24 Dec 2026</td><td>Newest; refactor of idle proxy cleanup</td><td>CHANGELOG, npm</td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 256" style="width:100%;height:auto" role="img" aria-label="Bar chart of the 69 WebDriverAgent releases after 16.15.3: 31 list bug fixes, 11 list features and 27 list neither." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="256" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">What the 69 releases since 16.15.3 contain</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">changelog entries</text><line x1="190" y1="84" x2="190" y2="194" stroke="#2c3344" stroke-width="1"/><text x="190" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="358.571" y1="84" x2="358.571" y2="194" stroke="#2c3344" stroke-width="1"/><text x="358.571" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">10</text><line x1="527.143" y1="84" x2="527.143" y2="194" stroke="#2c3344" stroke-width="1"/><text x="527.143" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">20</text><line x1="695.714" y1="84" x2="695.714" y2="194" stroke="#2c3344" stroke-width="1"/><text x="695.714" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">30</text><text x="178" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Bug fixes</text><rect x="190" y="92" width="522.571" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="719.571" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">31</text><text x="178" y="140" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Features</text><rect x="190" y="126" width="185.429" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="382.429" y="139" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">11</text><text x="178" y="174" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Neither</text><rect x="190" y="160" width="455.143" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="652.143" y="173" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">27</text><text x="190" y="230" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Releases, 16.16.0 to 17.7.1</text><text x="28" y="247" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Source: packages/webdriveragent/CHANGELOG.md at 17.7.1; section headings counted by us.</text></svg><figcaption>27 of the 69 list neither a fix nor a feature: refactors, dependency bumps and other maintenance.</figcaption></figure>
+
+<h2 id="mechanism">Three strings have to change together</h2>
+
+<p>phoneshell's <code>device.py</code> holds the repository URL and the tag <code>v16.12.4</code> as two constants and clones one at the other. The version is the part everyone thinks of as the pin. After the move, the URL, the tag format and the folder all differ. We ran all three clones: the pin gave commit 4fd551c, the obvious bump exited with 128, and the new address gave 55e895e.</p>
+
+<figure><svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="Flow of what happens when a pinned installer asks for WebDriverAgent: tag v16.12.4 and tags up to v16.15.3 clone from appium/WebDriverAgent, tag v17.7.1 fails there with remote branch not found, and the same version exists as appium-webdriveragent@17.7.1 in packages/webdriveragent of appium/appium-ios." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Same package, two addresses, two tag formats</text><rect x="28" y="70" width="210" height="60" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="133" y="95.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">--branch v16.12.4</text><text x="133" y="114.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">phoneshell&#x27;s pin</text><line x1="238" y1="100" x2="316" y2="100" stroke="#8893a8" stroke-width="2"/><polygon points="310,95 310,105 318.0,100" fill="#8893a8"/><rect x="326" y="58" width="220" height="150" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="436" y="109.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">appium/WebDriverAgent</text><text x="436" y="128.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">last tag v16.15.3</text><text x="436" y="147.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">16 October 2026</text><text x="436" y="166.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">now for pre-built downloads</text><line x1="546" y1="100" x2="604" y2="100" stroke="#8893a8" stroke-width="2"/><polygon points="598,95 598,105 606.0,100" fill="#8893a8"/><rect x="614" y="70" width="218" height="60" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="723" y="95.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">clones</text><text x="723" y="114.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">4fd551c, 6 Sep 2026</text><rect x="28" y="146" width="210" height="60" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="133" y="171.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">--branch v17.7.1</text><text x="133" y="190.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">the obvious bump</text><line x1="238" y1="176" x2="316" y2="176" stroke="#8893a8" stroke-width="2"/><polygon points="310,171 310,181 318.0,176" fill="#8893a8"/><line x1="546" y1="176" x2="604" y2="176" stroke="#8893a8" stroke-width="2"/><polygon points="598,171 598,181 606.0,176" fill="#8893a8"/><rect x="614" y="146" width="218" height="60" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="723" y="171.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">exit 128</text><text x="723" y="190.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">Remote branch not found</text><rect x="28" y="238" width="210" height="60" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="133" y="263.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">appium-webdriveragent@</text><text x="133" y="282.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">17.7.1</text><line x1="238" y1="268" x2="316" y2="268" stroke="#8893a8" stroke-width="2"/><polygon points="310,263 310,273 318.0,268" fill="#8893a8"/><rect x="326" y="232" width="220" height="72" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="436" y="254" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">appium/appium-ios</text><text x="436" y="273" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">packages/webdriveragent</text><text x="436" y="292" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">since 16.16.0, 17 October</text><line x1="546" y1="268" x2="604" y2="268" stroke="#8893a8" stroke-width="2"/><polygon points="598,263 598,273 606.0,268" fill="#8893a8"/><rect x="614" y="238" width="218" height="60" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="723" y="263.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">clones</text><text x="723" y="282.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">55e895e, 24 December</text><text x="28" y="322" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">All three clones run by us, 24 December 2026.</text></svg><figcaption>Changing only the version number in a pinned clone lands on the red row.</figcaption></figure>
+
+<p>The failure is loud, which is the good case. The quiet one is a script or bot that watches the old repository for new tags. It will report v16.15.3 as current indefinitely.</p>
+
+<h2 id="what-it-means">The address breaks; the code we depend on did not</h2>
+
+<p>phoneshell edits WebDriverAgent's source before building it, adding a media import route and a button press that needs no session. It finds its place by matching exact text and refuses if the text is gone. That made us expect trouble across a major version. We found none:</p>
+
+<ul>
+<li><strong>Both patches applied</strong> to 16.12.4, 16.15.3 and 17.7.1, unchanged.</li>
+<li><strong>The patched 17.7.1 compiled</strong> for the iOS simulator in 26 seconds, and both added routes are in the built library.</li>
+<li><strong>No route disappeared.</strong> Counting route declarations under <code>WebDriverAgentLib/Commands</code>, 16.12.4 has 150 and 17.7.1 has 156. The additions are for reading and setting a hinge angle and listing pressable buttons.</li>
+<li><strong>No setting disappeared.</strong> Seven were added, among them <code>excludeNonModalElements</code> (#306), off by default.</li>
+</ul>
+
+<p>We have not run 17.7.1 on a phone. Compiling shows the interfaces still fit and says nothing about taps, signing or speed. So our advice is split. Fix the address now, because it costs three strings. Move the version only after rerunning your own device checks: every measurement in phoneshell's <code>FINDINGS.md</code> was taken on 16.12.4.</p>
+
+<p>Two fixes make the later step worth scheduling. If you send gestures with pointer moves after the finger lifts, versions before 17.5.1 could add taps (#330). If you search screens with more than 1,024 matches, 17.6.1 changes what you get back (#349). phoneshell's single-tap path does neither. The Node requirement in 17.0.0 applies to the npm package, and building the Xcode project from the sparse clone does not use it.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>Both addresses. The first command is supposed to fail.</p>
+
+<pre><code># the bump that fails
+git clone --depth 1 --branch v17.7.1 https://github.com/appium/WebDriverAgent.git wda-old
+
+# the one that works: 6.7 MB, only the WebDriverAgent folder
+git clone --depth 1 --filter=blob:none --sparse \
+  --branch 'appium-webdriveragent@17.7.1' https://github.com/appium/appium-ios.git appium-ios
+git -C appium-ios sparse-checkout set packages/webdriveragent
+ls appium-ios/packages/webdriveragent/WebDriverAgent.xcodeproj</code></pre>
+
+<p>Then the patch and build check, on a Mac with Xcode:</p>
+
+<pre><code>git clone --depth 1 https://github.com/Blomega/phoneshell
+cat &gt; check_patches.py &lt;&lt;'PY'
+import sys; sys.path.insert(0, "phoneshell")
+from pathlib import Path
+from phoneshell.wda import patches
+for p in patches.apply(Path("appium-ios/packages/webdriveragent")): print(p.name, p.applied)
+PY
+python3 check_patches.py
+
+xcodebuild build-for-testing -project appium-ios/packages/webdriveragent/WebDriverAgent.xcodeproj \
+  -scheme WebDriverAgentRunner -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath /tmp/wda-dd CODE_SIGNING_ALLOWED=NO</code></pre>
+
+<p>If you prefer npm, the 17.7.1 tarball carries the Xcode project as well, and its <code>WebDriverAgentLib</code> folder was identical to the tagged source when we compared them.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>We are treating the old repository as finished for source. If a version tag above v16.15.3 appears on <code>appium/WebDriverAgent</code> by 31 March 2027, that reading was wrong and a bump of the version alone would work again. The check is one line: <code>git ls-remote --tags https://github.com/appium/WebDriverAgent.git</code>.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Appium, <a href="https://github.com/appium/WebDriverAgent">appium/WebDriverAgent</a>, README and tags, read 24 December 2026. Last version tag v16.15.3.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-ios">appium/appium-ios</a>, tag appium-webdriveragent@17.7.1 (commit 55e895e, 24 December 2026), <a href="https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.7.1/packages/webdriveragent/CHANGELOG.md">packages/webdriveragent/CHANGELOG.md</a>. Changes cited: <a href="https://github.com/appium/appium-ios/issues/76">#76</a>, <a href="https://github.com/appium/appium-ios/issues/306">#306</a>, <a href="https://github.com/appium/appium-ios/issues/330">#330</a>, <a href="https://github.com/appium/appium-ios/issues/349">#349</a>.</li>
+      <li>npm registry, <a href="https://registry.npmjs.org/appium-webdriveragent">appium-webdriveragent</a>, publish times and engine fields, read 24 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>phoneshell/device.py</code> lines 52 to 73 and <code>phoneshell/wda/patches.py</code> at commit b475749, run 24 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
