@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A swipe that hangs for 13 seconds is XCTest writing a spindump, and WebDriverAgent 17.7.0 can turn it off - Blolabel</title>
+<meta name="description" content="WebDriverAgent 17.7.0 (24 December 2026) adds disableSpindumps. On an iPhone, 9 of 24 swipes hung for 13 to 14 seconds without it and 0 of 40 with it. We read seven versions: since v16.13.0 the native drag endpoint can hit the same hang.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-disable-spindumps-the-13-second-swipe/">
+<meta property="og:title" content="A swipe that hangs for 13 seconds is XCTest writing a spindump, and WebDriverAgent 17.7.0 can turn it off - Blolabel">
+<meta property="og:description" content="WebDriverAgent 17.7.0 (24 December 2026) adds disableSpindumps. On an iPhone, 9 of 24 swipes hung for 13 to 14 seconds without it and 0 of 40 with it. We read seven versions: since v16.13.0 the native drag endpoint can hit the same hang.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-disable-spindumps-the-13-second-swipe/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-disable-spindumps-the-13-second-swipe-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A swipe that hangs for 13 seconds is XCTest writing a spindump, and WebDriverAgent 17.7.0 can turn it off", "description": "WebDriverAgent 17.7.0 (24 December 2026) adds disableSpindumps. On an iPhone, 9 of 24 swipes hung for 13 to 14 seconds without it and 0 of 40 with it. We read seven versions: since v16.13.0 the native drag endpoint can hit the same hang.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://blolabel.ai/blog/webdriveragent-disable-spindumps-the-13-second-swipe/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-disable-spindumps-the-13-second-swipe/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-disable-spindumps-the-13-second-swipe-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.7.0", "applicationCategory": "DeveloperApplication", "operatingSystem": "iOS", "url": "https://github.com/appium/appium-ios"}], "citation": ["https://github.com/appium/appium-ios/pull/352", "https://registry.npmjs.org/appium-webdriveragent", "https://github.com/appium/WebDriverAgent/issues/1270", "https://github.com/appium/appium-xcuitest-driver/pull/3216", "https://github.com/Blomega/phoneshell"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind event">event</span><time datetime="2026-12-25">25 December 2026</time><span>6 min read</span></div>
+  <h1>A swipe that hangs for 13 seconds is XCTest writing a spindump, and WebDriverAgent 17.7.0 can turn it off</h1>
+  <p class="standfirst">The new setting is off by default and easy to miss. It may also explain a 19-second drag we measured on our own phone and blamed on the wrong thing.</p>
+
+<p>On an iPhone 16 Pro Max, 9 of 24 scripted swipes made WebDriverAgent hang for 13 to 14 seconds; with a new setting called <code>disableSpindumps</code>, 0 of 40 did. The setting shipped in WebDriverAgent 17.7.0 on 24 December 2026 and is off by default. The hang is XCTest collecting a diagnostic report because the app was still moving.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-disable-spindumps-the-13-second-swipe-hero.png" alt="Abstract dark render of a smooth amber ribbon of motion that stops against a dense block of stacked glass sheets"></figure>
+
+<h2 id="method">What changed on 24 December</h2>
+
+<p>A contributor, mikimandoki, was losing CI runs to gestures that took between 14 and 107 seconds on an iOS 27.3 simulator. The pull request that came out of it, <a href="https://github.com/appium/appium-ios/pull/352">appium-ios 352</a>, was merged at 09:35 UTC and was on npm eight minutes later. It turns on one XCTest user default, <code>XCTDisableSpindump</code>, inside the WebDriverAgent process. Apple does not document that key, as far as the author could find.</p>
+
+<p>The pull request includes a small controlled test: scripted swipes in the iOS Settings app, built with Xcode 27.2.</p>
+
+<table><caption>Swipes in the Settings app, with and without the new setting.</caption><thead><tr><th>Device</th><th>Wait</th><th>disableSpindumps</th><th>Swipes</th><th>App still busy after the wait</th><th>Hung</th><th>Source</th></tr></thead><tbody><tr><td>iPhone 16 Pro Max, iOS 26.6.2</td><td>2 s (default)</td><td>off</td><td>24</td><td>9</td><td>9</td><td>PR 352</td></tr><tr><td>iPhone 16 Pro Max, iOS 26.6.2</td><td>2 s (default)</td><td>on</td><td>40</td><td>11</td><td>0</td><td>PR 352</td></tr><tr><td>iPhone 16 Pro Max, iOS 26.6.2</td><td>0.5 s</td><td>off</td><td>10</td><td>10</td><td>10</td><td>PR 352</td></tr><tr><td>iPhone 16 Pro Max, iOS 26.6.2</td><td>0.5 s</td><td>on</td><td>6</td><td>5</td><td>0</td><td>PR 352</td></tr><tr><td>Simulators, iOS 26.4</td><td>0.5 s</td><td>off</td><td>12</td><td>7</td><td>7</td><td>PR 352</td></tr><tr><td>Simulators, iOS 26.4</td><td>0.5 s</td><td>on</td><td>12</td><td>7</td><td>0</td><td>PR 352</td></tr></tbody></table>
+
+<p>Compare the busy column with the hung column. With the setting off they are identical in all three rows: every time the wait ran out on a moving app, the command hung. This is one contributor's test on one app, so take the rates as an anecdote and the pairing as the finding.</p>
+
+<h2 id="mechanism">The wait is short, and what follows it is not</h2>
+
+<p>After a gesture, WebDriverAgent asks XCTest to wait for the app to go idle, for at most <code>animationCoolOffTimeout</code> seconds. The default is 2. If the app is still busy at the end, XCTest collects a spindump, a sample of what every thread is doing, and the HTTP call does not return until that is finished. A normal swipe took about 3 seconds in this test.</p>
+
+<figure><svg viewBox="0 0 860 372" style="width:100%;height:auto" role="img" aria-label="Flow of a swipe in WebDriverAgent: after the finger lifts, WebDriverAgent waits up to animationCoolOffTimeout, 2 seconds by default, for the app to go idle; an idle app returns in about 3 seconds, a busy app makes XCTest collect a spindump and the command returns after 13 to 14 seconds, unless disableSpindumps is on." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="372" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">One swipe on an iPhone 16 Pro Max, iOS 26.6.2</text><rect x="28" y="130" width="150" height="64" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="103" y="157.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">gesture sent</text><text x="103" y="176.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">finger lifts</text><line x1="178" y1="162" x2="212" y2="162" stroke="#8893a8" stroke-width="2"/><polygon points="206,157 206,167 214.0,162" fill="#8893a8"/><rect x="220" y="130" width="220" height="64" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="330" y="157.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">wait for app idle</text><text x="330" y="176.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">up to animationCoolOffTimeout</text><line x1="440" y1="162" x2="480" y2="162" stroke="#8893a8" stroke-width="2"/><line x1="480" y1="92" x2="480" y2="312" stroke="#8893a8" stroke-width="2"/><line x1="480" y1="92" x2="512" y2="92" stroke="#8893a8" stroke-width="2"/><polygon points="506,87 506,97 514.0,92" fill="#8893a8"/><line x1="480" y1="202" x2="512" y2="202" stroke="#8893a8" stroke-width="2"/><polygon points="506,197 506,207 514.0,202" fill="#8893a8"/><line x1="480" y1="312" x2="512" y2="312" stroke="#8893a8" stroke-width="2"/><polygon points="506,307 506,317 514.0,312" fill="#8893a8"/><rect x="520" y="60" width="312" height="64" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="676" y="87.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">app went idle</text><text x="676" y="106.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">command returns, about 3 s in total</text><rect x="520" y="170" width="312" height="64" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="676" y="197.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">still busy: XCTest takes a spindump</text><text x="676" y="216.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">command returns after 13 to 14 s</text><rect x="520" y="280" width="312" height="64" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="676" y="307.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">still busy, disableSpindumps on</text><text x="676" y="326.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">no spindump, 0 hung swipes</text><text x="28" y="350" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Timings: appium/appium-ios PR 352, 24 December 2026.</text></svg><figcaption>The wait is a setting. What XCTest does when the wait runs out was not, until 17.7.0.</figcaption></figure>
+
+<p>That gives a common speed-up the opposite effect. Cutting the wait from 2 seconds to 0.5 moved the iPhone from 38% of swipes hung to 100%. The simulators hung on 58% at the short wait.</p>
+
+<figure><svg viewBox="0 0 860 256" style="width:100%;height:auto" role="img" aria-label="Bar chart of hung swipes with spindumps left on: 38 percent on an iPhone at the default 2 second wait, 100 percent on the same iPhone at 0.5 seconds and 58 percent on simulators at 0.5 seconds; with disableSpindumps on, all three fell to zero." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="256" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Swipes that hung, per 100 swipes, spindumps left on</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">disableSpindumps off</text><line x1="220" y1="84" x2="220" y2="194" stroke="#2c3344" stroke-width="1"/><text x="220" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="347.273" y1="84" x2="347.273" y2="194" stroke="#2c3344" stroke-width="1"/><text x="347.273" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">25</text><line x1="474.545" y1="84" x2="474.545" y2="194" stroke="#2c3344" stroke-width="1"/><text x="474.545" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">50</text><line x1="601.818" y1="84" x2="601.818" y2="194" stroke="#2c3344" stroke-width="1"/><text x="601.818" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">75</text><line x1="729.091" y1="84" x2="729.091" y2="194" stroke="#2c3344" stroke-width="1"/><text x="729.091" y="211" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">100</text><text x="208" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">iPhone, 2 s wait</text><rect x="220" y="92" width="193.455" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="420.455" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">38</text><text x="208" y="140" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">iPhone, 0.5 s wait</text><rect x="220" y="126" width="509.091" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="736.091" y="139" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">100</text><text x="208" y="174" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Simulators, 0.5 s wait</text><rect x="220" y="160" width="295.273" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="522.273" y="173" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">58</text><text x="220" y="230" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Hung swipes, % of all swipes in that row</text><text x="28" y="247" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Source: PR 352 verification table, our percentages (9 of 24, 10 of 10, 7 of 12).</text></svg><figcaption>With the setting on, every row fell to 0. A shorter wait made the hang more common, because fewer apps are idle when it ends.</figcaption></figure>
+
+<h3>Since v16.13.0 the native drag endpoint waits too</h3>
+
+<p>We read the gesture code at seven version tags. In v16.12.4 only the W3C <code>/actions</code> route ends with this wait. <code>/wda/dragfromtoforduration</code> hands the drag straight to XCTest and returns. PR 1270, released in v16.13.0 on 30 September 2026, rebuilt the native drag to fix a different hang, and the new version ends with the same cool-off wait. The changelog line does not mention it. Every tag we read from there to 17.6.2 behaves the same way, and none of them has the off switch.</p>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="Two routes for the same one-finger drag: the W3C actions route waits for idle in every WebDriverAgent version we read, while the native dragfromtoforduration route had no wait up to v16.12.11 and gained one in v16.13.0 on 30 September 2026." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Which drag route waits for idle, by version</text><text x="300" y="72" font-size="13" fill="#cfd6e4" text-anchor="middle" font-weight="400">v16.12.4 to v16.12.11</text><text x="510" y="72" font-size="13" fill="#cfd6e4" text-anchor="middle" font-weight="400">v16.13.0 to 17.6.2</text><text x="730" y="72" font-size="13" fill="#cfd6e4" text-anchor="middle" font-weight="400">17.7.0 and 17.7.1</text><text x="28" y="124" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="600">W3C /actions</text><text x="28" y="204" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="600">native drag</text><rect x="210" y="90" width="180" height="58" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="300" y="114.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">waits</text><text x="300" y="133.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">spindump possible</text><rect x="210" y="170" width="180" height="58" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="300" y="194.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">no wait</text><text x="300" y="213.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">returns at once</text><rect x="410" y="90" width="200" height="58" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="510" y="114.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">waits</text><text x="510" y="133.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">spindump possible</text><rect x="410" y="170" width="200" height="58" rx="8" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="510" y="194.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">waits</text><text x="510" y="213.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">spindump possible</text><rect x="630" y="90" width="200" height="58" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="730" y="114.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">waits</text><text x="730" y="133.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">spindump can be off</text><rect x="630" y="170" width="200" height="58" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="730" y="194.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">waits</text><text x="730" y="213.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">spindump can be off</text><text x="28" y="276" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Read from the source at each tag, 25 December 2026. phoneshell pins v16.12.4, the left column.</text></svg><figcaption>phoneshell's fast path is the one blue cell. Any upgrade past v16.12.11 removes it.</figcaption></figure>
+
+<h2 id="what-it-means">Our 19-second drag has a new suspect</h2>
+
+<p>phoneshell ships <code>animationCoolOffTimeout: 0.2</code>, shorter than the 0.5 that hung on all 10 iPhone swipes above. In our own timings a drag through <code>/actions</code> costs a flat 19 seconds: 19.2 with one step, 19.8 with twelve, 18.9 with no pauses. The same drag through the native endpoint costs 1.4. We wrote that XCTest makes dragging expensive, and routed around it.</p>
+
+<p>The new evidence fits a different story. Both routes move the finger, and in our pinned v16.12.4 only the slow one waits for idle afterwards. A cost that ignores the number of steps looks like a fixed report being written, not like a gesture being replayed. This is our inference. We have not rerun it on a phone, and our 19 seconds is longer than the 13 to 14 in the pull request.</p>
+
+<ul>
+<li><strong>On v16.12.11 or older:</strong> prefer the native drag endpoint. For multi-finger gestures, which have to use <code>/actions</code>, try <code>animationCoolOffTimeout: 0</code>. The code skips the wait entirely at zero. The pull request's author saw taps miss after doing this, because the app was still scrolling, so check that the screen has settled yourself.</li>
+<li><strong>Moving to v16.13.0 or later:</strong> do not carry a short cool-off across without <code>disableSpindumps</code>. The fast drag you had now goes through the wait.</li>
+<li><strong>On 17.7.0 or later:</strong> set <code>disableSpindumps: true</code> and keep the 2 second wait. Through Appium the capability is <code>appium:settings[disableSpindumps]</code>. The driver's documentation change, PR 3216, was still open on 25 December.</li>
+</ul>
+
+<p>An older build will not warn you. In v16.12.4 the settings handler skips keys it does not recognise, so posting <code>disableSpindumps</code> returns success and changes nothing. Read the settings back and look for the key. Upgrading also means changing address, since <a href="/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/">the old repository stops at 16.15.3</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>This reads the source at seven tags and prints which routes wait. No phone needed.</p>
+
+<pre><code>import urllib.request, re
+OLD = "https://raw.githubusercontent.com/appium/WebDriverAgent/{}/WebDriverAgentLib/"
+NEW = "https://raw.githubusercontent.com/appium/appium-ios/appium-webdriveragent%40{}/packages/webdriveragent/WebDriverAgentLib/"
+get = lambda u: urllib.request.urlopen(u).read().decode()
+def body(src, start):                       # one Objective-C method, up to its closing brace
+    return src[src.index(start):].split("\n}\n")[0]
+for tag in ["v16.12.4", "v16.12.11", "v16.13.0", "v16.15.3", "17.6.2", "17.7.0", "17.7.1"]:
+    base = (OLD if tag[0] == "v" else NEW).format(tag)
+    touch = get(base + "Categories/XCUIApplication%2BFBTouchAction.m")
+    drag = body(get(base + "Commands/FBElementCommands.m"), "handleDrag:(FBRouteRequest")
+    w3c = "animationCoolOffTimeout" in body(touch, "- (BOOL)fb_performW3CActions")
+    native = "fb_pressAtCoordinate" in drag and "animationCoolOffTimeout" in body(touch, "- (BOOL)fb_pressAtCoordinate")
+    flag = "disableSpindumps" in get(base + "Utilities/FBSettingsHandler.m")
+    print(f"{tag:10} /actions waits: {w3c}   native drag waits: {native}   disableSpindumps: {flag}")</code></pre>
+
+<p>Expect <code>native drag waits</code> to turn true at v16.13.0 and <code>disableSpindumps</code> at 17.7.0. With an iPhone attached, the second script times the hang on a scrolling list. We have not run this one.</p>
+
+<pre><code>S=http://localhost:8100/session/$SESSION_ID      # an open WebDriverAgent session
+curl -s $S/appium/settings | grep -o '"disableSpindumps":[^,}]*' || echo "this build does not know the setting"
+
+swipe() { curl -s -o /dev/null -w "$1 %{time_total}s\n" -H 'Content-Type: application/json' $S/actions -d '{"actions":[{"type":"pointer","id":"f","parameters":{"pointerType":"touch"},"actions":[
+ {"type":"pointerMove","duration":0,"x":200,"y":600},{"type":"pointerDown","button":0},
+ {"type":"pointerMove","duration":300,"x":200,"y":300},{"type":"pointerUp","button":0}]}]}'; }
+cool() { curl -s -o /dev/null -H 'Content-Type: application/json' $S/appium/settings -d "{\"settings\":{\"animationCoolOffTimeout\":$1}}"; }
+
+cool 0.2; for i in 1 2 3 4 5; do swipe "cool-off 0.2"; done
+cool 0;   for i in 1 2 3 4 5; do swipe "cool-off 0  "; done</code></pre>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>If the spindump explains our number, a one-finger <code>/actions</code> drag on v16.12.4 should fall from about 19 seconds to under 4 when the cool-off is set to 0, on the same phone and app. If it stays above 10 seconds, our reading is wrong and the cost is in the drag after all. We expect to have that answer published by 31 January 2027.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>mikimandoki, <a href="https://github.com/appium/appium-ios/pull/352">feat(webdriveragent): add opt-in disableSpindumps setting</a>, appium/appium-ios PR 352, merged 24 December 2026 as commit 2f600ab. The author states that Claude Code was used to diagnose, test and write the patch.</li>
+      <li>npm registry, <a href="https://registry.npmjs.org/appium-webdriveragent">appium-webdriveragent</a>, publish times for 17.7.0 and 17.7.1, read 25 December 2026.</li>
+      <li>Appium, <a href="https://github.com/appium/WebDriverAgent/issues/1270">fix: avoid infinite-point assertion and hang in coordinate drag gestures</a>, appium/WebDriverAgent PR 1270, released in v16.13.0 on 30 September 2026.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/pull/3216">feat: support the disableSpindumps setting with WDA 17.7.0</a>, appium-xcuitest-driver PR 3216, open on 25 December 2026.</li>
+      <li>Blolabel, <a href="https://github.com/Blomega/phoneshell">phoneshell</a>: <code>FINDINGS.md</code> section 2, <code>phoneshell/config.py</code> lines 74 to 77 and <code>phoneshell/gestures.py</code> at commit 76a537e.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
