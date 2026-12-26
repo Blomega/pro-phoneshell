@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two agents a point apart swap places in 44% of single benchmark passes: which runs are worth repeating - Blolabel</title>
+<meta name="description" content="Titrate (arXiv:2612.40453, 24 December 2026) released every attempt behind Terminal-Bench 2.0. From 68 agents with five attempts per task we calculate that one pass misorders agents under a point apart 44% of the time, and test where repeat runs help most.">
+<link rel="canonical" href="https://blolabel.ai/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat/">
+<meta property="og:title" content="Two agents a point apart swap places in 44% of single benchmark passes: which runs are worth repeating - Blolabel">
+<meta property="og:description" content="Titrate (arXiv:2612.40453, 24 December 2026) released every attempt behind Terminal-Bench 2.0. From 68 agents with five attempts per task we calculate that one pass misorders agents under a point apart 44% of the time, and test where repeat runs help most.">
+<meta property="og:url" content="https://blolabel.ai/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two agents a point apart swap places in 44% of single benchmark passes: which runs are worth repeating", "description": "Titrate (arXiv:2612.40453, 24 December 2026) released every attempt behind Terminal-Bench 2.0. From 68 agents with five attempts per task we calculate that one pass misorders agents under a point apart 44% of the time, and test where repeat runs help most.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://blolabel.ai/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "Titrate: Evaluating LLM Agents with Fewer Executions", "url": "https://arxiv.org/abs/2612.40453", "datePublished": "2026-12-24"}], "citation": ["https://arxiv.org/abs/2612.40453", "https://github.com/JundaHe/titrate-replication", "https://huggingface.co/datasets/blolabel/phoneshell-bench", "https://x.com/ArtificialAnlys/status/2097025641380188329"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-25">25 December 2026</time><span>6 min read</span></div>
+  <h1>Two agents a point apart swap places in 44% of single benchmark passes: which runs are worth repeating</h1>
+  <p class="standfirst">Most agent boards, ours included, run each task once. A new data release makes it possible to say how often that puts the wrong agent on top.</p>
+
+<p>If two agents are truly less than one point apart on Terminal-Bench 2.0, a single pass over its 89 tasks puts them in the wrong order 44% of the time. At a gap of 2 to 3 points it is still 25.5%. We calculated this from attempt-level data released with Titrate, a paper on cheaper agent evaluation posted on 24 December 2026 (arXiv:2612.40453).</p>
+
+<figure class="hero-image"><img src="/images/blog/one-benchmark-pass-misorders-close-agents-which-runs-to-repeat-hero.png" alt="Abstract dark render of two nearly level amber columns seen through rippling glass so that their heights appear to swap"></figure>
+
+<h2 id="method">The release has five attempts for almost every cell</h2>
+
+<p>He, Sun, Shi, Yang and Lo ask how few tasks an agent benchmark needs. Their method picks tasks adaptively, using how earlier agents did, and stops when the estimated error is small enough. It works best on large sets: 112 of SWE-bench Verified's 500 tasks were enough to land within 4 points of the full score for 94% of agents. On Terminal-Bench 2.0 the same tolerance took 64 of 89 tasks.</p>
+
+<p>Their data answers a question the paper does not lead with. The Terminal-Bench 2.0 matrix covers 127 agents, most with five attempts per task. We kept the 68 with exactly five attempts on all 89, treated each five-attempt average as the true score, and worked out the exact distribution of a one-attempt score for every agent.</p>
+
+<table><caption>One pass against the five-attempt score, Terminal-Bench 2.0.</caption><thead><tr><th>Quantity</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>Agents with exactly five attempts on all 89 tasks</td><td>68 of 127</td><td>successes.npy, trials.npy</td></tr><tr><td>Standard deviation of a one-pass score, median agent</td><td>2.68 points</td><td>our calculation</td></tr><tr><td>Mean error of one pass</td><td>2.13 points</td><td>our simulation</td></tr><tr><td>Wrong order, true gap 0 to 1 points (51 pairs)</td><td>44.0%</td><td>our calculation</td></tr><tr><td>Wrong order, true gap 1 to 2 points (52 pairs)</td><td>35.3%</td><td>our calculation</td></tr><tr><td>Wrong order, true gap 2 to 3 points (67 pairs)</td><td>25.5%</td><td>our calculation</td></tr><tr><td>Wrong order, true gap 3 to 5 points (113 pairs)</td><td>14.7%</td><td>our calculation</td></tr><tr><td>Wrong order, true gap 5 to 10 points (280 pairs)</td><td>3.5%</td><td>our calculation</td></tr><tr><td>Error after a full pass of 89 runs, paper's own reference</td><td>2.18 points</td><td>arXiv:2612.40453, Table 5</td></tr><tr><td>Same agents rerun on phone tasks</td><td>not reported</td><td>no public repeat data found</td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 324" style="width:100%;height:auto" role="img" aria-label="Bar chart of how often a single pass of Terminal-Bench 2.0 puts two agents in the wrong order: 44.0 percent when they are really 0 to 1 points apart, 35.3 at 1 to 2, 25.5 at 2 to 3, 14.7 at 3 to 5 and 3.5 at 5 to 10." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="324" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">How often one pass puts two agents in the wrong order</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">true gap between the two agents, Terminal-Bench 2.0</text><line x1="190" y1="84" x2="190" y2="262" stroke="#2c3344" stroke-width="1"/><text x="190" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="297.273" y1="84" x2="297.273" y2="262" stroke="#2c3344" stroke-width="1"/><text x="297.273" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">10</text><line x1="404.545" y1="84" x2="404.545" y2="262" stroke="#2c3344" stroke-width="1"/><text x="404.545" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">20</text><line x1="511.818" y1="84" x2="511.818" y2="262" stroke="#2c3344" stroke-width="1"/><text x="511.818" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">30</text><line x1="619.091" y1="84" x2="619.091" y2="262" stroke="#2c3344" stroke-width="1"/><text x="619.091" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">40</text><line x1="726.364" y1="84" x2="726.364" y2="262" stroke="#2c3344" stroke-width="1"/><text x="726.364" y="279" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">50</text><text x="178" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">0 to 1 points</text><rect x="190" y="92" width="472" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="669" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">44.0</text><text x="178" y="140" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">1 to 2 points</text><rect x="190" y="126" width="378.673" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="575.673" y="139" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">35.3</text><text x="178" y="174" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">2 to 3 points</text><rect x="190" y="160" width="273.545" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="470.545" y="173" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">25.5</text><text x="178" y="208" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">3 to 5 points</text><rect x="190" y="194" width="157.691" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="354.691" y="207" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">14.7</text><text x="178" y="242" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">5 to 10 points</text><rect x="190" y="228" width="37.5455" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="234.545" y="241" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">3.5</text><text x="190" y="298" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Wrong order, % of single-pass comparisons (ties count half)</text><text x="28" y="315" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our calculation from the released attempts: 68 agents, 89 tasks, 5 attempts each.</text></svg><figcaption>A coin flip would be wrong 50% of the time. Gaps under a point are close to that.</figcaption></figure>
+
+<h2 id="mechanism">The noise sits in tasks other agents also find flaky</h2>
+
+<p>An agent that always passes a task, or always fails it, adds no noise there. Only the in-between tasks do, and agents tend to share them. That suggests a cheap plan: after one pass, repeat the tasks on which <em>other</em> agents are least consistent. We tried it against repeating random tasks.</p>
+
+<figure><svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="Decision flow for repeat runs: after one pass of 89 tasks with a mean error of 2.13 points, spending 44 repeats on the tasks where other agents are inconsistent cuts the error to 1.62 against 1.77 for random tasks, but at 88 repeats covering random tasks gives 1.30 and piling onto the same 44 tasks gives 1.44." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Where to spend repeat runs after the first pass</text><rect x="28" y="132" width="190" height="80" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="123" y="167.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">one pass, 89 runs</text><text x="123" y="186.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">mean error 2.13 points</text><line x1="218" y1="172" x2="250" y2="172" stroke="#8893a8" stroke-width="2"/><line x1="250" y1="102" x2="250" y2="242" stroke="#8893a8" stroke-width="2"/><line x1="250" y1="102" x2="282" y2="102" stroke="#8893a8" stroke-width="2"/><polygon points="276,97 276,107 284.0,102" fill="#8893a8"/><line x1="250" y1="242" x2="282" y2="242" stroke="#8893a8" stroke-width="2"/><polygon points="276,237 276,247 284.0,242" fill="#8893a8"/><rect x="290" y="68" width="180" height="68" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="380" y="97.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">44 repeats</text><text x="380" y="116.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">half a pass</text><rect x="290" y="208" width="180" height="68" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="380" y="237.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">88 repeats</text><text x="380" y="256.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">almost a full pass</text><line x1="470" y1="102" x2="502" y2="102" stroke="#8893a8" stroke-width="2"/><polygon points="496,97 496,107 504.0,102" fill="#8893a8"/><rect x="510" y="62" width="322" height="36" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="671" y="85" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">known-flaky tasks: error 1.62</text><rect x="510" y="106" width="322" height="36" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="671" y="129" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">random tasks: error 1.77</text><line x1="470" y1="242" x2="502" y2="242" stroke="#8893a8" stroke-width="2"/><polygon points="496,237 496,247 504.0,242" fill="#8893a8"/><rect x="510" y="202" width="322" height="36" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="671" y="225" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">known-flaky tasks: error 1.44</text><rect x="510" y="246" width="322" height="36" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="671" y="269" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">random tasks: error 1.30</text><text x="28" y="316" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our simulation on Terminal-Bench 2.0. Amber marks the lower error in each pair.</text></svg><figcaption>Aim a small budget at flaky tasks. Spread a large one.</figcaption></figure>
+
+<p>With 44 repeats the targeted plan wins, 1.62 points of error against 1.77. With 88 it loses, 1.44 against 1.30. By then the flaky half has had three attempts each and the other half still has one, and those tasks are not as quiet as they looked. Our rule is deliberately crude. Titrate's fitted model beats uniform repeats at every budget the authors tried on this benchmark: 0.81 points at 214 runs, where three full passes, 267 runs, give 0.87.</p>
+
+<p>That advantage needs a history. On Terminal-Bench 2.1 and 4.0 the authors had only 16 and 13 earlier agents to learn from and call the gain unreliable. Version 4.0 is the one a widely read index adopted in September.</p>
+
+<blockquote class="twitter-tweet" data-dnt="true">
+  <p lang="en" dir="ltr">We are upgrading from Terminal-Bench 2.1 to 4.0, which features harder tasks from a terminal.</p>
+  - Artificial Analysis (@ArtificialAnlys)
+  <a href="https://twitter.com/ArtificialAnlys/status/2097025641380188329">7 September 2026</a>
+</blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<p class="note"><a href="https://x.com/ArtificialAnlys">@ArtificialAnlys</a> on 7 September 2026, moving its index to Terminal-Bench 4.0, the release where Titrate's savings were unreliable.</p>
+
+<h2 id="what-it-means">Our own iPhone board has gaps one pass cannot settle</h2>
+
+<p>The phoneshell board has 58 tasks and one attempt per task, so each task is worth 1.7 points. Kimi K3 leads with 56, Gemini 3.1 Pro Preview and DeepSeek V3.2 have 54, GPT-5.1 and Claude Opus 4.8 have 53, and Qwen3 Max 52. Neighbours differ by one or two tasks. On Terminal-Bench a true gap of 1 to 2 points comes out backwards in about a third of single passes.</p>
+
+<p>The rate does not transfer directly. Our models pass over 89% of tasks, which leaves fewer in-between ones, and we have no repeats to measure how many. We have <a href="/blog/kimi-k3-wins-our-iphone-board-at-240-seconds-gpt-5-1-wins-at-30/">already shown</a> that the top gap on our board could be chance. This adds what to do about it:</p>
+
+<ul>
+<li><strong>Report ties under 3 points</strong> if you ran each task once on a set of about 100. That is our judgement, taken from the 25.5% row.</li>
+<li><strong>Budget for half a pass more:</strong> repeat the tasks where your existing models disagree or flip. It cut mean error by about a quarter here, from 2.13 to 1.62.</li>
+<li><strong>Budget for a full extra pass:</strong> repeat everything once. Simple beats clever at that point unless you fit a model like the authors'.</li>
+<li><strong>Do not shrink a small benchmark.</strong> The authors see little room to save below 100 tasks, because each one is worth more than a point.</li>
+</ul>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>Two small files and about a second of compute. The ordering figures are exact; the error figures use a fixed random seed.</p>
+
+<pre><code>curl -sLO https://raw.githubusercontent.com/JundaHe/titrate-replication/8fcefb7d4545831d6c46bb9dd39d3dd202e1f1b9/data/indep_tbench2/successes.npy
+curl -sLO https://raw.githubusercontent.com/JundaHe/titrate-replication/8fcefb7d4545831d6c46bb9dd39d3dd202e1f1b9/data/indep_tbench2/trials.npy
+cat &gt; one_pass.py &lt;&lt;'PY'
+import numpy as np
+s, n = np.load("successes.npy").astype(float), np.load("trials.npy")
+s = s[(n == 5).all(1)]; p = s / 5; A, N = p.shape      # agents with exactly 5 attempts on every task
+score = p.mean(1) * 100
+pmf = []                                              # exact distribution of a one-pass score
+for row in p:
+    d = np.ones(1)
+    for q in row: d = np.convolve(d, [1 - q, q])
+    pmf.append(d)
+print(A, "agents, one-pass sd", np.median(np.sqrt((p * (1 - p)).sum(1)) / N * 100).round(2), "points")
+bins = [(0, 1), (1, 2), (2, 3), (3, 5), (5, 10)]; got = {b: [] for b in bins}
+for i in range(A):
+    for j in range(A):
+        g = score[i] - score[j]                       # i is truly better
+        for lo, hi in bins:
+            if lo &lt; g &lt;= hi:
+                worse = np.cumsum(pmf[i])             # P(i solves &lt;= k)
+                got[lo, hi].append((pmf[j] * worse).sum() - .5 * (pmf[i] * pmf[j]).sum())
+for b, v in got.items(): print("gap", b, "pairs", len(v), "wrong order", f"{100 * np.mean(v):.1f}%")
+rng = np.random.default_rng(0); T = 400
+def error(extra, targeted):
+    out = []
+    for i in range(A):
+        k = np.ones((T, N), int)
+        if targeted:                                  # tasks on which the OTHER agents are least consistent
+            w = np.delete(p * (1 - p), i, 0).mean(0)
+            k[:, np.argsort(-w)[:44]] += extra // 44
+        else:                                         # random tasks, one repeat each
+            k += np.argsort(np.argsort(rng.random((T, N)), 1), 1) &lt; extra
+        runs = rng.permuted(np.tile(np.arange(5) &lt; s[i][:, None], (T, 1, 1)), axis=2)
+        est = ((runs * (np.arange(5) &lt; k[:, :, None])).sum(2) / k).mean(1) * 100
+        out.append(abs(est - score[i]).mean())
+    return round(float(np.mean(out)), 2)
+print("mean error, one pass", error(0, False))
+for r in (44, 88): print(r, "repeats: random", error(r, False), " targeted", error(r, True))
+PY
+python3 one_pass.py      # needs numpy</code></pre>
+
+<p>One caution on the method: five attempts are not the truth either. The five-attempt averages carry their own error, so some of our "true" gaps under a point may be reversed, and the first row should be read as roughly a coin flip.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>We predict that if the six models on our iPhone board are each run five times on the same 58 tasks, at least one pair now separated by one or two tasks will change order. If all neighbouring pairs keep their September order in the five-run averages, one pass was more reliable on phone tasks than Terminal-Bench suggests. We will hold ourselves to a result by 30 June 2027.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>He, Sun, Shi, Yang and Lo, <a href="https://arxiv.org/abs/2612.40453">Titrate: Evaluating LLM Agents with Fewer Executions</a>, arXiv:2612.40453v1, 24 December 2026. Tables 2 and 5, Section on limits, Appendix C.</li>
+      <li>JundaHe, <a href="https://github.com/JundaHe/titrate-replication">titrate-replication</a>, commit 8fcefb7: <code>data/indep_tbench2/successes.npy</code> and <code>trials.npy</code>, rebuilt by the authors from the public leaderboard, read 25 December 2026.</li>
+      <li>Artificial Analysis (@ArtificialAnlys), <a href="https://x.com/ArtificialAnlys/status/2097025641380188329">post on moving from Terminal-Bench 2.1 to 4.0</a>, X, 7 September 2026.</li>
+      <li>Blolabel, <a href="https://huggingface.co/datasets/blolabel/phoneshell-bench">phoneshell-bench</a>, September 2026 runs, 58 iPhone tasks, one attempt per task.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
