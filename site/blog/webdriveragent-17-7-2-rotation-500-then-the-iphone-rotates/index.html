@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebDriverAgent 17.7.2 fixes a rotation error that was false: the iPhone turned after the 500 - Blolabel</title>
+<meta name="description" content="Until 26 December 2026, asking WebDriverAgent to rotate right after a screen change could return HTTP 500 and then rotate anyway. PR #358 measured it at 30 of 30 after going back a page. The one-shot check behind it was already in v8.0.0, from March 2024.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/">
+<meta property="og:title" content="WebDriverAgent 17.7.2 fixes a rotation error that was false: the iPhone turned after the 500 - Blolabel">
+<meta property="og:description" content="Until 26 December 2026, asking WebDriverAgent to rotate right after a screen change could return HTTP 500 and then rotate anyway. PR #358 measured it at 30 of 30 after going back a page. The one-shot check behind it was already in v8.0.0, from March 2024.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WebDriverAgent 17.7.2 fixes a rotation error that was false: the iPhone turned after the 500", "description": "Until 26 December 2026, asking WebDriverAgent to rotate right after a screen change could return HTTP 500 and then rotate anyway. PR #358 measured it at 30 of 30 after going back a page. The one-shot check behind it was already in v8.0.0, from March 2024.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "url": "https://blolabel.ai/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.7.2", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-ios"}], "citation": ["https://github.com/appium/appium-ios/pull/358", "https://github.com/appium/appium-ios/issues/260", "https://registry.npmjs.org/appium-webdriveragent", "https://registry.npmjs.org/appium-xcuitest-driver/latest", "https://github.com/appium/WebDriverAgent/blob/v8.0.0/WebDriverAgentLib/Commands/FBOrientationCommands.m"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind event">event</span><time datetime="2026-12-26">26 December 2026</time><span>6 min read</span></div>
+  <h1>WebDriverAgent 17.7.2 fixes a rotation error that was false: the iPhone turned after the 500</h1>
+  <p class="standfirst">An agent that trusts the error will retry, or give up, on a screen that has just done what it asked. The fix is out today. The current Appium driver does not include it yet.</p>
+
+<p>Go back a page, then ask WebDriverAgent to rotate the iPhone, and until today it could answer HTTP 500, "Unable To Rotate Device", and rotate the screen anyway. In the measurements behind the fix that happened in 30 of 30 tries. WebDriverAgent 17.7.2, published on 26 December 2026, brings it to 0 of 60.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates-hero.png" alt="Abstract dark render of a thin glass slab caught mid-turn, with an amber light behind it lit too early"></figure>
+
+<h2 id="method">The false error was in the code since at least March 2024</h2>
+
+<p>Issue #260 reported it first, on WebDriverAgent 17.1.9 with an iOS 27.2 simulator. Of 8 rotations sent after an alert, 3 failed, in 229 to 243 ms. A read straight afterwards gave the old orientation. A read one second later gave the requested one. Pull request #358, by chinmayajha, reproduced it, fixed it and merged on 26 December.</p>
+
+<p>We read the rotation helper at nine older tags, from v8.0.0 (25 March 2024) to 17.7.1. All nine wait for the screen to settle, compare the orientation once, and return the result of that single comparison. We did not look before v8.0.0, so the behaviour may be older.</p>
+
+<table><caption>Rotation requests that returned HTTP 500, by what came just before.</caption><thead><tr><th>Step before the rotation</th><th>Before the fix</th><th>17.7.2 change</th><th>Source</th></tr></thead><tbody><tr><td>Nothing</td><td>0 of 40</td><td>0 of 40</td><td>PR #358</td></tr><tr><td>Go back from a page</td><td>30 of 30</td><td>0 of 60</td><td>PR #358</td></tr><tr><td>Close an app alert</td><td>29 of 40</td><td>0 of 50</td><td>PR #358</td></tr><tr><td>Close an alert, wait 0.1 s</td><td>5 of 10</td><td>0 of 10</td><td>PR #358</td></tr><tr><td>Close an alert, wait 0.2 s or more</td><td>0 of 40</td><td>not reported</td><td>issue #260</td></tr><tr><td>Open a page</td><td>0 of 10</td><td>not reported</td><td>issue #260</td></tr><tr><td>Any of these on a real iPhone</td><td>not reported</td><td>not reported</td><td>PR #358 says simulator only</td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 316" style="width:100%;height:auto" role="img" aria-label="Bar chart of rotation requests answered with HTTP 500. Before the change: 0 percent with nothing before the rotation, 72.5 percent after closing an alert, 100 percent after going back a page. After the change all three are 0 percent." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="316" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Rotations reported as failed, before and after the fix</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">main at 935b8be</text><rect x="171.5" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="191.5" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">with the change</text><line x1="210" y1="84" x2="210" y2="254" stroke="#2c3344" stroke-width="1"/><text x="210" y="271" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0%</text><line x1="352.5" y1="84" x2="352.5" y2="254" stroke="#2c3344" stroke-width="1"/><text x="352.5" y="271" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">25%</text><line x1="495" y1="84" x2="495" y2="254" stroke="#2c3344" stroke-width="1"/><text x="495" y="271" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">50%</text><line x1="637.5" y1="84" x2="637.5" y2="254" stroke="#2c3344" stroke-width="1"/><text x="637.5" y="271" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">75%</text><line x1="780" y1="84" x2="780" y2="254" stroke="#2c3344" stroke-width="1"/><text x="780" y="271" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">100%</text><text x="198" y="116" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">nothing before it</text><rect x="210" y="92" width="2" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="217" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0%</text><rect x="210" y="112" width="2" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="217" y="125" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0%</text><text x="198" y="170" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">after closing an alert</text><rect x="210" y="146" width="413.25" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="630.25" y="159" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">72.5%</text><rect x="210" y="166" width="2" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="217" y="179" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0%</text><text x="198" y="224" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">after going back a page</text><rect x="210" y="200" width="570" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="787" y="213" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">100%</text><rect x="210" y="220" width="2" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="217" y="233" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0%</text><text x="210" y="290" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Requests answered with HTTP 500, %</text><text x="28" y="307" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">PR #358, iPhone 18 Pro simulator, iOS 27.0, waitForIdleTimeout 0. 40 to 60 requests per bar, 30 for the go-back case on main.</text></svg><figcaption>Rotation alone never failed. Rotation straight after a screen change did.</figcaption></figure>
+
+<p>In the build before the fix (commit 935b8be) that is 100% after going back and 72.5% after an alert. The same three cases with the change add up to 0 of 120. That is strong evidence, with a limit: at 95% confidence it still allows a failure rate of up to about 2.5% on this simulator.</p>
+
+<h2 id="mechanism">One check, taken about a fifth of a second too early</h2>
+
+<p>While a page or alert is animating away, UIKit holds the rotation back until the transition ends. WebDriverAgent's wait for a stable screen does not cover that when <code>waitForIdleTimeout</code> is 0, the setting used in these tests. So the comparison ran at about 0.3 seconds, saw the old orientation and reported failure. The screen turned at most 0.22 seconds after the error.</p>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="Timeline of a rotation sent straight after going back a page. The old WebDriverAgent compares the orientation once at about 0.3 seconds and answers HTTP 500, and the screen turns up to 0.22 seconds later. Version 17.7.2 keeps checking for up to 2 seconds and answers 200 at about 0.7 seconds." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">The same late rotation, read once and read repeatedly</text><text x="28" y="88" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">up to 17.7.1</text><text x="28" y="188" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">17.7.2</text><line x1="150" y1="100" x2="832" y2="100" stroke="#8893a8" stroke-width="2"/><line x1="150" y1="200" x2="832" y2="200" stroke="#8893a8" stroke-width="2"/><rect x="150" y="92" width="90" height="16" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><rect x="238" y="84" width="5" height="32" rx="1" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="236" y="76" font-size="13" fill="#e8a33d" text-anchor="start" font-weight="600">0.3 s: one check, HTTP 500</text><rect x="246" y="92" width="60" height="16" rx="3" fill="#7a4b2a" stroke="none" stroke-width="1.5"/><text x="316" y="128" font-size="13" fill="#cfd6e4" text-anchor="start" font-weight="400">screen turns at most 0.22 s after the error</text><rect x="150" y="192" width="210" height="16" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><rect x="358" y="184" width="5" height="32" rx="1" fill="#e9ecf2" stroke="none" stroke-width="1.5"/><text x="370" y="186" font-size="13" fill="#e9ecf2" text-anchor="start" font-weight="600">0.7 s: orientation matches, HTTP 200</text><rect x="366" y="197" width="410" height="6" rx="2" fill="#2c3344" stroke="none" stroke-width="1.5"/><text x="832" y="226" font-size="13" fill="#cfd6e4" text-anchor="end" font-weight="400">gives up after 2 s more</text><text x="28" y="284" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Times from PR #358 and issue #260. Drawn to scale for the first 0.7 s.</text></svg><figcaption>The old build was right that the screen had not turned yet, and wrong to call that a failure.</figcaption></figure>
+
+<p>Version 17.7.2 polls instead. It keeps comparing for up to 2 seconds and answers 200 as soon as the orientation matches, about 0.7 seconds in for the go-back case. Rotations that already worked cost nothing extra: the median is 0.37 to 0.40 seconds on both builds.</p>
+
+<p>Real refusals got slower. An app that only supports portrait used to fail in about 0.05 seconds and now takes 2.14 (median of 20), because the server has to wait out the window before it can say no.</p>
+
+<h2 id="what-it-means">A normal Appium install still has the old behaviour</h2>
+
+<p>The newest XCUITest driver, 13.15.0, pins WebDriverAgent at exactly 17.7.1. Installing Appium today gets you the build before the fix. Our own tool, phoneshell, pins v16.12.4 and has the old check too, although nothing in it calls the rotate endpoint yet.</p>
+
+<ul>
+<li><strong>On an older build,</strong> treat a 500 from <code>POST /orientation</code> as "not yet". Read <code>GET /orientation</code> for up to 2 seconds before you report failure to a model.</li>
+<li><strong>Do not simply resend.</strong> Our judgement: a retry usually looks as if it fixed something, which hides the late rotation and teaches the agent the wrong cause.</li>
+<li><strong>If you test portrait-only apps in bulk,</strong> budget about 2 seconds more for each expected refusal after you upgrade.</li>
+<li><strong>Know the two error shapes.</strong> <code>/orientation</code> fails with a 500 and an unknown error; <code>/rotation</code> fails with a 400 and "invalid element state". A misspelled orientation name also returns "Unable To Rotate Device".</li>
+</ul>
+
+<p>Upgrading across major versions brings other changes. WebDriverAgent <a href="/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/">moved to a new repository</a> after v16.15.3, and newer builds add an idle wait to native drags that is worth <a href="/blog/webdriveragent-disable-spindumps-the-13-second-swipe/">reading about first</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>This is the client-side workaround with a stand-in server that behaves like the old build: it answers 500, then turns 0.22 seconds later. It needs only Python. We ran it against the stand-in, not a phone.</p>
+
+<pre><code>import json, threading, time, urllib.error, urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+def call(url, body=None):
+    data = json.dumps(body).encode() if body else None
+    req = urllib.request.Request(url, data, {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(req, timeout=30))["value"]
+
+def rotate(base, want, grace=2.0):
+    """True if the app ends up in `want`, even when the first answer is an error."""
+    try:
+        call(base + "/orientation", {"orientation": want})
+        return True
+    except urllib.error.HTTPError as err:
+        if err.code != 500:
+            raise
+    end = time.monotonic() + grace
+    while time.monotonic() &lt; end:
+        if call(base + "/orientation") == want:
+            return True          # the "failed" rotation arrived late
+        time.sleep(0.05)
+    return False
+
+# A stand-in for WebDriverAgent: answers 500, then turns `late` seconds afterwards.
+class Fake(BaseHTTPRequestHandler):
+    late, turned_at = 0.22, None
+    def log_message(self, *a): pass
+    def reply(self, code, value):
+        self.send_response(code); self.end_headers()
+        self.wfile.write(json.dumps({"value": value}).encode())
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        Fake.turned_at = time.monotonic() + Fake.late
+        self.reply(500, {"error": "unknown error", "message": "Unable To Rotate Device"})
+    def do_GET(self):
+        self.reply(200, "LANDSCAPE" if time.monotonic() &gt;= Fake.turned_at else "PORTRAIT")
+
+server = HTTPServer(("127.0.0.1", 0), Fake)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+for name, late in (("rotates 0.22 s late", 0.22), ("never rotates", 1e9)):
+    Fake.late = late
+    t = time.monotonic()
+    print(f"{name}: rotate() = {rotate(base, 'LANDSCAPE')} after {time.monotonic() - t:.1f} s")</code></pre>
+
+<p>It prints <code>True after 0.3 s</code> for the late rotation and <code>False after 2.0 s</code> for one that never comes. To see the real thing on an older build, open a page in Settings with a session running, then go back and rotate at once:</p>
+
+<pre><code>S=http://localhost:8100/session/$SESSION_ID
+curl -s -X POST $S/element/$BACK_BUTTON/click -d '{}'
+curl -s -w ' %{http_code}\n' -X POST $S/orientation -d '{"orientation":"LANDSCAPE"}'
+curl -s $S/orientation; sleep 1; curl -s $S/orientation</code></pre>
+
+<p>An old build shows a 500, then the old orientation, then the one you asked for. Use an app that supports both.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>Every count here comes from simulators. We predict that a real iPhone on 17.7.1 or older, with <code>waitForIdleTimeout</code> at 0, will show the same false 500 on at least half of rotations sent straight after going back a page. A published run of 20 or more tries on a physical iPhone, by 31 March 2027, showing fewer than half would mean this is mostly a simulator problem.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>chinmayajha, <a href="https://github.com/appium/appium-ios/pull/358">appium-ios pull request #358</a>, merged 26 December 2026, commit 24f5f38. All before and after counts and timings.</li>
+      <li>a-kachurin and others, <a href="https://github.com/appium/appium-ios/issues/260">appium-ios issue #260</a>, closed by #358. First report and the 26 December reproduction counts.</li>
+      <li>npm registry, <a href="https://registry.npmjs.org/appium-webdriveragent">appium-webdriveragent</a>, 17.7.2 published 26 December 2026, 8.0.0 published 25 March 2024.</li>
+      <li>npm registry, <a href="https://registry.npmjs.org/appium-xcuitest-driver/latest">appium-xcuitest-driver 13.15.0</a>, dependency list, read 26 December 2026.</li>
+      <li>WebDriverAgent source, <a href="https://github.com/appium/WebDriverAgent/blob/v8.0.0/WebDriverAgentLib/Commands/FBOrientationCommands.m"><code>FBOrientationCommands.m</code></a> and the rotation helper, read at v8.0.0, v9.0.0, v10.0.0, v12.0.0, v15.0.0, v16.0.0, v16.12.4, v16.15.3, 17.7.1 and 17.7.2.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
