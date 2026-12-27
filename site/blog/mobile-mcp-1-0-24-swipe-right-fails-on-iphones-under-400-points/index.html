@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mobile-mcp cannot swipe right by default on an iPhone under 400 points wide: the start is a negative number - Blolabel</title>
+<meta name="description" content="In mobile-mcp 1.0.24 (24 December 2026) a default right swipe on a 375, 390 or 393-point iPhone starts at a negative x. Its command-line tool reads the minus sign as a flag and stops. We ran the shipped code at six widths, and list the arguments that avoid it.">
+<link rel="canonical" href="https://blolabel.ai/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points/">
+<meta property="og:title" content="mobile-mcp cannot swipe right by default on an iPhone under 400 points wide: the start is a negative number - Blolabel">
+<meta property="og:description" content="In mobile-mcp 1.0.24 (24 December 2026) a default right swipe on a 375, 390 or 393-point iPhone starts at a negative x. Its command-line tool reads the minus sign as a flag and stops. We ran the shipped code at six widths, and list the arguments that avoid it.">
+<meta property="og:url" content="https://blolabel.ai/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "mobile-mcp cannot swipe right by default on an iPhone under 400 points wide: the start is a negative number", "description": "In mobile-mcp 1.0.24 (24 December 2026) a default right swipe on a 375, 390 or 393-point iPhone starts at a negative x. Its command-line tool reads the minus sign as a flag and stops. We ran the shipped code at six widths, and list the arguments that avoid it.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "url": "https://blolabel.ai/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points-hero.png", "about": [{"@type": "SoftwareApplication", "name": "mobile-mcp", "softwareVersion": "1.0.24", "operatingSystem": "iOS, Android", "applicationCategory": "DeveloperApplication", "url": "https://github.com/mobile-next/mobile-mcp"}], "citation": ["https://registry.npmjs.org/@mobilenext/mobile-mcp", "https://github.com/mobile-next/mobile-mcp/pull/627", "https://github.com/mobile-next/mobile-mcp/pull/628", "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/", "https://api.npmjs.org/downloads/point/last-week/@mobilenext/mobile-mcp"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-26">26 December 2026</time><span>5 min read</span></div>
+  <h1>mobile-mcp cannot swipe right by default on an iPhone under 400 points wide: the start is a negative number</h1>
+  <p class="standfirst">The newest release fixed this exact mistake for GPS coordinates. The swipe tool next to it still has it.</p>
+
+<p>Ask mobile-mcp 1.0.24 to swipe right on a 393-point-wide iPhone, without giving coordinates, and nothing reaches the phone. The swipe starts at x = -4, and the command-line tool underneath reads "-4" as an option it does not know. Every iPhone narrower than 400 points is affected. We ran the shipped code on 26 December 2026.</p>
+
+<figure class="hero-image"><img src="/images/blog/mobile-mcp-1-0-24-swipe-right-fails-on-iphones-under-400-points-hero.png" alt="Abstract dark render of an amber light trail that begins just outside the edge of a glass panel and fades before reaching it"></figure>
+
+<h2 id="method">The release fixed the same fault one tool over</h2>
+
+<p>mobile-mcp gives an AI agent taps, swipes and screenshots on iOS and Android. npm counted 62,044 downloads from 19 to 25 December. Version 1.0.24 came out on 24 December with a fix for <code>mobile_set_location</code>, which had failed for latitudes south of the equator: <code>-33.8688,151.2093</code> was parsed as a flag. The repair was to put <code>--</code> before the value, which tells the parser that no more options follow.</p>
+
+<p>The swipe command was not changed. We installed 1.0.24, gave its device class six iPhone screen sizes, and let it call the real mobilecli 1.0.30 with a device name that does not exist. A rejected command fails at the parser. An accepted one gets as far as "device not found".</p>
+
+<table><caption>Default swipes in mobile-mcp 1.0.24, by iPhone width in points.</caption><thead><tr><th>Width</th><th>Right swipe starts at x</th><th>mobilecli's parser</th><th>Left swipe runs from x to x</th><th>Source</th></tr></thead><tbody><tr><td>375 (XS, 11 Pro)</td><td><code>-13,...</code></td><td>rejected</td><td>387 to -13</td><td>our run, 1.0.24</td></tr><tr><td>390 (12 to 14, 16e, 17e)</td><td><code>-5,...</code></td><td>rejected</td><td>395 to -5</td><td>our run, 1.0.24</td></tr><tr><td>393 (15, 15 Pro, 16)</td><td><code>-4,...</code></td><td>rejected</td><td>396 to -4</td><td>our run, 1.0.24</td></tr><tr><td>402 (16 Pro, 17, 17 Pro)</td><td><code>1,...</code></td><td>accepted</td><td>401 to 1</td><td>our run, 1.0.24</td></tr><tr><td>420 (Air)</td><td><code>10,...</code></td><td>accepted</td><td>410 to 10</td><td>our run, 1.0.24</td></tr><tr><td>440 (16 and 17 Pro Max)</td><td><code>20,...</code></td><td>accepted</td><td>420 to 20</td><td>our run, 1.0.24</td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 382" style="width:100%;height:auto" role="img" aria-label="Where mobile-mcp 1.0.24 starts a default right swipe on each iPhone width: at -13 points on 375-point phones, -5 on 390 and -4 on 393, all rejected, and at 1 point on 402, 10 on 420 and 20 on 440, all accepted." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="382" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Where a default right swipe starts, by iPhone width</text><rect x="231" y="62" width="209" height="258" rx="0" fill="#241c1a" stroke="none" stroke-width="1.5"/><line x1="440" y1="56" x2="440" y2="326" stroke="#e9ecf2" stroke-width="2"/><text x="448" y="72" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">left edge of the screen</text><text x="432" y="72" font-size="12.5" fill="#e8a33d" text-anchor="end" font-weight="400">off the screen</text><text x="28" y="105" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">375 points</text><text x="118" y="105" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">XS, 11 Pro</text><rect x="271" y="92" width="169" height="16" rx="2" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="450" y="105" font-size="13" fill="#e8a33d" text-anchor="start" font-weight="600">x = -13, rejected</text><text x="28" y="143" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">390 points</text><text x="118" y="143" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">12 to 14, 16e, 17e</text><rect x="375" y="130" width="65" height="16" rx="2" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="450" y="143" font-size="13" fill="#e8a33d" text-anchor="start" font-weight="600">x = -5, rejected</text><text x="28" y="181" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">393 points</text><text x="118" y="181" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">15, 15 Pro, 16</text><rect x="388" y="168" width="52" height="16" rx="2" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="450" y="181" font-size="13" fill="#e8a33d" text-anchor="start" font-weight="600">x = -4, rejected</text><text x="28" y="219" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">402 points</text><text x="118" y="219" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">16 Pro, 17, 17 Pro</text><rect x="440" y="206" width="13" height="16" rx="2" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="463" y="219" font-size="13" fill="#e9ecf2" text-anchor="start" font-weight="400">x = 1, accepted</text><text x="28" y="257" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">420 points</text><text x="118" y="257" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">Air</text><rect x="440" y="244" width="130" height="16" rx="2" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="580" y="257" font-size="13" fill="#e9ecf2" text-anchor="start" font-weight="400">x = 10, accepted</text><text x="28" y="295" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">440 points</text><text x="118" y="295" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">16 and 17 Pro Max</text><rect x="440" y="282" width="260" height="16" rx="2" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="710" y="295" font-size="13" fill="#e9ecf2" text-anchor="start" font-weight="400">x = 20, accepted</text><text x="28" y="346" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Start = floor(width / 2) - 200, from lib/mobile-device.js. Widths in points from Apple&#x27;s screenshot sizes.</text><text x="28" y="366" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Accepted means the command parser took it. No phone was used.</text></svg><figcaption>Below 400 points the default swipe starts at a negative number.</figcaption></figure>
+
+<h2 id="mechanism">A fixed 400-point swipe does not fit a 393-point screen</h2>
+
+<p>The code takes the middle of the screen and moves 200 points each way. Half of 393, rounded down, is 196, and 196 minus 200 is -4.</p>
+
+<figure><svg viewBox="0 0 860 270" style="width:100%;height:auto" role="img" aria-label="Path of the failing swipe: the agent asks for a right swipe, mobile-mcp computes a start of -4 on a 393-point iPhone, passes -4,426,396,426 to mobilecli, whose parser reads the leading minus as a flag and exits with unknown shorthand flag 4, so nothing reaches the phone." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="270" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">A coordinate that looks like a command-line flag</text><rect x="28" y="72" width="180" height="84" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="118" y="109.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">agent</text><text x="118" y="128.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">swipe right</text><line x1="208" y1="114" x2="236" y2="114" stroke="#8893a8" stroke-width="2"/><polygon points="230,109 230,119 238.0,114" fill="#8893a8"/><rect x="244" y="72" width="250" height="84" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="369" y="100" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">mobile-mcp 1.0.24</text><text x="369" y="119" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">196 - 200 = -4</text><text x="369" y="138" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">sends -4,426,396,426</text><line x1="494" y1="114" x2="522" y2="114" stroke="#8893a8" stroke-width="2"/><polygon points="516,109 516,119 524.0,114" fill="#8893a8"/><rect x="530" y="72" width="302" height="84" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="681" y="100" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">mobilecli 1.0.30</text><text x="681" y="119" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">reads -4 as a flag, exits 1</text><text x="681" y="138" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">unknown shorthand flag: &#x27;4&#x27;</text><rect x="530" y="192" width="302" height="46" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="681" y="220" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">iPhone: never contacted</text><line x1="681" y1="160" x2="681" y2="188" stroke="#8893a8" stroke-width="1"/><text x="690" y="179" font-size="12" fill="#8893a8" text-anchor="start" font-weight="400">stops here</text><text x="28" y="256" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Example: 393 by 852 points.</text></svg><figcaption>The same parser rule broke southern latitudes in mobile_set_location until 1.0.24.</figcaption></figure>
+
+<p>We also ran the whole MCP server against a stand-in device reporting 393 by 852, to see what a model is told. The tool result is marked as an error and reads "unknown shorthand flag: '4' in -4,426,396,426". Nothing in it mentions the screen edge or suggests passing a start point.</p>
+
+<p>Left swipes get past the parser, because the first number is positive. On a 393-point phone the command is <code>396,426,-4,426</code>: it starts 3 points beyond the right edge and ends 4 beyond the left. What a real iPhone does with that is not reported, and we did not test it. On Android, pull request #628 says the device rejects the negative end point. Up and down are fine on a normal upright phone.</p>
+
+<p>The 402-point phones only just pass. Their right swipe begins at x = 1, on the strip where iOS listens for its back gesture. We expect some of those swipes to go back a page rather than scroll a carousel. That is our inference, not a measurement.</p>
+
+<h2 id="what-it-means">Pass the start point and the distance yourself</h2>
+
+<ul>
+<li><strong>Tell the agent to give <code>x</code>, <code>y</code> and <code>distance</code></strong> on every sideways swipe. On a 393-point phone, <code>x: 80, y: 426, distance: 235</code> produced <code>80,426,315,426</code>, which was accepted.</li>
+<li><strong>Do not leave out <code>distance</code>.</strong> It falls back to 400 again. A right swipe from x = 60 then ends at 460, well off a 393-point screen.</li>
+<li><strong>Ignore the word "pixels" in the tool description.</strong> The arithmetic uses the size the tool reports, which on an iPhone is in points. A model that multiplies by 3 will miss.</li>
+<li><strong>If you compare agents through this server,</strong> look for "unknown shorthand flag" in the logs. Those failed steps belong to the tool, and may have been counted against the model.</li>
+</ul>
+
+<p>Pull request #628 would start and end swipes at 20% and 80% of the screen. It was reproduced on an Android 11 emulator at 393 by 852 and its author says it was not tried on a physical iOS device. It was still open on 26 December. Our own tool, phoneshell, scales its swipes to a fraction of the screen, so it does not hit this one. It does have <a href="/blog/agents-do-not-swipe-back-on-ios/">its own history with sideways swipes</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need Node and npm, and no phone. The script installs the published package in the current folder and prints the coordinates it sends at each width.</p>
+
+<pre><code>npm init -y &gt;/dev/null &amp;&amp; npm i --silent @mobilenext/mobile-mcp@1.0.24
+cat &gt; widths.js &lt;&lt;'JS'
+const { MobileDevice } = require("@mobilenext/mobile-mcp/lib/mobile-device.js");
+(async () =&gt; {
+  for (const [w, h] of [[375, 812], [390, 844], [393, 852], [402, 874], [420, 912], [440, 956]])
+    for (const dir of ["right", "left"]) {
+      const d = new MobileDevice("no-such-phone");
+      d.getScreenSize = async () =&gt; ({ width: w, height: h, scale: 3 });
+      let sent;
+      const real = d.mobilecli.executeCommand.bind(d.mobilecli);
+      d.mobilecli.executeCommand = (args) =&gt; { sent = args[2]; return real(args); };
+      let out = "";
+      try { await d.swipe(dir); } catch (e) { out = String(e.stderr || e.message); }
+      console.log(w, dir, sent, /shorthand flag/.test(out) ? "REJECTED before any phone" : "arguments accepted");
+    }
+})();
+JS
+node widths.js 2&gt;/dev/null</code></pre>
+
+<p>The three widths under 400 print <code>REJECTED before any phone</code> for right. The fix can be tried by hand too: <code>mobilecli io swipe --device x -- -4,426,396,426</code> gets past the parser and complains about the missing device. That alone would still start the swipe off the screen, so the positions need to change as well.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>One successful <code>mobile_swipe_on_screen</code> with only <code>direction: "right"</code>, on 1.0.24 and an upright iPhone under 400 points wide, would disprove the main claim. We also predict that a release after 1.0.24 will stop sending negative start points by 28 February 2027. If the script above, pointed at the newest version, still prints a rejection after that date, we were wrong about how fast it gets fixed.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>npm registry, <a href="https://registry.npmjs.org/@mobilenext/mobile-mcp">@mobilenext/mobile-mcp 1.0.24</a>, published 24 December 2026, with mobilecli 1.0.30. We read and ran <code>lib/mobile-device.js</code>.</li>
+      <li>zuraiz-anjum, <a href="https://github.com/mobile-next/mobile-mcp/pull/627">pull request #627</a>, merged 24 December 2026: the same fault in <code>mobile_set_location</code>, fixed.</li>
+      <li>YichengQiao, <a href="https://github.com/mobile-next/mobile-mcp/pull/628">pull request #628</a>, opened 24 December 2026, open on 26 December: swipe positions, reproduced on an Android emulator.</li>
+      <li>Apple, <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/">Screenshot specifications</a>, read 26 December 2026. Pixel sizes; we divided by 3 for points.</li>
+      <li>npm, <a href="https://api.npmjs.org/downloads/point/last-week/@mobilenext/mobile-mcp">weekly downloads</a>, 19 to 25 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
