@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebDriverAgent&#x27;s notes put a full element cache at 100 MB. Measured, it was about 1 GB - Blolabel</title>
+<meta name="description" content="WebDriverAgent 17.7.3 (27 December 2026) stops each touched element from keeping a copy of the whole app tree. On a simulator, 1024 touched elements grew memory by 1022 MB. The newest Appium driver does not include the fix yet.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb/">
+<meta property="og:title" content="WebDriverAgent&#x27;s notes put a full element cache at 100 MB. Measured, it was about 1 GB - Blolabel">
+<meta property="og:description" content="WebDriverAgent 17.7.3 (27 December 2026) stops each touched element from keeping a copy of the whole app tree. On a simulator, 1024 touched elements grew memory by 1022 MB. The newest Appium driver does not include the fix yet.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WebDriverAgent's notes put a full element cache at 100 MB. Measured, it was about 1 GB", "description": "WebDriverAgent 17.7.3 (27 December 2026) stops each touched element from keeping a copy of the whole app tree. On a simulator, 1024 touched elements grew memory by 1022 MB. The newest Appium driver does not include the fix yet.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "url": "https://blolabel.ai/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.7.3", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-ios"}], "citation": ["https://github.com/appium/appium-ios/pull/351", "https://github.com/appium/appium-ios/releases/tag/appium-webdriveragent%4017.7.3", "https://github.com/appium/appium-ios/pull/351#issuecomment-8020352120", "https://github.com/appium/appium-ios/pull/351#issuecomment-8021151342", "https://github.com/facebookarchive/WebDriverAgent/pull/896", "https://registry.npmjs.org/appium-xcuitest-driver"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-27">27 December 2026</time><span>5 min read</span></div>
+  <h1>WebDriverAgent&#x27;s notes put a full element cache at 100 MB. Measured, it was about 1 GB</h1>
+  <p class="standfirst">Long phone-automation sessions were carrying old copies of the screen. How much they weigh depends almost entirely on the app.</p>
+
+<p>Every time a command touched an element on an iPhone screen, WebDriverAgent kept a copy of the entire app tree with it. With 1024 elements touched, memory on a simulator went from 53 MB to 1075 MB. A comment in the code had promised about 100 MB. Version 17.7.3, released on 27 December 2026, drops those copies after each request.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb-hero.png" alt="Abstract dark render of small glass tiles, each trailing a large faint tree of amber light behind it"></figure>
+
+<h2 id="what-changed">The old figure came from a 2018 test that never touched the elements</h2>
+
+<p>WebDriverAgent is the program Appium and many phone agents use to read and tap an iPhone. When you find a button, it stores a reference so you can come back to it. The store holds 1024 references, and already did in version 1.0.0.</p>
+
+<p>Until 17.7.2 the header file said each one uses "about 100KB", so 1024 "would consume 100 MB". It cites a pull request from March 2018, whose author searched for the same icon 1,000 times and divided the growth. That test only found elements. It did not go back and use them.</p>
+
+<figure><svg viewBox="0 0 860 222" style="width:100%;height:auto" role="img" aria-label="The old code comment said 1024 cached elements would use 100 MB; the pull request measured growth of 1022 MB on a simulator." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="222" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Memory growth with a full cache of 1024 touched elements</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">MB for 1024 elements</text><line x1="215" y1="84" x2="215" y2="160" stroke="#2c3344" stroke-width="1"/><text x="215" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="343.409" y1="84" x2="343.409" y2="160" stroke="#2c3344" stroke-width="1"/><text x="343.409" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">250</text><line x1="471.818" y1="84" x2="471.818" y2="160" stroke="#2c3344" stroke-width="1"/><text x="471.818" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">500</text><line x1="600.227" y1="84" x2="600.227" y2="160" stroke="#2c3344" stroke-width="1"/><text x="600.227" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">750</text><line x1="728.636" y1="84" x2="728.636" y2="160" stroke="#2c3344" stroke-width="1"/><text x="728.636" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">1000</text><text x="203" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Old comment in the code</text><rect x="215" y="92" width="51.3636" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="273.364" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">100</text><text x="203" y="140" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Measured, simulator</text><rect x="215" y="126" width="524.936" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="746.936" y="139" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">1022</text><text x="215" y="196" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">MB</text><text x="28" y="213" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Comment in FBElementCache.h until 17.7.2; measurement in pull request #351 (53 MB to 1075 MB).</text></svg><figcaption>The comment was based on a measurement from March 2018.</figcaption></figure>
+
+<p>Mykola Mokhnach, an Appium maintainer, measured both steps. Storing 1024 elements "costs nothing measurable". Using them costs about 1 MB each. The growth of 1022 MB is ten times the documented figure.</p>
+
+<table><caption>Memory kept by touched elements, from the pull request and its review.</caption><thead><tr><th>Test</th><th>Extra memory</th><th>Per element</th><th>Source</th></tr></thead><tbody><tr><td>Simulator, all 1024 touched</td><td>+1022 MB</td><td>1.0 MB</td><td><a href="https://github.com/appium/appium-ios/pull/351">#351</a>, 53 to 1075 MB</td></tr><tr><td>Simulator, 60 of 1024 touched</td><td>+59.0 MB</td><td>0.98 MB</td><td><a href="https://github.com/appium/appium-ios/pull/351">#351</a></td></tr><tr><td>Same, with the fix</td><td>-3.0 MB</td><td>none</td><td><a href="https://github.com/appium/appium-ios/pull/351">#351</a></td></tr><tr><td>iPad mini, 7 buttons</td><td>190.7 KiB against 22.3 KiB</td><td>24.1 KiB</td><td><a href="https://github.com/appium/appium-ios/pull/351#issuecomment-8020352120">test comment</a>, our division</td></tr><tr><td>iPhone SE, 7 buttons</td><td>153.8 KiB against 19.4 KiB</td><td>19.2 KiB</td><td><a href="https://github.com/appium/appium-ios/pull/351#issuecomment-8021151342">test comment</a>, our division</td></tr></tbody></table>
+
+<h2 id="mechanism">Each element held its own copy of the screen</h2>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="Before 17.7.3 each cached element that a command touched kept its own copy of the whole app tree after the command ended. From 17.7.3 the trees are dropped at the end of every request and only the small element references stay." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">What stays in memory after a command ends</text><text x="28" y="68" font-size="15" fill="#e9ecf2" text-anchor="start" font-weight="600">17.7.2 and earlier</text><rect x="28" y="84" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="88" y="111" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><line x1="148" y1="106" x2="178" y2="106" stroke="#8893a8" stroke-width="2"/><polygon points="172,101 172,111 180.0,106" fill="#8893a8"/><rect x="186" y="84" width="230" height="44" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="301" y="111" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">whole app tree</text><rect x="28" y="140" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="88" y="167" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><line x1="148" y1="162" x2="178" y2="162" stroke="#8893a8" stroke-width="2"/><polygon points="172,157 172,167 180.0,162" fill="#8893a8"/><rect x="186" y="140" width="230" height="44" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="301" y="167" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">whole app tree</text><rect x="28" y="196" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="88" y="223" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><line x1="148" y1="218" x2="178" y2="218" stroke="#8893a8" stroke-width="2"/><polygon points="172,213 172,223 180.0,218" fill="#8893a8"/><rect x="186" y="196" width="230" height="44" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="301" y="223" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">whole app tree</text><text x="444" y="68" font-size="15" fill="#e9ecf2" text-anchor="start" font-weight="600">17.7.3</text><rect x="444" y="84" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="504" y="111" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><text x="580" y="111" font-size="13" fill="#cfd6e4" text-anchor="start" font-weight="400">tree dropped, element still usable</text><rect x="444" y="140" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="504" y="167" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><text x="580" y="167" font-size="13" fill="#cfd6e4" text-anchor="start" font-weight="400">tree dropped, element still usable</text><rect x="444" y="196" width="120" height="44" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="504" y="223" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">element</text><text x="580" y="223" font-size="13" fill="#cfd6e4" text-anchor="start" font-weight="400">tree dropped, element still usable</text><text x="28" y="274" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">The cache holds up to 1024 elements. From the code in pull request #351.</text></svg><figcaption>The element is small. The tree it held on to was not.</figcaption></figure>
+
+<p>To check that a button still exists, or to read its label, WebDriverAgent takes a snapshot of the whole app. The search object behind the button held on to that snapshot after the command was over. Sixty touched elements meant sixty snapshots, all of them out of date.</p>
+
+<p>The fix keeps a list of the elements used in each request and clears their snapshots at the end. The elements stay valid. The one cost named in the pull request is an extra snapshot when you search inside a stored element. Commands that run alongside others, such as screenshots, skip the clean-up.</p>
+
+<h2 id="what-it-means">On a small screen it is minor, on a big one it is not</h2>
+
+<p>The real-device tests deserve as much attention as the 1 GB. A second reviewer cached 7 buttons in Appium's small test app and measured with and without the clean-up. Subtracting the clean runs and dividing by 7 gives about 24 KiB per element on an iPad mini and 19 KiB on an iPhone SE. Multiplied up to 1024 elements, that is 24 MiB and 19 MiB.</p>
+
+<p>That is some 40 to 50 times less than on the simulator. The two methods differ (whole process against live heap), but the main reason is probably the screen: the copy is as big as the app's tree. Nobody has published the 1024-element test on a real iPhone, or on a busy app such as a shop or a social feed.</p>
+
+<ul>
+<li><strong>You are exposed if</strong> one session runs for a long time, touches many different elements, and the app has long lists.</li>
+<li><strong>You are mostly not exposed if</strong> your agent reads the page source and taps by coordinates, since that stores no elements.</li>
+<li><strong>Until you can upgrade,</strong> start a new session every so often. The store belongs to the session. This is our reading of the code, not something we measured.</li>
+<li><strong>Appium users do not have the fix yet.</strong> XCUITest driver 13.16.0 came out minutes before 17.7.3 and lists WebDriverAgent 17.7.2.</li>
+</ul>
+
+<p>Our own tool, phoneshell, pins version 16.12.4, whose header has the same 100 KB comment. It taps mostly by coordinates and uses stored elements to fill in text fields, so we expect a small effect. We have not measured it. The week's other WebDriverAgent fixes are in our notes on <a href="/blog/webdriveragent-disable-spindumps-the-13-second-swipe/">slow swipes</a> and <a href="/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/">false rotation errors</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>This compares the two versions and shows which one the newest Appium driver installs. It needs no phone.</p>
+
+<pre><code>base=https://raw.githubusercontent.com/appium/appium-ios
+dir=packages/webdriveragent/WebDriverAgentLib
+for v in 17.7.2 17.7.3; do
+  tag="appium-webdriveragent@$v"
+  echo "== $v"
+  curl -s "$base/$tag/$dir/Routing/FBElementCache.h" | grep -E '100KB|100 MB|whole'
+  echo "release code: $(curl -s "$base/$tag/$dir/Categories/XCUIElement+FBCaching.m" | grep -c 'rootElementSnapshot = nil')"
+done
+curl -s https://registry.npmjs.org/appium-xcuitest-driver/latest | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+print("driver", d["version"], "installs WebDriverAgent", d["dependencies"]["appium-webdriveragent"])'</code></pre>
+
+<p>On 27 December it printed the 100KB comment and <code>release code: 0</code> for 17.7.2, then the corrected comment and <code>release code: 1</code> for 17.7.3. To measure your own app, find 60 elements, read a label from each, and watch the WebDriverAgentRunner process in Xcode's memory gauge before and after.</p>
+
+<p><strong>What we did not do:</strong> run either version on a device. Every measurement here is from the pull request or its review.</p>
+
+<h2 id="what-would-prove-this-wrong">What would prove this wrong</h2>
+
+<p>If 60 touched elements on 17.7.2 add less than 5 MB in an app whose tree is as large as the simulator test's, our explanation by tree size is wrong. We also predict that a release of the XCUITest driver will install 17.7.3 or later by 31 January 2027. The last line of the script shows it.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Mykola Mokhnach, <a href="https://github.com/appium/appium-ios/pull/351">appium-ios pull request #351</a>, opened 23 December, merged 27 December 2026: cause, fix and simulator measurements.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-ios/releases/tag/appium-webdriveragent%4017.7.3">appium-webdriveragent 17.7.3</a>, 27 December 2026.</li>
+      <li>KazuCocoa, <a href="https://github.com/appium/appium-ios/pull/351#issuecomment-8020352120">test on an iPad mini</a> (A17 Pro, iPadOS 27.2.1) and <a href="https://github.com/appium/appium-ios/pull/351#issuecomment-8021151342">on an iPhone SE</a> (2nd generation, iOS 27.2), 24 December 2026.</li>
+      <li><a href="https://github.com/facebookarchive/WebDriverAgent/pull/896">WebDriverAgent pull request #896</a>, 27 March 2018: the origin of the 100 KB figure.</li>
+      <li>npm registry, <a href="https://registry.npmjs.org/appium-xcuitest-driver">appium-xcuitest-driver 13.16.0</a>, read 27 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
