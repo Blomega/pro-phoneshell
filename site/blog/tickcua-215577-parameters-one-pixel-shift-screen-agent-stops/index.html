@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A screen agent 9,869 times smaller than Qwen nearly ties it, until the text moves one pixel - Blolabel</title>
+<meta name="description" content="TickCUA (28 December 2026) has 215,577 parameters and scores 97.51% against 98.86% for a tuned Qwen3-VL-2B. We ran the released model: shift the names one pixel after the list sorts and it solves 0 of 16 pairs, almost always by not clicking.">
+<link rel="canonical" href="https://blolabel.ai/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/">
+<meta property="og:title" content="A screen agent 9,869 times smaller than Qwen nearly ties it, until the text moves one pixel - Blolabel">
+<meta property="og:description" content="TickCUA (28 December 2026) has 215,577 parameters and scores 97.51% against 98.86% for a tuned Qwen3-VL-2B. We ran the released model: shift the names one pixel after the list sorts and it solves 0 of 16 pairs, almost always by not clicking.">
+<meta property="og:url" content="https://blolabel.ai/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A screen agent 9,869 times smaller than Qwen nearly ties it, until the text moves one pixel", "description": "TickCUA (28 December 2026) has 215,577 parameters and scores 97.51% against 98.86% for a tuned Qwen3-VL-2B. We ran the released model: shift the names one pixel after the list sorts and it solves 0 of 16 pairs, almost always by not clicking.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "url": "https://blolabel.ai/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "TickCUA", "identifier": "arXiv:2612.44286", "url": "https://arxiv.org/abs/2612.44286"}, {"@type": "SoftwareSourceCode", "name": "tickcua", "codeRepository": "https://github.com/sunggukcha/tickcua"}], "citation": ["https://arxiv.org/abs/2612.44286", "https://github.com/sunggukcha/tickcua", "https://sunggukcha.github.io/tickcua/"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-29">29 December 2026</time><span>8 min read</span></div>
+  <h1>A screen agent 9,869 times smaller than Qwen nearly ties it, until the text moves one pixel</h1>
+  <p class="standfirst">It remembers which job failed by what the name looked like, down to the exact pixel column.</p>
+
+<p>TickCUA is a screen-watching agent with 215,577 parameters, released on 28 December 2026. On its own task it gets 97.51% right, against 98.86% for a tuned Qwen3-VL-2B that is 9,869 times larger. We ran the released model and moved the job names sideways by one pixel after the list sorted. It went from 16 of 16 pairs solved to 0 of 16.</p>
+
+<figure class="hero-image"><img src="/images/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops-hero.png" alt="Abstract dark render of two identical grids of light, one offset by a hair so the pattern no longer lines up"></figure>
+
+<h2 id="what-changed">A tiny model for things that flash and vanish</h2>
+
+<p>The task: a list of test jobs is running. Some briefly show "Failed" or "Passed", then the list sorts and buttons switch on. The agent must open, say, the first job that failed. The final screen is the same whichever job failed first, so one screenshot at the end is useless. A "pair" counts only if the agent is right for both orders of alerts.</p>
+
+<p>Sungguk Cha's model handles a frame in 1.89 ms on a GPU, ten times faster than Qwen. One caution: the author says an OpenAI model designed and ran the study and drafted the paper, and the project page labels it an AI-generated preprint. That is a good reason to run it instead of quoting it.</p>
+
+<table><caption>TickCUA and the tuned Qwen3-VL-2B on the same tests.</caption><thead><tr><th>Test</th><th>TickCUA</th><th>Qwen3-VL-2B</th><th>Source</th></tr></thead><tbody><tr><td>New lists, both orders right, within 600 ms</td><td>97.51%</td><td>98.86%</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr><tr><td>Time per frame on a GPU</td><td>1.89 ms</td><td>19.37 ms</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr><tr><td>Names moved 15 px after the sort</td><td>0 of 3,072</td><td>2,963 of 3,072</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr><tr><td>Names moved 15 px from the start</td><td>3,006 of 3,072</td><td>2,970 of 3,072</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr><tr><td>A running clock on screen</td><td>loses 0.23 points</td><td>loses 61.34 points</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr><tr><td>A new app, no retraining</td><td>0 of 512</td><td>not compared here</td><td><a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a></td></tr></tbody></table>
+
+<h2 id="mechanism">It matches how a name looks, not what it says</h2>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="How the test works: two jobs flash Failed for 200 ms, the list sorts, then the buttons switch on. TickCUA stores a picture-like key of the job&#x27;s row at the flash and looks for the same key after the sort. If the names have moved by one pixel, the key no longer matches and it does not click." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Remember a flash, find the same row again</text><rect x="28" y="70" width="180" height="70" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="118" y="100.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Alert flashes</text><text x="118" y="119.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">Failed, 200 ms</text><line x1="208" y1="105" x2="236" y2="105" stroke="#8893a8" stroke-width="2"/><polygon points="230,100 230,110 238.0,105" fill="#8893a8"/><rect x="244" y="70" width="180" height="70" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="334" y="100.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Store a key</text><text x="334" y="119.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">how that name looks</text><line x1="424" y1="105" x2="452" y2="105" stroke="#8893a8" stroke-width="2"/><polygon points="446,100 446,110 454.0,105" fill="#8893a8"/><rect x="460" y="70" width="180" height="70" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="550" y="100.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">List sorts</text><text x="550" y="119.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">rows change places</text><line x1="640" y1="105" x2="668" y2="105" stroke="#8893a8" stroke-width="2"/><polygon points="662,100 662,110 670.0,105" fill="#8893a8"/><rect x="676" y="70" width="156" height="70" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="754" y="100.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Compare keys</text><text x="754" y="119.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">row by row</text><line x1="754" y1="140" x2="754" y2="172" stroke="#8893a8" stroke-width="2"/><line x1="330" y1="172" x2="754" y2="172" stroke="#8893a8" stroke-width="2"/><line x1="330" y1="172" x2="330" y2="196" stroke="#8893a8" stroke-width="2"/><polygon points="325,190 335,190 330,198.0" fill="#8893a8"/><line x1="754" y1="172" x2="754" y2="196" stroke="#8893a8" stroke-width="2"/><polygon points="749,190 759,190 754,198.0" fill="#8893a8"/><rect x="150" y="202" width="360" height="56" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="330" y="225.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Names in the same column</text><text x="330" y="244.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">key matches, right button clicked</text><rect x="590" y="202" width="242" height="56" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="711" y="225.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Names 1 pixel over</text><text x="711" y="244.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">no match, no click</text><text x="28" y="288" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Simplified from arXiv:2612.44286, with the outcome from our run.</text></svg><figcaption>The key is tied to exact pixels, which makes it small and fast, and also brittle.</figcaption></figure>
+
+<p>When an alert flashes, TickCUA stores a compact key for that row. After the sort it looks for the row with the same key. Nothing in that step reads the name as text, and the same word one pixel to the side gives a different key.</p>
+
+<p>The paper says so openly: a one-pixel move after sorting cuts its score, without any deadline, from 98.44% to 0.13% or 0.26%. We wanted to see what the model does when it fails, because a wrong click and no click are very different problems.</p>
+
+<h2 id="our-run">In 368 of 384 runs it just sat there</h2>
+
+<p>First we checked our setup. The project page's demo has 96 settings, and our copy solved 86 of them, 6 of 16 at 5 Hz with 100 ms alerts and all 80 others. The page reports the same. Then we moved the name column.</p>
+
+<figure><svg viewBox="0 0 860 500" style="width:100%;height:auto" role="img" aria-label="Outcome of 32 runs per condition. Unchanged lists give 32 correct clicks. Moving the names by 1 to 15 pixels after the sort gives between 28 and 32 runs with no click. Moving them 15 pixels in every frame gives 32 correct clicks." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="500" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">32 runs per row: what the released model did</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">right button</text><rect x="150" y="50" width="13" height="13" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="170" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">wrong button</text><rect x="280" y="50" width="13" height="13" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="300" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">no click</text><text x="222" y="95" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">unchanged</text><rect x="234" y="80" width="586.8" height="20" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="527.4" y="95" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="121" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 15 px left</text><rect x="234" y="106" width="34.8" height="20" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="251.4" y="121" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="270.8" y="106" width="550" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="545.8" y="121" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">30</text><text x="222" y="147" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 8 px left</text><rect x="234" y="132" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="147" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="173" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 4 px left</text><rect x="234" y="158" width="71.6" height="20" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="269.8" y="173" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">4</text><rect x="307.6" y="158" width="513.2" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="564.2" y="173" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">28</text><text x="222" y="199" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 3 px left</text><rect x="234" y="184" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="199" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="225" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 2 px left</text><rect x="234" y="210" width="34.8" height="20" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="251.4" y="225" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="270.8" y="210" width="550" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="545.8" y="225" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">30</text><text x="222" y="251" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 1 px left</text><rect x="234" y="236" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="251" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="277" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 1 px right</text><rect x="234" y="262" width="34.8" height="20" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="251.4" y="277" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="270.8" y="262" width="34.8" height="20" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="288.2" y="277" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="307.6" y="262" width="513.2" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="564.2" y="277" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">28</text><text x="222" y="303" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 2 px right</text><rect x="234" y="288" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="303" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="329" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 3 px right</text><rect x="234" y="314" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="329" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="355" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 4 px right</text><rect x="234" y="340" width="34.8" height="20" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="251.4" y="355" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="270.8" y="340" width="550" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="545.8" y="355" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">30</text><text x="222" y="381" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 8 px right</text><rect x="234" y="366" width="586.8" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="527.4" y="381" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="222" y="407" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">after sort, 15 px right</text><rect x="234" y="392" width="34.8" height="20" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="251.4" y="407" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="270.8" y="392" width="550" height="20" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="545.8" y="407" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">30</text><text x="222" y="433" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">every frame, 15 px right</text><rect x="234" y="418" width="586.8" height="20" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="527.4" y="433" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">32</text><text x="28" y="484" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our run in Node, 10 Hz, 200 ms alerts, four demo layouts, four commands, two orders.</text></svg><figcaption>Across all twelve shifts, 368 of 384 runs ended without a click.</figcaption></figure>
+
+<p>Each shift was tested in 32 runs, with alerts of 200 ms. Over twelve shifts from 1 to 15 pixels, no pair was solved; at 4 pixels left, the best case, 4 single runs came out right. Of 384 single runs, 368 ended with no click before the deadline, 8 hit the wrong button and 8 the right one.</p>
+
+<p>Two controls show what matters. Moving the names 1, 2 or 15 pixels in every frame, before and after the sort, did no harm: 16 of 16. Moving the status column by 1 or 15 pixels after the sort did none either. The absolute position is irrelevant. The name must look the same at the flash and at the click.</p>
+
+<p>Standing still is the better way to fail, but do not count on it. When the paper deleted the requested job from the list, the model clicked another one in 280 of 3,072 trials.</p>
+
+<h2 id="what-it-means">Where a model like this fits</h2>
+
+<figure><svg viewBox="0 0 860 222" style="width:100%;height:auto" role="img" aria-label="With 100 ms alerts the model solves 16 of 16 pairs when it looks 10 times a second and 6 of 16 when it looks 5 times a second." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="222" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Four 100 ms alerts at two capture rates</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">both orders right</text><line x1="190" y1="84" x2="190" y2="160" stroke="#2c3344" stroke-width="1"/><text x="190" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="321.111" y1="84" x2="321.111" y2="160" stroke="#2c3344" stroke-width="1"/><text x="321.111" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">4</text><line x1="452.222" y1="84" x2="452.222" y2="160" stroke="#2c3344" stroke-width="1"/><text x="452.222" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">8</text><line x1="583.333" y1="84" x2="583.333" y2="160" stroke="#2c3344" stroke-width="1"/><text x="583.333" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">12</text><line x1="714.444" y1="84" x2="714.444" y2="160" stroke="#2c3344" stroke-width="1"/><text x="714.444" y="177" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">16</text><text x="178" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">10 looks a second</text><rect x="190" y="92" width="524.444" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="721.444" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">16</text><text x="178" y="140" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">5 looks a second</text><rect x="190" y="126" width="196.667" height="17" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="393.667" y="139" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">6</text><text x="190" y="196" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">pairs solved out of 16</text><text x="28" y="213" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our run; the demo page reports the same totals.</text></svg><figcaption>An alert shorter than the gap between looks can vanish entirely.</figcaption></figure>
+
+<ul>
+<li><strong>Small and fast works on one fixed screen.</strong> A status board or kiosk whose layout you control is a fair match. In a new app TickCUA solved 0 of 512 pairs, and a theme change took it from 95.38% to 2.60%.</li>
+<li><strong>Watch for reflow.</strong> A scroll bar appearing, a longer label or a different font can move a column by a pixel. On phones, rotation and text size do far more.</li>
+<li><strong>Train for movement if you build one.</strong> The author retrained the matching part with shifted examples and went from 12 to 2,786 of 3,072 pairs at one pixel. The unshifted score fell from 97.59% to 90.69%.</li>
+<li><strong>Look often enough.</strong> With 100 ms alerts, our run solved 16 of 16 pairs at 10 looks a second and 6 of 16 at 5. No model can recall an alert it never saw.</li>
+<li><strong>Large models have their own weak spot.</strong> A ticking clock on the page cost the tuned Qwen 61.34 points and TickCUA 0.23. Test both kinds of change.</li>
+</ul>
+
+<p>Timing trouble is common among screen agents. We have covered <a href="/blog/stale-clicks-17-percent-in-the-first-second-0-4-percent-on-loaded-pages/">clicks that go stale while a page loads</a> and <a href="/blog/clicking-the-past-history-drops-qwen3-vl-8b-from-85-to-9-percent/">old screenshots that pull clicks to the wrong place</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need Python 3, Node and about 2.5 megabytes of download. Save the two files below, then run:</p>
+
+<pre><code>curl -sLo page.html https://raw.githubusercontent.com/sunggukcha/tickcua/1287f9732d05d896beeeae228f5fb13dd6003be3/docs/index.html
+pip install pillow
+python3 -I tick_extract.py page.html
+node ticktest.mjs</code></pre>
+
+<p><code>tick_extract.py</code> pulls the model and the screens out of the demo page:</p>
+
+<pre><code>import base64, io, json, pathlib, re, sys
+from PIL import Image
+page = pathlib.Path(sys.argv[1]).read_text()
+grab = lambda i: re.search(r'&lt;script[^&gt;]*id="%s"[^&gt;]*&gt;(.*?)&lt;/script&gt;' % i, page, re.S).group(1)
+p = json.loads(grab("payload")); out = pathlib.Path("tickdata"); out.mkdir(exist_ok=True)
+(out / "actor.js").write_text(grab("actor").split("// Two independent")[0])
+(out / "labels.json").write_text(json.dumps(p["labels"]))
+for i, s in enumerate(p["screens"]):
+    for j, b in enumerate(s):
+        im = Image.open(io.BytesIO(base64.b64decode(b))).convert("RGB"); assert im.size == (576, 352)
+        (out / f"{i}_{j}.rgb").write_bytes(im.tobytes())</code></pre>
+
+<p><code>ticktest.mjs</code> plays the alerts and shifts the pixels:</p>
+
+<pre><code>import fs from "node:fs"; import vm from "node:vm";
+vm.runInThisContext(fs.readFileSync("tickdata/actor.js", "utf8"));
+const labels = JSON.parse(fs.readFileSync("tickdata/labels.json")), W = 576, H = 352;
+const pic = (i, j) =&gt; new Uint8Array(fs.readFileSync(`tickdata/${i}_${j}.rgb`));
+const QUERIES = ["first failed", "last failed", "first passed", "last passed"];
+function shift(src, dx, x0, x1, y0, y1) {          // slide one rectangle sideways, extend its edge pixels
+  const out = src.slice();
+  for (let y = y0; y &lt; y1; y++) for (let x = x0; x &lt; x1; x++) {
+    const from = Math.min(x1 - 1, Math.max(x0, x - dx));
+    for (let c = 0; c &lt; 3; c++) out[3 * (y * W + x) + c] = src[3 * (y * W + from) + c]; }
+  return out; }
+async function run({ hz = 10, dwell = 200, dx = 0, region = "names", when = "after" }) {
+  const agent = await TickCUARuntime.create(); let solved = 0, runs = 0, pairs = 0, right = 0, wrong = 0, none = 0;
+  for (let i = 0; i &lt; labels.length; i++) {
+    const L = labels[i], top = Math.round(L.head), bot = Math.round(L.head + L.step * L.order.length);
+    const [x0, x1] = region === "names" ? [20, 300] : [310, 440];
+    const view = [0, 1, 2, 3, 4, 5, 6].map(j =&gt; { const p = pic(i, j);
+      return dx &amp;&amp; (when === "all" || j &gt;= 5) ? shift(p, dx, x0, x1, top + 2, bot - 2) : p; });
+    for (const q of QUERIES) { let both = true;
+      for (const rev of [false, true]) {
+        const seq = rev ? [...L.pulses].reverse() : L.pulses, [side, want] = q.split(" ");
+        const hits = seq.filter(p =&gt; p.result === want), job = (side === "first" ? hits[0] : hits.at(-1)).job;
+        const every = dwell + 200, sort = 300 + 4 * every - 100, open = sort + 300, end = open + 600;
+        agent.reset(q); let click = null, at = 0;
+        for (let t = 0; t &lt;= end &amp;&amp; !click; t += 1000 / hz) {
+          const k = Math.floor((t - 300) / every), on = t &gt;= 300 &amp;&amp; k &lt; 4 &amp;&amp; t - 300 - k * every &lt; dwell;
+          const j = t &gt;= open ? 6 : t &gt;= sort ? 5 : on ? 1 + (rev ? 3 - k : k) : 0;
+          click = agent.step(view[j]).click; at = t; }
+        const y = L.head + (L.order.indexOf(job) + .5) * L.step;
+        const ok = click &amp;&amp; at &gt;= open &amp;&amp; Math.abs(click[0] - L.x) &lt;= L.w / 2 &amp;&amp; Math.abs(click[1] - y) &lt;= L.h / 2;
+        runs++; ok ? right++ : click ? wrong++ : none++; both &amp;&amp;= !!ok; }
+      pairs++; if (both) solved++; } }
+  return { solved, pairs, right, wrong, none, runs }; }
+const show = (n, r) =&gt; console.log(n.padEnd(44), `pairs ${r.solved}/${r.pairs}  right ${r.right}  wrong row ${r.wrong}  no click ${r.none}`);
+show("5 Hz, 100 ms alerts", await run({ hz: 5, dwell: 100 }));
+show("10 Hz, 200 ms alerts", await run({}));
+for (const dx of [-15, -1, 1, 15]) show(`names moved ${dx} px after the sort`, await run({ dx }));
+for (const dx of [1, 15]) show(`names moved ${dx} px in every frame`, await run({ dx, when: "all" }));
+show("status column moved 15 px after the sort", await run({ dx: 15, region: "status" }));</code></pre>
+
+<p>It takes about half a minute. The first two lines should read 6/16 and 16/16, and every "after the sort" line for names 0/16. We slide the existing pixels and repeat the edge, so this imitates a layout change. Only the demo's four layouts were used.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>If a page that really reflows by one pixel, instead of our shifted image, still gets the right click, then our edit caused the failure. The paper's own shift test points the other way.</p>
+
+<p>Our prediction: by 30 June 2027 the published weights will include a shift-tolerant version, and it will still score below 50% in an app it was not trained on.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Sungguk Cha, <a href="https://arxiv.org/abs/2612.44286">arXiv:2612.44286</a>, 28 December 2026: scores, speed, shift, deletion and transfer tests. The author states that an OpenAI model designed and ran the study and drafted the text, and the project page calls it an AI-generated preprint.</li>
+      <li><a href="https://github.com/sunggukcha/tickcua">sunggukcha/tickcua</a>, commit 1287f973, 28 December 2026: the browser model and four demo layouts we ran.</li>
+      <li><a href="https://sunggukcha.github.io/tickcua/">TickCUA project page</a>, read 29 December 2026: demo settings and the note on 5 Hz sampling.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
