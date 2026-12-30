@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pause before a tap put a second finger on the iPhone. WebDriverAgent 17.7.4 removes it - Blolabel</title>
+<meta name="description" content="Until 29 December 2026, WebDriverAgent turned &#x27;move, wait, tap&#x27; into two touches, one never lifted. We ran the gesture code of four versions: 17.7.3 gets 4 of 7 common gestures wrong, 17.7.4 none. A pause between two taps is still broken.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger/">
+<meta property="og:title" content="A pause before a tap put a second finger on the iPhone. WebDriverAgent 17.7.4 removes it - Blolabel">
+<meta property="og:description" content="Until 29 December 2026, WebDriverAgent turned &#x27;move, wait, tap&#x27; into two touches, one never lifted. We ran the gesture code of four versions: 17.7.3 gets 4 of 7 common gestures wrong, 17.7.4 none. A pause between two taps is still broken.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A pause before a tap put a second finger on the iPhone. WebDriverAgent 17.7.4 removes it", "description": "Until 29 December 2026, WebDriverAgent turned 'move, wait, tap' into two touches, one never lifted. We ran the gesture code of four versions: 17.7.3 gets 4 of 7 common gestures wrong, 17.7.4 none. A pause between two taps is still broken.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "url": "https://blolabel.ai/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.7.4", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-ios"}], "citation": ["https://github.com/appium/appium-ios/pull/360", "https://github.com/appium/webdriveragent/issues/936", "https://registry.npmjs.org/appium-webdriveragent", "https://github.com/appium/WebDriverAgent/commit/282478a2"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-29">29 December 2026</time><span>8 min read</span></div>
+  <h1>A pause before a tap put a second finger on the iPhone. WebDriverAgent 17.7.4 removes it</h1>
+  <p class="standfirst">If your iPhone automation hovers before it clicks, some of its misses may belong to the tool.</p>
+
+<p>Tell WebDriverAgent 17.7.3 to move to a button, wait half a second and tap, and it records two fingers. The first goes down at the start and never comes up. On a simulator the app saw a drag to the top-left corner and no tap. Version 17.7.4, published on 29 December 2026, records one clean tap.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger-hero.png" alt="Abstract dark render of two circular ripples on glass, one sharp and blue, one lingering and amber"></figure>
+
+<h2 id="what-changed">The fix landed today, and there are two releases with it</h2>
+
+<p>WebDriverAgent is the helper app that Appium and many phone agents use to touch an iPhone. Pull request 360, by chinmayajha, was merged at 11:19 UTC on 29 December and shipped as 17.7.4 minutes later. Version 17.8.0 followed the same evening with identical gesture code.</p>
+
+<p>The author tested on an iPhone 17e simulator with iOS 27.0, three runs per gesture. A reviewer, KazuCocoa, then ran two of the fixed gestures on a real iPhone SE (2nd generation) with iOS 27.2 and got one touch each time.</p>
+
+<table><caption>What the test app received, before and after the change.</caption><thead><tr><th>Gesture sent</th><th>Before</th><th>With the fix</th><th>Source</th></tr></thead><tbody><tr><td>Selenium Python: move to element, pause 0.5 s, click</td><td>3 touches: a drag to the corner (0,0) and a tap</td><td>one tap</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr><tr><td>Move to element twice, then click</td><td>2 touches: a two-finger tap</td><td>one tap</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr><tr><td>Move, wait 500 ms, press, release</td><td>2 touches: a drag to (0,0), no tap at all</td><td>one tap</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr><tr><td>Move, wait 300 ms, drag</td><td>2 touches: a drag to (0,0)</td><td>the drag</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr><tr><td>Tap, wait 1500 ms, tap</td><td>a double tap</td><td>still a double tap</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr><tr><td>Click, pause 1.5 s, click</td><td>a drag to (0,0) and a tap</td><td>unchanged</td><td><a href="https://github.com/appium/appium-ios/pull/360">PR 360</a>, simulator</td></tr></tbody></table>
+
+<h2 id="mechanism">Moving the pointer was enough to put a finger down</h2>
+
+<p>A mouse can move without pressing. A finger cannot, so WebDriverAgent has to decide what a move means before the first press. Its rule was to start a touch at the move, and then have the press reuse that touch if the move came directly before it. Put a wait or a second move in between and the press no longer recognised it. It opened a new touch and left the old one down. In the drawing, the real tap runs from 500 to 550 ms while the first finger never leaves.</p>
+
+<figure><svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="For the gesture move, wait 500 ms, tap, WebDriverAgent 17.7.3 records two touches: a finger that goes down at 0 ms and is never lifted, then the real tap at 500 to 550 ms. Version 17.7.4 records only the real tap." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Move, wait 500 ms, tap: what gets recorded</text><line x1="250" y1="58" x2="250" y2="272" stroke="#2c3344" stroke-width="1"/><text x="250" y="290" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0 ms</text><line x1="725" y1="58" x2="725" y2="272" stroke="#2c3344" stroke-width="1"/><text x="725" y="290" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">500 ms</text><text x="28" y="92" font-size="15" fill="#e9ecf2" text-anchor="start" font-weight="600">17.7.3</text><text x="28" y="112" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">finger 1</text><text x="28" y="160" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">finger 2</text><rect x="250" y="88" width="585" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="542" y="108" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">goes down at the start, never lifted</text><rect x="725" y="138" width="48" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="713" y="158" font-size="13" fill="#cfd6e4" text-anchor="end" font-weight="400">the tap you asked for, up at 550 ms</text><line x1="28" y1="192" x2="832" y2="192" stroke="#2c3344" stroke-width="1"/><text x="28" y="226" font-size="15" fill="#e9ecf2" text-anchor="start" font-weight="600">17.7.4</text><text x="28" y="246" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">finger 1</text><rect x="725" y="222" width="48" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="713" y="242" font-size="13" fill="#cfd6e4" text-anchor="end" font-weight="400">the only touch</text><text x="28" y="318" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our run of the two versions&#x27; own gesture code on a Mac. Not a phone recording.</text></svg><figcaption>In 17.7.3 the pointer move itself puts a finger on the glass, and nothing takes it off.</figcaption></figure>
+
+<p>Now a move that is followed by an ordinary press opens nothing. The press does it.</p>
+
+<p>We wanted to know how far back this goes, so we took the gesture methods out of four published versions, compiled them on a Mac with small stand-ins for Apple's private classes, and counted the touches each one records.</p>
+
+<figure><svg viewBox="0 0 860 386" style="width:100%;height:auto" role="img" aria-label="Touches recorded per gesture in four WebDriverAgent versions, where every gesture should give one. Versions 16.12.4 and 17.7.3 record two touches in 4 of 7 gestures, 10.0.0 in 5 of 7, and 17.7.4 in none." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="386" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Touches recorded. Every gesture here should give 1</text><text x="365" y="70" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">10.0.0</text><text x="495" y="70" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">16.12.4</text><text x="625" y="70" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">17.7.3</text><text x="755" y="70" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">17.7.4</text><text x="28" y="105" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Tap</text><rect x="310" y="84" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="365" y="104" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="440" y="84" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="495" y="104" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="570" y="84" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="625" y="104" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="700" y="84" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="104" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="143" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Move, wait 500 ms, tap</text><rect x="310" y="122" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="365" y="142" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="440" y="122" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="495" y="142" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="570" y="122" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="625" y="142" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="700" y="122" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="142" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="181" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Move, wait 0 ms, tap</text><rect x="310" y="160" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="365" y="180" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="440" y="160" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="495" y="180" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="570" y="160" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="625" y="180" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="700" y="160" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="180" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="219" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Move twice, tap</text><rect x="310" y="198" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="365" y="218" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="440" y="198" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="495" y="218" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="570" y="198" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="625" y="218" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="700" y="198" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="218" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="257" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Wait 500 ms, move, tap</text><rect x="310" y="236" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="365" y="256" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="440" y="236" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="495" y="256" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="570" y="236" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="625" y="256" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="700" y="236" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="256" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="295" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Move, wait 300 ms, drag</text><rect x="310" y="274" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="365" y="294" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="440" y="274" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="495" y="294" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="570" y="274" width="110" height="30" rx="4" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="625" y="294" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><rect x="700" y="274" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="294" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="333" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="400">Move, drag</text><rect x="310" y="312" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="365" y="332" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="440" y="312" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="495" y="332" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="570" y="312" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="625" y="332" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><rect x="700" y="312" width="110" height="30" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="755" y="332" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="28" y="374" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our run of each version&#x27;s published gesture code. One run each; the code has no randomness.</text></svg><figcaption>Plain taps were always fine, which is how a fault like this can sit unnoticed.</figcaption></figure>
+
+<p>Versions 16.12.4 and 17.7.3 get 4 of the 7 gestures wrong. Version 10.0.0 gets 5 wrong, because it also stumbles when the wait comes first; that part was repaired in September. The same rule is already in the 4.0.0 source, which we read but did not run. The length of the wait makes no difference: 0 ms breaks it as surely as 500 ms.</p>
+
+<p>Our count shows the record handed to iOS, not what iOS then does with it. The pull request's table covers that second half, and it is worse than an extra tap: the leftover finger often shows up as a drag to (0,0).</p>
+
+<h2 id="what-it-means">Look at gestures that hover first</h2>
+
+<ul>
+<li><strong>Update to 17.7.4 or later.</strong> Appium's XCUITest driver from 13.15.0 to 13.17.3 asks for <code>^17.7.0</code>, so a fresh install can pick it up. An existing install or lock file may still hold an older copy.</li>
+<li><strong>If you pin an old version, put the wait first.</strong> "Wait, move, tap" gave one touch on 16.12.4 and 17.7.3. "Move, wait, tap" gave two.</li>
+<li><strong>Do not trust a pause between taps yet.</strong> Send two separate requests. <a href="https://github.com/appium/webdriveragent/issues/936">Issue 936</a> has been open since August 2024, and 17.7.4 does not address it.</li>
+<li><strong>Overlapping fingers still count wrong.</strong> The later of two overlapping fingers registers twice. The pull request traces that to Apple's XCTest, since a touch record made by hand does the same.</li>
+<li><strong>Check code that sends pressure.</strong> A pressure of 0, which Selenium's JavaScript client always sends, is now a normal press. Pressure sent as text or true/false is now an error.</li>
+</ul>
+
+<p>For anyone scoring agents, a humanlike pause before each tap is a common setting. On affected versions it could turn a correct decision into a missed tap, and the log would blame the model.</p>
+
+<p>phoneshell, our own tool, pins 16.12.4, which has the fault. Its taps and drags press directly after the move, so by our reading of <code>phoneshell/wda/client.py</code> they avoid it. We did not run that on a phone. Two other recent faults in the same helper: <a href="/blog/webdriveragent-17-7-2-rotation-500-then-the-iphone-rotates/">rotation errors on rotations that worked</a> and <a href="/blog/webdriveragent-17-7-3-element-cache-1-gb-not-100-mb/">a cache that grew to about 1 GB</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need a Mac with Apple's command-line tools and Python 3. Save this as <code>wda_touches.py</code> and run <code>python3 wda_touches.py</code>. It downloads each version's source from GitHub, copies the gesture methods unchanged and prints every touch. Add version numbers to try others; 10.0.0 works, 4.0.0 does not build with these stand-ins.</p>
+
+<pre><code>import re, subprocess, tempfile, urllib.request, pathlib
+MONO = "https://raw.githubusercontent.com/appium/appium-ios/appium-webdriveragent@%s/packages/webdriveragent/WebDriverAgentLib/Utilities/"
+OLD = "https://raw.githubusercontent.com/appium/WebDriverAgent/v%s/WebDriverAgentLib/Utilities/"
+STUBS = r'''
+#import &lt;Foundation/Foundation.h&gt;
+#define FBMillisToSeconds(ms) ((ms)/1000.0)
+@interface XCPointerEventPath : NSObject
+@property NSMutableArray *log; @property BOOL lifted; @end
+@implementation XCPointerEventPath
+- (instancetype)initForTouchAtPoint:(CGPoint)p offset:(double)t { self=[super init]; _log=[NSMutableArray array]; [self add:@"down" p:p t:t]; return self; }
+- (void)add:(NSString*)k p:(CGPoint)p t:(double)t { [_log addObject:[NSString stringWithFormat:@"%@ (%g,%g) at %g ms",k,p.x,p.y,round(t*1000)]]; }
+- (void)moveToPoint:(CGPoint)p atOffset:(double)t { [self add:@"move" p:p t:t]; }
+- (void)liftUpAtOffset:(double)t { _lifted=YES; [_log addObject:[NSString stringWithFormat:@"up at %g ms",round(t*1000)]]; }
+- (void)pressDownWithPressure:(double)f atOffset:(double)t { } @end
+@interface XCUIDevice : NSObject @property BOOL supportsPressureInteraction; + (instancetype)sharedDevice; @end
+@implementation XCUIDevice + (instancetype)sharedDevice { return [self new]; } @end
+@interface FBErrorBuilder : NSObject + (instancetype)builder; - (instancetype)withDescription:(NSString*)d; - (NSError*)build; @end
+@implementation FBErrorBuilder + (instancetype)builder { return [self new]; } - (instancetype)withDescription:(NSString*)d { return self; }
+- (NSError*)build { return [NSError errorWithDomain:@"wda" code:1 userInfo:nil]; } @end
+@interface Pos : NSObject @property CGPoint screenPoint; @end
+@implementation Pos @end
+@interface FBW3CGestureItem : NSObject
+@property NSDictionary *actionItem; @property double offset, duration; @property Pos *atPosition; @property FBW3CGestureItem *previousItem;
+@property BOOL pointerLifted, pointerPressed; @property (readonly) CGPoint screenPoint; + (NSString*)actionName;
+- (NSArray*)addToEventPath:(XCPointerEventPath*)p allItems:(NSArray*)a currentItemIndex:(NSUInteger)i error:(NSError**)e; @end
+@implementation FBW3CGestureItem - (CGPoint)screenPoint { return self.atPosition.screenPoint; } + (NSString*)actionName { return @""; }
+- (NSArray*)addToEventPath:(XCPointerEventPath*)p allItems:(NSArray*)a currentItemIndex:(NSUInteger)i error:(NSError**)e { return @[]; } @end
+typedef FBW3CGestureItem FBBaseActionItem;
+@interface FBPointerDownItem : FBW3CGestureItem @property NSNumber *pressure; @property (readonly) BOOL isForcePress; @end
+@interface FBPointerMoveItem : FBW3CGestureItem @end
+@interface FBPointerUpItem : FBW3CGestureItem @end
+@interface FBPointerPauseItem : FBW3CGestureItem @end
+@interface Chain : NSObject @property NSMutableArray *items; @end
+'''
+MAIN = r'''
+int main(void) { @autoreleasepool {
+  NSArray *cases = [NSJSONSerialization JSONObjectWithData:[NSFileHandle.fileHandleWithStandardInput readDataToEndOfFile] options:0 error:nil];
+  for (NSArray *c in cases) {
+    Chain *chain=[Chain new]; chain.items=[NSMutableArray array]; double t=0; FBW3CGestureItem *prev=nil;
+    for (NSArray *a in c[1]) {
+      NSString *k=a[0]; FBW3CGestureItem *it=[NSClassFromString([NSString stringWithFormat:@"FBPointer%@Item",k]) new];
+      it.previousItem=prev; it.offset=t; it.atPosition=prev.atPosition;
+      if ([k isEqual:@"Move"]) { Pos *p=[Pos new]; p.screenPoint=CGPointMake([a[1] doubleValue],[a[2] doubleValue]); it.atPosition=p; it.duration=[a[3] doubleValue]; }
+      if ([k isEqual:@"Pause"]) it.duration=[a[1] doubleValue];
+      if ([k isEqual:@"Down"] &amp;&amp; a.count&gt;1) ((FBPointerDownItem*)it).pressure=a[1];
+      it.pointerLifted=[k isEqual:@"Up"]||(prev.pointerLifted&amp;&amp;![k isEqual:@"Down"]);
+      it.pointerPressed=[k isEqual:@"Down"]||(prev.pointerPressed&amp;&amp;![k isEqual:@"Up"]);
+      t+=it.duration; [chain.items addObject:it]; prev=it; }
+    NSArray *paths=[chain asEventPathsWithError:nil];
+    printf("  %-34s ", [c[0] UTF8String]);
+    if (!paths) { puts("rejected"); continue; }
+    printf("%lu touch%s\n", paths.count, paths.count==1?"":"es");
+    for (XCPointerEventPath *p in paths) printf("      %s%s\n", [[p.log componentsJoinedByString:@", "] UTF8String], p.lifted?"":"  &lt;- NEVER LIFTED");
+  } } return 0; }
+'''
+TAP = [["Down"], ["Pause", 50], ["Up"]]
+CASES = [["tap", [["Move", 100, 200, 0]] + TAP],
+         ["move, pause 500, tap", [["Move", 100, 200, 0], ["Pause", 500]] + TAP],
+         ["move, pause 0, tap", [["Move", 100, 200, 0], ["Pause", 0]] + TAP],
+         ["move twice, tap", [["Move", 90, 190, 0], ["Move", 100, 200, 0]] + TAP],
+         ["pause 500, move, tap", [["Pause", 500], ["Move", 100, 200, 0]] + TAP],
+         ["move, pause 300, drag", [["Move", 100, 600, 0], ["Pause", 300], ["Down"], ["Move", 100, 200, 400], ["Up"]]],
+         ["move, drag", [["Move", 100, 600, 0], ["Down"], ["Move", 100, 200, 400], ["Up"]]]]
+def fetch(v, name):
+    base = MONO if int(v.split(".")[0]) &gt;= 17 else OLD
+    return urllib.request.urlopen(base % v + name).read().decode()
+def method(src, cls, sig):            # the project's own code, copied unchanged
+    body = src[re.search(r"@implementation %s\b" % cls, src).start():]
+    body = body[:body.index("\n@end")]
+    m = re.search(r"^- \([^\n]*%s.*?^}" % sig, body, re.S | re.M)
+    return m.group(0) if m else ""
+def build(v):
+    src, base = fetch(v, "FBW3CActionsSynthesizer.m"), fetch(v, "FBBaseActionsSynthesizer.m")
+    out = STUBS
+    for cls in ("FBPointerDownItem", "FBPointerMoveItem", "FBPointerPauseItem", "FBPointerUpItem"):
+        out += "@implementation %s\n%s\n%s\n%s\n@end\n" % (cls, method(src, cls, "isForcePress"), method(src, cls, "isFollowedByRegular"), method(src, cls, "addToEventPath"))
+    out += "@implementation Chain\n" + method(base, "FBBaseActionItemsChain", "asEventPathsWithError") + "\n@end\n" + MAIN
+    d = pathlib.Path(tempfile.mkdtemp()); (d / "t.m").write_text(out)
+    subprocess.run(["clang", "-w", "-fobjc-arc", "-framework", "Foundation", str(d / "t.m"), "-o", str(d / "t")], check=True)
+    return d / "t"
+if __name__ == "__main__":
+    import json, sys
+    for v in sys.argv[1:] or ["16.12.4", "17.7.3", "17.7.4"]:
+        print("WebDriverAgent", v, flush=True)
+        subprocess.run([build(v)], input=json.dumps(CASES).encode(), check=True)</code></pre>
+
+<p>Look for <code>NEVER LIFTED</code>. It should appear 8 times, all under 16.12.4 and 17.7.3.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>A real iPhone running 17.7.3 that receives "move, wait 500 ms, tap" as a single tap would mean our record does not match what iOS delivers. The reviewer's iPhone check covered the fixed version, so this is still open. iPads and other iOS versions were not tested by anyone in the pull request.</p>
+
+<p>Our prediction: on 31 March 2027, "tap, wait 1500 ms, tap" in one request will still arrive as a double tap in the newest WebDriverAgent.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Appium, <a href="https://github.com/appium/appium-ios/pull/360">pull request 360</a> by chinmayajha, merged 29 December 2026: cause, simulator table, test counts, iPhone SE check by KazuCocoa.</li>
+      <li>Appium, <a href="https://github.com/appium/webdriveragent/issues/936">WebDriverAgent issue 936</a>, opened 28 August 2024, still open: pauses between touches.</li>
+      <li>npm, <a href="https://registry.npmjs.org/appium-webdriveragent">appium-webdriveragent</a>: 17.7.4 and 17.8.0, both published 29 December 2026.</li>
+      <li>Appium, <a href="https://github.com/appium/WebDriverAgent/commit/282478a2">commit 282478a2</a>, 3 September 2026: the earlier fix for a wait that comes before the move.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
