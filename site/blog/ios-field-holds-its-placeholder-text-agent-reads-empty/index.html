@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill in a field with its own hint text and iPhone agents think it is empty - Blolabel</title>
+<meta name="description" content="agent-device reported a cleared field that still held its text, because the text matched the grey hint. The fix was merged on 30 December 2026 but is in no release yet. We ran its code, and found WebDriverAgent&#x27;s value cannot tell the two apart either.">
+<link rel="canonical" href="https://blolabel.ai/blog/ios-field-holds-its-placeholder-text-agent-reads-empty/">
+<meta property="og:title" content="Fill in a field with its own hint text and iPhone agents think it is empty - Blolabel">
+<meta property="og:description" content="agent-device reported a cleared field that still held its text, because the text matched the grey hint. The fix was merged on 30 December 2026 but is in no release yet. We ran its code, and found WebDriverAgent&#x27;s value cannot tell the two apart either.">
+<meta property="og:url" content="https://blolabel.ai/blog/ios-field-holds-its-placeholder-text-agent-reads-empty/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/ios-field-holds-its-placeholder-text-agent-reads-empty-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Fill in a field with its own hint text and iPhone agents think it is empty", "description": "agent-device reported a cleared field that still held its text, because the text matched the grey hint. The fix was merged on 30 December 2026 but is in no release yet. We ran its code, and found WebDriverAgent's value cannot tell the two apart either.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://blolabel.ai/blog/ios-field-holds-its-placeholder-text-agent-reads-empty/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/ios-field-holds-its-placeholder-text-agent-reads-empty/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/ios-field-holds-its-placeholder-text-agent-reads-empty-hero.png", "about": [{"@type": "SoftwareApplication", "name": "agent-device", "softwareVersion": "0.22.21", "operatingSystem": "iOS, Android", "applicationCategory": "DeveloperApplication", "url": "https://github.com/callstack/agent-device"}, {"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.8.0", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-ios"}], "citation": ["https://github.com/callstack/agent-device/issues/6143", "https://github.com/callstack/agent-device/pull/6189", "https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.8.0/packages/webdriveragent/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m", "https://registry.npmjs.org/agent-device"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-30">30 December 2026</time><span>7 min read</span></div>
+  <h1>Fill in a field with its own hint text and iPhone agents think it is empty</h1>
+  <p class="standfirst">Test data copied from the hint, such as a sample phone number, is exactly what triggers it.</p>
+
+<p>Ask agent-device to clear an iPhone field that contains the same text as its grey hint, and it can report success while the text stays there. The tool sees text equal to the hint and decides the field is empty. A fix was merged on 30 December 2026 at 15:31 UTC. The newest release, 0.22.21, does not have it.</p>
+
+<figure class="hero-image"><img src="/images/blog/ios-field-holds-its-placeholder-text-agent-reads-empty-hero.png" alt="Abstract dark render of two identical glass bars, one hollow and one filled with faint light"></figure>
+
+<h2 id="what-changed">A sample phone number exposed it</h2>
+
+<p>agent-device is a command-line tool that lets AI agents control phones. In <a href="https://github.com/callstack/agent-device/issues/6143">issue 6143</a>, a React Native phone field has the hint <code>(555) 123-4567</code>. Type 5551234567, the app formats it, and field and hint are now identical. Each of the three commands below failed the same way in 3 of 3 runs, on an iPhone 17 Pro simulator with iOS 26.2. <a href="https://github.com/callstack/agent-device/pull/6189">Pull request 6189</a>, by sairamkotha, reproduces it on iOS 27.0 with a name field. The person who filed the issue calls the state rare, and reported it because a false success hides it.</p>
+
+<table><caption>agent-device before the fix.</caption><thead><tr><th>Hint</th><th>Command</th><th>What it reported</th><th>What was in the field</th><th>Source</th></tr></thead><tbody><tr><td>(555) 123-4567</td><td>fill 5551234567</td><td>error: text does not match</td><td>the number was typed correctly</td><td><a href="https://github.com/callstack/agent-device/issues/6143">Issue 6143</a></td></tr><tr><td>(555) 123-4567</td><td>fill 2025550143</td><td>error: text does not match</td><td>unchanged</td><td><a href="https://github.com/callstack/agent-device/issues/6143">Issue 6143</a></td></tr><tr><td>(555) 123-4567</td><td>fill with nothing, to clear</td><td><strong>success, "Filled 0 chars"</strong></td><td>unchanged</td><td><a href="https://github.com/callstack/agent-device/issues/6143">Issue 6143</a></td></tr><tr><td>Full name</td><td>fill "Full name"</td><td>error: text does not match</td><td>the name was typed correctly</td><td><a href="https://github.com/callstack/agent-device/pull/6189">PR 6189</a></td></tr><tr><td>Full name</td><td>fill "Full name" again</td><td>not reported</td><td><strong>Full nameFull name</strong></td><td><a href="https://github.com/callstack/agent-device/pull/6189">PR 6189</a></td></tr></tbody></table>
+
+<p>With the fix, filling "Full name" reports 9 characters, a second fill leaves a single "Full name", and filling with nothing really empties the field.</p>
+
+<h2 id="mechanism">iOS gives the same answer for "empty" and "contains the hint"</h2>
+
+<p>Ask Apple's test framework for the live value of an empty text field and it returns the hint. So a tool that reads "Full name" has two explanations and must pick one. agent-device always picked "empty".</p>
+
+<p>There is a way to tell. The pull request measured that a snapshot of the screen, unlike the live value, has no value at all for an empty app field, on iOS 26.5 and 27.0. The fix uses that, and adds a third answer, "placeholder", for text that matches the hint.</p>
+
+<p>We copied the deciding functions out of both versions, compiled them on a Mac and gave them the same fields. Then we did the same with WebDriverAgent, the helper that Appium and many phone agents rely on.</p>
+
+<figure><svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="Three app fields with the hint Full name. agent-device 0.22.21 calls both the empty field and the field holding the text Full name empty. The fixed code calls the second one placeholder. WebDriverAgent 17.8.0 returns the value Full name for both." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">The hint is &#x27;Full name&#x27;. What does each tool say is in the field?</text><text x="335" y="72" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">agent-device 0.22.21</text><text x="535" y="72" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">agent-device, fixed</text><text x="735" y="72" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">WebDriverAgent 17.8.0</text><text x="28" y="119" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="400">Empty</text><rect x="240" y="88" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="335" y="119" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">empty</text><rect x="440" y="88" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="535" y="119" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">empty</text><rect x="640" y="88" width="190" height="50" rx="6" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="735" y="119" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Full name</text><text x="28" y="185" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="400">Holds &#x27;Full name&#x27;</text><rect x="240" y="154" width="190" height="50" rx="6" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="335" y="185" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">empty</text><rect x="440" y="154" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="535" y="185" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">placeholder</text><rect x="640" y="154" width="190" height="50" rx="6" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="735" y="185" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Full name</text><text x="28" y="251" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="400">Holds &#x27;Ada&#x27;</text><rect x="240" y="220" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="335" y="251" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Ada</text><rect x="440" y="220" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="535" y="251" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Ada</text><rect x="640" y="220" width="190" height="50" rx="6" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="735" y="251" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Ada</text><text x="28" y="306" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Outlined: an answer that is wrong, or the same for two different fields. Our run of each tool&#x27;s own code on a Mac.</text></svg><figcaption>The middle row is the problem. The text is really there, and two of the three columns cannot tell.</figcaption></figure>
+
+<p>WebDriverAgent has the same blind spot in a different place. When a text field has no value, its <code>wdValue</code> method fills in the hint. An agent that reads the page source gets <code>value="Full name"</code> and <code>placeholderValue="Full name"</code> whether the field is empty or filled. The code is the same in 16.12.4 and 17.8.0. It looks like a deliberate choice, and it matches Apple's live value, but it throws away the one signal that separates the two.</p>
+
+<p>The wrong answer then spreads. If the field is "empty", there is nothing to clear, so the next text is added to the old one.</p>
+
+<figure><svg viewBox="0 0 860 270" style="width:100%;height:auto" role="img" aria-label="Filling Full name twice into a field with the hint Full name. Before the fix the second fill skipped clearing and left Full nameFull name. With the fix it clears first and leaves Full name." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="270" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Fill &#x27;Full name&#x27; a second time</text><text x="28" y="99" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="600">Before</text><rect x="110" y="62" width="190" height="64" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="205" y="89.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Is it empty?</text><text x="205" y="108.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">&#x27;yes&#x27; (it is not)</text><line x1="302" y1="94" x2="336" y2="94" stroke="#8893a8" stroke-width="2"/><polygon points="330,89 330,99 338.0,94" fill="#8893a8"/><rect x="344" y="62" width="190" height="64" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="439" y="89.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Skip clearing</text><text x="439" y="108.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">type 9 characters</text><line x1="536" y1="94" x2="570" y2="94" stroke="#8893a8" stroke-width="2"/><polygon points="564,89 564,99 572.0,94" fill="#8893a8"/><text x="28" y="197" font-size="14" fill="#e9ecf2" text-anchor="start" font-weight="600">Fixed</text><rect x="110" y="160" width="190" height="64" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="205" y="187.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Is it empty?</text><text x="205" y="206.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">&#x27;reads like the hint&#x27;</text><line x1="302" y1="192" x2="336" y2="192" stroke="#8893a8" stroke-width="2"/><polygon points="330,187 330,197 338.0,192" fill="#8893a8"/><rect x="344" y="160" width="190" height="64" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="439" y="187.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Clear first</text><text x="439" y="206.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">type 9 characters</text><line x1="536" y1="192" x2="570" y2="192" stroke="#8893a8" stroke-width="2"/><polygon points="564,187 564,197 572.0,192" fill="#8893a8"/><rect x="578" y="62" width="250" height="64" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="703" y="89.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Full nameFull name</text><text x="703" y="108.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">wrong text in the field</text><rect x="578" y="160" width="250" height="64" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="703" y="187.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Full name</text><text x="703" y="206.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">9 characters</text><text x="28" y="254" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Results from PR 6189, iOS 27.0 simulator.</text></svg><figcaption>A wrong answer to 'is it empty?' turns into wrong text one step later.</figcaption></figure>
+
+<h2 id="what-it-means">Keep test data and hints different</h2>
+
+<ul>
+<li><strong>Do not type the hint.</strong> Sample values such as a 555 number or "Full name" are natural picks for a test script or a model. Use something the hint does not contain. This works today on every version.</li>
+<li><strong>Treat "Filled 0 chars" as unproven</strong> on agent-device 0.22.21 and earlier builds with this code. Submit the form or read the app's own state.</li>
+<li><strong>With WebDriverAgent, <code>value</code> equal to <code>placeholderValue</code> means "unknown".</strong> It does not mean empty. Its own check after clearing also accepts text that equals the hint, by our reading, so a clear that did nothing would pass.</li>
+<li><strong>Web pages stay ambiguous.</strong> Empty web fields give the hint even in a snapshot. In the fixed code, clearing one now returns <code>unconfirmed</code>, which is honest and may need handling in your script.</li>
+<li><strong>Android has a separate flag</strong> for "the hint is showing", so agent-device can tell the cases apart there.</li>
+</ul>
+
+<p>Our own tool, phoneshell, is affected too. It adds "(placeholder)" for the model only when a field has no value (<code>phoneshell/agent/observation.py</code>, line 89). Because WebDriverAgent fills the value in, that label should never appear for a field with a hint, and the model sees the hint as if someone had typed it. We found this by reading the code, have not confirmed it on a phone, and have not fixed it yet.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need a Mac with Apple's command-line tools and Python 3. Save this as <code>placeholder_check.py</code> and run <code>python3 placeholder_check.py</code>. It downloads the three source files, copies the functions unchanged and adds small stand-ins for Apple's classes.</p>
+
+<pre><code># Compiles agent-device's own "is this field empty?" code, and WebDriverAgent's value code, on a Mac.
+import re, subprocess, tempfile, pathlib, urllib.request
+get = lambda u: urllib.request.urlopen(u, timeout=60).read().decode()
+AD = "https://raw.githubusercontent.com/callstack/agent-device/{}/apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+TextEntry.swift"
+WDA = "https://raw.githubusercontent.com/appium/appium-ios/appium-webdriveragent@17.8.0/packages/webdriveragent/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m"
+tmp = pathlib.Path(tempfile.mkdtemp())
+
+def block(src, start):          # copy one declaration, unchanged, up to its closing brace
+    i = src.index(start); depth = 0
+    for j in range(src.index("{", i), len(src)):
+        depth += {"{": 1, "}": -1}.get(src[j], 0)
+        if depth == 0: return src[i:j + 1]
+
+STUB = '''import Foundation
+enum XCUIElement { enum ElementType { case textField, secureTextField, searchField, textView, other } }
+protocol XCUIElementAttributes { var elementType: XCUIElement.ElementType { get }; var value: Any? { get }; var placeholderValue: String? { get } }
+protocol XCUIElementSnapshot: XCUIElementAttributes {}
+extension XCUIElementAttributes { var shownText: String { value.map { String(describing: $0) } ?? "" } }
+struct Field: XCUIElementSnapshot { let elementType = XCUIElement.ElementType.textField; let value: Any?; let placeholderValue: String? }
+enum TextValueRead: Equatable { case unavailable, unreadable, text(String) }
+func normalizedElementText(_ v: Any?) -&gt; String { v.map { String(describing: $0) } ?? "" }
+struct ClearInput { enum Value: Equatable { case unreadable, empty, placeholder, text(String) } }
+struct RunnerTests {
+%s
+}
+let p = "Full name"
+for (name, value) in [("app field, empty", nil), ("app field holding 'Full name'", p), ("app field holding 'Ada'", "Ada"), ("web field, empty", p)] as [(String, String?)] {
+  print("  " + name.padding(toLength: 32, withPad: " ", startingAt: 0), RunnerTests().textValueForClear(Field(value: value, placeholderValue: p)))
+}
+'''
+NEED = ["func textValueRead(\n", "static func textValueRead(", "func editableTextValue(", "func textValueForClear(",
+        "static func isMaskedTextValue(", "private func isPlaceholderValue(", "static func textMatchesPlaceholder("]
+def swift(name, ref):
+    src = get(AD.format(ref)); need = list(NEED)
+    if "func textThatReadsLikeThePlaceholder(" in src: need.append("func textThatReadsLikeThePlaceholder(")
+    masks = re.search(r"private static let passwordMaskCharacters.*", src)[0]
+    body = "\n".join([masks] + [block(src, n) for n in need]).replace("#if os(iOS)", "#if true")
+    f = tmp / f"{name}.swift"; f.write_text(STUB % body)
+    subprocess.run(["swiftc", str(f), "-o", str(tmp / name)], check=True)
+    return subprocess.run([str(tmp / name)], capture_output=True, text=True, check=True).stdout
+
+OBJC = '''#import &lt;Foundation/Foundation.h&gt;
+typedef enum { XCUIElementTypeStaticText, XCUIElementTypeButton, XCUIElementTypeSwitch, XCUIElementTypeTextField } XCUIElementType;
+#define FBTransferEmptyStringToNil(value) ([value isEqual:@""] ? nil : value)
+#define FBFirstNonEmptyValue(value1, value2) ^{ id v = value1; return (v == nil || [v isEqual:@""] ? value2 : v); }()
+static BOOL FBDoesElementSupportInnerText(XCUIElementType t) { return t == XCUIElementTypeTextField; }
+@interface F : NSObject
+@property id value; @property NSString *label, *placeholderValue; @property XCUIElementType elementType; @property BOOL isSelected;
+@end
+@implementation F
+%s
+@end
+int main() { for (id v in @[NSNull.null, @"Full name", @"Ada"]) { F *f = [F new];
+  f.elementType = XCUIElementTypeTextField; f.placeholderValue = @"Full name"; f.value = v == NSNull.null ? nil : v;
+  printf("  iOS value %%-10s -&gt; WebDriverAgent value %%s\\n", v == NSNull.null ? "(none)" : [v UTF8String], [[f wdValue] UTF8String]); } }
+'''
+def objc():
+    (tmp / "w.m").write_text(OBJC % block(get(WDA), "- (NSString *)wdValue\n"))
+    subprocess.run(["clang", "-w", "-framework", "Foundation", str(tmp / "w.m"), "-o", str(tmp / "w")], check=True)
+    return subprocess.run([str(tmp / "w")], capture_output=True, text=True, check=True).stdout
+
+print("agent-device 0.22.21\n" + swift("old", "v0.22.21"))
+print("agent-device with the fix, 6ad06ff\n" + swift("fix", "6ad06ff9471b99171d8d54aae4e6f4f66e345bc4"))
+print("WebDriverAgent 17.8.0\n" + objc())</code></pre>
+
+<p>Under 0.22.21, the line <code>app field holding 'Full name'</code> ends in <code>empty</code>. Under the fix it ends in <code>placeholder</code>. The first two WebDriverAgent lines are the same. We supply the field values ourselves, based on the pull request's measurements, so this tests the tools' decisions and not iOS. On a simulator, the issue has the steps.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>A real iPhone where an empty app field and one holding its hint give different <code>value</code> attributes through WebDriverAgent 17.8.0. Neither we nor the pull request tested a physical device.</p>
+
+<p>Our prediction: on 31 March 2027, the newest WebDriverAgent will still return the hint as the value of an empty text field.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>agent-device, <a href="https://github.com/callstack/agent-device/issues/6143">issue 6143</a>, December 2026: the phone number case, three runs each.</li>
+      <li>agent-device, <a href="https://github.com/callstack/agent-device/pull/6189">pull request 6189</a> by sairamkotha, merged 30 December 2026, 15:31 UTC: cause, before and after, limits.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.8.0/packages/webdriveragent/WebDriverAgentLib/Categories/XCUIElement+FBWebDriverAttributes.m">WebDriverAgent 17.8.0 source</a>, 29 December 2026: the <code>wdValue</code> method.</li>
+      <li>npm, <a href="https://registry.npmjs.org/agent-device">agent-device</a>: 0.22.21 (28 December) is the newest release, checked 30 December 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
