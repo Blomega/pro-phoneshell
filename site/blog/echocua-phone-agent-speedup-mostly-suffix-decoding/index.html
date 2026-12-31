@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EchoCUA halves a phone agent&#x27;s task time. An existing method gets 90 to 96% of that - Blolabel</title>
+<meta name="description" content="EchoCUA (29 December 2026) cuts phone task time by 40 to 53%. By our arithmetic from its own tables, plain suffix decoding, a method from an earlier paper that ships in vLLM, delivers 90 to 96% of that saving. On desktops the gap is real.">
+<link rel="canonical" href="https://blolabel.ai/blog/echocua-phone-agent-speedup-mostly-suffix-decoding/">
+<meta property="og:title" content="EchoCUA halves a phone agent&#x27;s task time. An existing method gets 90 to 96% of that - Blolabel">
+<meta property="og:description" content="EchoCUA (29 December 2026) cuts phone task time by 40 to 53%. By our arithmetic from its own tables, plain suffix decoding, a method from an earlier paper that ships in vLLM, delivers 90 to 96% of that saving. On desktops the gap is real.">
+<meta property="og:url" content="https://blolabel.ai/blog/echocua-phone-agent-speedup-mostly-suffix-decoding/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/echocua-phone-agent-speedup-mostly-suffix-decoding-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "EchoCUA halves a phone agent's task time. An existing method gets 90 to 96% of that", "description": "EchoCUA (29 December 2026) cuts phone task time by 40 to 53%. By our arithmetic from its own tables, plain suffix decoding, a method from an earlier paper that ships in vLLM, delivers 90 to 96% of that saving. On desktops the gap is real.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://blolabel.ai/blog/echocua-phone-agent-speedup-mostly-suffix-decoding/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/echocua-phone-agent-speedup-mostly-suffix-decoding/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/echocua-phone-agent-speedup-mostly-suffix-decoding-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "EchoCUA", "identifier": "arXiv:2612.47105", "url": "https://arxiv.org/abs/2612.47105"}, {"@type": "SoftwareApplication", "name": "vLLM", "softwareVersion": "0.34.0", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux"}], "citation": ["https://arxiv.org/abs/2612.47105", "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2", "https://x.com/vllm_project/status/1918367999825985651"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-30">30 December 2026</time><span>6 min read</span></div>
+  <h1>EchoCUA halves a phone agent&#x27;s task time. An existing method gets 90 to 96% of that</h1>
+  <p class="standfirst">If you host your own phone agent, try the setting before you build the system.</p>
+
+<p>EchoCUA, published on 29 December 2026, cuts the average time of a phone task from 313 to 146 seconds with one model and from 126 to 76 with another. An existing method in the same table, suffix decoding, already gets to 153 and 81. That is 96% and 90% of the saving, and vLLM ships its own version of suffix decoding as a setting.</p>
+
+<figure class="hero-image"><img src="/images/blog/echocua-phone-agent-speedup-mostly-suffix-decoding-hero.png" alt="Abstract dark render of long parallel light trails, two nearly equal in length and one much longer"></figure>
+
+<h2 id="what-changed">Two ideas in one system</h2>
+
+<p><a href="https://arxiv.org/abs/2612.47105">EchoCUA</a> speeds up agents that work from screenshots. The first part, EchoTree, predicts the model's next words from what it wrote earlier in the task, plus a small trained helper. The second, EchoWait, stops the agent from sitting idle while the screen settles: the model starts on an early screenshot and restarts if the picture changes.</p>
+
+<p>Suffix decoding has the simplest version of the first idea. It looks for the last place the same words appeared and proposes whatever followed. Agents repeat themselves at every step, so this often works, and the model checks each proposal before it is used. No helper model needs training. vLLM, the widely used open server for language models, picked it up early:</p>
+
+<figure><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Very cool spec decode technique built on top of <a href="https://x.com/vllm_project">@vllm_project</a> ! We love the idea of suffix decoding</p>- vLLM (@vllm_project) <a href="https://x.com/vllm_project/status/1918367999825985651">2 May 2025</a></blockquote><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><figcaption>vLLM, @vllm_project, 2 May 2025: suffix decoding was already running on vLLM more than a year before EchoCUA.</figcaption></figure>
+
+<table><caption>Average time per task. The last three number columns are our arithmetic.</caption><thead><tr><th>Model and setup</th><th>No speed-up</th><th>Suffix decoding</th><th>EchoCUA</th><th>Saved by suffix</th><th>Saved by EchoCUA</th><th>Suffix share of the saving</th><th>Source</th></tr></thead><tbody><tr><td><strong>MemGUI-8B, phone</strong></td><td>313 s</td><td>153 s</td><td>146 s</td><td>51.1%</td><td>53.4%</td><td><strong>96%</strong></td><td><a href="https://arxiv.org/abs/2612.47105">Table 6</a></td></tr><tr><td><strong>Qwen3-VL-8B, phone</strong></td><td>126 s</td><td>81 s</td><td>76 s</td><td>35.7%</td><td>39.7%</td><td><strong>90%</strong></td><td><a href="https://arxiv.org/abs/2612.47105">Table 6</a></td></tr><tr><td>OpenCUA-7B, RTX 3090</td><td>270 s</td><td>152 s</td><td>129 s</td><td>43.7%</td><td>52.2%</td><td>84%</td><td><a href="https://arxiv.org/abs/2612.47105">Table 1</a></td></tr><tr><td>GUI-Owl-7B, L40S</td><td>60.1 s</td><td>38.8 s</td><td>34.1 s</td><td>35.4%</td><td>43.3%</td><td>82%</td><td><a href="https://arxiv.org/abs/2612.47105">Table 1</a></td></tr><tr><td>OpenCUA-7B, L40S</td><td>247 s</td><td>149 s</td><td>114 s</td><td>39.7%</td><td>53.8%</td><td>74%</td><td><a href="https://arxiv.org/abs/2612.47105">Table 1</a></td></tr><tr><td>OpenCUA-72B, A100</td><td>627 s</td><td>469 s</td><td>335 s</td><td>25.2%</td><td>46.6%</td><td>54%</td><td><a href="https://arxiv.org/abs/2612.47105">Table 1</a></td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 450" style="width:100%;height:auto" role="img" aria-label="Average seconds per task. For MemGUI-8B on a phone, suffix decoding cuts 313 seconds to 153 and EchoCUA to 146. For OpenCUA-7B on a desktop the figures are 247, 149 and 114." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="450" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Average time per task: no speed-up, suffix decoding, EchoCUA</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">no speed-up</text><rect x="142.3" y="50" width="13" height="13" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="162.3" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">suffix decoding</text><rect x="285.8" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="305.8" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">EchoCUA</text><line x1="200" y1="84" x2="200" y2="388" stroke="#2c3344" stroke-width="1"/><text x="200" y="405" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="370.588" y1="84" x2="370.588" y2="388" stroke="#2c3344" stroke-width="1"/><text x="370.588" y="405" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">100</text><line x1="541.176" y1="84" x2="541.176" y2="388" stroke="#2c3344" stroke-width="1"/><text x="541.176" y="405" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">200</text><line x1="711.765" y1="84" x2="711.765" y2="388" stroke="#2c3344" stroke-width="1"/><text x="711.765" y="405" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">300</text><text x="188" y="126" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">MemGUI-8B, phone</text><rect x="200" y="92" width="533.941" height="17" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="740.941" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">313</text><rect x="200" y="112" width="261" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="468" y="125" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">153</text><rect x="200" y="132" width="249.059" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="456.059" y="145" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">146</text><text x="188" y="200" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Qwen3-VL-8B, phone</text><rect x="200" y="166" width="214.941" height="17" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="421.941" y="179" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">126</text><rect x="200" y="186" width="138.176" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="345.176" y="199" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">81</text><rect x="200" y="206" width="129.647" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="336.647" y="219" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">76</text><text x="188" y="274" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">OpenCUA-7B, desktop</text><rect x="200" y="240" width="421.353" height="17" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="628.353" y="253" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">247</text><rect x="200" y="260" width="254.176" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="461.176" y="273" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">149</text><rect x="200" y="280" width="194.471" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="401.471" y="293" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">114</text><text x="188" y="348" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">GUI-Owl-7B, desktop</text><rect x="200" y="314" width="102.524" height="17" rx="3" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="309.524" y="327" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">60.1</text><rect x="200" y="334" width="66.1882" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="273.188" y="347" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">38.8</text><rect x="200" y="354" width="58.1706" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="265.171" y="367" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">34.1</text><text x="200" y="424" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Seconds per task</text><text x="28" y="441" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">arXiv 2612.47105, Tables 1 and 6. All on an L40S GPU. One run per task.</text></svg><figcaption>On the two phone models the last two bars are almost the same length. On OpenCUA-7B, a desktop model, they are not.</figcaption></figure>
+
+<h2 id="mechanism">Why phones leave less for the new parts</h2>
+
+<p>Measured on writing speed alone, EchoTree beats suffix decoding by 4.5% on MemGUI-8B and 8.7% on Qwen3-VL-8B. That is the whole edge of the new prediction part on phones.</p>
+
+<p>The wait is the other source. Every baseline waits a fixed 1 second after each action. In a 13.35-second step that second is small. Once suffix decoding has cut the step to 6.25 seconds it counts for more, and EchoCUA gets to 5.61. It also waits at least a second; it puts that second to work.</p>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="One step of MemGUI-8B on a phone takes 13.35 seconds with no speed-up, 6.25 with suffix decoding and 5.61 with EchoCUA. The first two include a fixed wait of 1 second." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">One step on the phone, MemGUI-8B</text><text x="176" y="89" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">No speed-up</text><rect x="190" y="62" width="44" height="42" rx="4" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="212" y="88" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">1 s</text><rect x="236" y="62" width="541.4" height="42" rx="4" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="248" y="88" font-size="12" fill="#e9ecf2" text-anchor="start" font-weight="400">reads the screen, writes the answer</text><text x="786.4" y="89" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">13.35 s</text><text x="176" y="149" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Suffix decoding</text><rect x="190" y="122" width="44" height="42" rx="4" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="212" y="148" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">1 s</text><rect x="236" y="122" width="229" height="42" rx="4" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="248" y="148" font-size="12" fill="#e9ecf2" text-anchor="start" font-weight="400">reads the screen, writes the answer</text><text x="474" y="149" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">6.25 s</text><text x="176" y="209" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">EchoCUA</text><rect x="190" y="182" width="246.84" height="42" rx="4" fill="#5b6b8c" stroke="#e8a33d" stroke-width="1.5"/><text x="204" y="208" font-size="12" fill="#e9ecf2" text-anchor="start" font-weight="400">starts writing during the wait</text><text x="445.84" y="209" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">5.61 s</text><text x="28" y="258" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Grey: a fixed wait for the screen to settle after each action.</text><text x="28" y="284" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Step times from arXiv 2612.47105, Table 6. The paper gives no split of EchoCUA&#x27;s phone step.</text></svg><figcaption>Suffix decoding shortens the writing. EchoCUA also uses the waiting time.</figcaption></figure>
+
+<p>Per step, suffix decoding delivers 92% and 89% of the saving, so the result does not depend on how many steps a run happened to take. The desktop picture is different. With OpenCUA-72B, EchoCUA is 28.6% faster than suffix decoding, and the suffix share of the saving falls to 54%.</p>
+
+<h2 id="limits">What the phone numbers cannot carry</h2>
+
+<ul>
+<li><strong>The paper's suffix decoding may not be vLLM's.</strong> The authors ran every system on vLLM, with the tree version from the original suffix decoding paper and up to 15 proposed words or word pieces at a time. vLLM's default is now 8. Expect a similar gain, not the same one.</li>
+<li><strong>These agents mostly fail.</strong> Of 117 tasks, MemGUI-8B passes 20 with no speed-up, 23 with suffix decoding and 19 with EchoCUA. Qwen3-VL-8B passes 10, 8 and 10. The time saved is mostly time spent failing.</li>
+<li><strong>One run per task, no error bars on times.</strong> A gap of 7 seconds in 153, or 5 in 81, could shrink or grow in a repeat.</li>
+<li><strong>"Same output" has a noisy yardstick.</strong> Two plain runs of MemGUI-8B on identical input already choose the same action only 86.0% of the time. EchoTree scores 85.3%.</li>
+<li><strong>"Phone" means an Android emulator</strong> with the model on an L40S server card. Nothing ran on a phone chip, and iPhones were not tested.</li>
+</ul>
+
+<h2 id="what-it-means">Turn on the setting, then measure the wait</h2>
+
+<ul>
+<li><strong>If you host the model with vLLM, start here:</strong> <code>speculative_config={"method": "suffix"}</code>. Since 0.34.0 it runs on the GPU and needs no extra package.</li>
+<li><strong>Watch the load.</strong> In <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2">vLLM's own test</a> of a 7B model, the default gives 1.49 times the speed with one request at a time but 0.65 times with 64. For a shared server add <code>enable_adaptive_verification</code>, which gave 1.22 times at 64.</li>
+<li><strong>If you rent a closed model by API, this is not yours to set.</strong> The wait after each action still is.</li>
+<li><strong>Do not simply shorten the wait.</strong> On desktop tasks a fixed 1-second wait gave the model an outdated screenshot in 9.6% of steps; 3 seconds cut that to 4.4% but took 154 seconds per task instead of 123. EchoCUA got 4.9% and 104 seconds. The paper has no such table for phones, and we would want it first.</li>
+</ul>
+
+<p>EchoCUA is still the fastest system in every row. Our judgement is about order: on a phone agent the free setting comes first, and the case for building the rest rests on the wait. For what else slows or trips small screen agents, see <a href="/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/">our test of TickCUA</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>Compare the numbers in this script with Tables 1 and 6, save it as <code>echo_share.py</code> and run <code>python3 echo_share.py</code>.</p>
+
+<pre><code># Tables 1 and 6 of arXiv 2612.47105: average task seconds, seconds per step, steps, success %
+R = {"OpenCUA-7B, L40S": [(247, 11.0, 22.5, 34.1), (149, 6.71, 22.1, 32.1), (114, 5.09, 22.5, 31.0)],
+     "OpenCUA-72B, A100": [(627, 27.8, 22.6, 43.0), (469, 19.1, 24.5, 43.0), (335, 15.0, 22.3, 44.0)],
+     "OpenCUA-7B, RTX 3090": [(270, 11.9, 22.6, 29.5), (152, 7.48, 20.3, 29.3), (129, 6.03, 21.4, 28.5)],
+     "GUI-Owl-7B, L40S": [(60.1, 5.06, 11.9, 26.0), (38.8, 3.33, 11.7, 26.0), (34.1, 2.88, 11.9, 29.0)],
+     "MemGUI-8B, phone": [(313, 13.35, 23.4, 17.1), (153, 6.25, 24.5, 19.7), (146, 5.61, 26.0, 16.2)],
+     "Qwen3-VL-8B, phone": [(126, 5.15, 24.4, 8.5), (81, 3.37, 24.0, 6.8), (76, 3.15, 24.1, 8.5)]}
+for name, (plain, suffix, echo) in R.items():
+    cut = lambda i, x: 100 * (plain[i] - x[i]) / plain[i]
+    print(f"{name:21} task time cut: suffix {cut(0, suffix):.1f}%, EchoCUA {cut(0, echo):.1f}%,"
+          f" suffix share {100 * (plain[0] - suffix[0]) / (plain[0] - echo[0]):.0f}%;"
+          f" per step {cut(1, suffix):.1f}% and {cut(1, echo):.1f}%,"
+          f" share {100 * (plain[1] - suffix[1]) / (plain[1] - echo[1]):.0f}%;"
+          f" EchoCUA beats suffix by {100 * (suffix[0] - echo[0]) / suffix[0]:.1f}%")
+for name in list(R)[4:]:
+    print(name, "tasks passed of 117:", [round(1.17 * r[3]) for r in R[name]])</code></pre>
+
+<p>The two phone lines should show a suffix share of 96% and 90%. To measure your own agent, serve it once with the setting and once without, replay the same 20 tasks one at a time, and compare seconds per step.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>Repeated runs in which EchoCUA beats suffix decoding by 15% or more on a phone model, or a phone test with slow-loading apps where the wait dominates.</p>
+
+<p>Our prediction: by 30 June 2027, someone running an 8B phone agent in vLLM one task at a time will report at least 30% less task time from suffix decoding alone. A careful test that finds under 20% would count against us.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.47105">arXiv 2612.47105</a>, 29 December 2026: EchoCUA. Tables 1, 4, 6 and 7, limits section. We found no code link.</li>
+      <li>vLLM, <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2">Suffix decoding on the GPU</a>, 30 November 2026: settings, speed by number of parallel requests.</li>
+      <li>vLLM, <a href="https://x.com/vllm_project/status/1918367999825985651">post on X</a>, 2 May 2025.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
