@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zooming in before a tap hurt on Android in all five methods tested. On desktop, four of them gained - Blolabel</title>
+<meta name="description" content="A paper from 28 December 2026 sells zoom-and-check as safer tapping. Its own appendix shows every zoom method losing on Android, by 13 to 19 of 355 targets. We turned the percentages into counts and tested how solid the loss is.">
+<link rel="canonical" href="https://blolabel.ai/blog/zoom-before-tap-hurts-android-screens-five-methods/">
+<meta property="og:title" content="Zooming in before a tap hurt on Android in all five methods tested. On desktop, four of them gained - Blolabel">
+<meta property="og:description" content="A paper from 28 December 2026 sells zoom-and-check as safer tapping. Its own appendix shows every zoom method losing on Android, by 13 to 19 of 355 targets. We turned the percentages into counts and tested how solid the loss is.">
+<meta property="og:url" content="https://blolabel.ai/blog/zoom-before-tap-hurts-android-screens-five-methods/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/zoom-before-tap-hurts-android-screens-five-methods-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zooming in before a tap hurt on Android in all five methods tested. On desktop, four of them gained", "description": "A paper from 28 December 2026 sells zoom-and-check as safer tapping. Its own appendix shows every zoom method losing on Android, by 13 to 19 of 355 targets. We turned the percentages into counts and tested how solid the loss is.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://blolabel.ai/blog/zoom-before-tap-hurts-android-screens-five-methods/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/zoom-before-tap-hurts-android-screens-five-methods/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/zoom-before-tap-hurts-android-screens-five-methods-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "Active Geometric Risk Control (A-GRC)", "identifier": "arXiv:2612.44889", "url": "https://arxiv.org/abs/2612.44889"}, {"@type": "Dataset", "name": "MMBench-GUI L2-Advanced"}], "citation": ["https://arxiv.org/abs/2612.44889", "https://github.com/phare111/A-GRC", "https://x.com/JasonQSY/status/2087990735677374541"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-30">30 December 2026</time><span>6 min read</span></div>
+  <h1>Zooming in before a tap hurt on Android in all five methods tested. On desktop, four of them gained</h1>
+  <p class="standfirst">Zoom steps are tuned on dense desktop screens. A phone app is mostly large buttons, and there the first guess was better.</p>
+
+<p>Five published ways of zooming into a screenshot before tapping all did worse on Android than tapping straight away. A direct guess by Qwen3.5-9B hit 312 of 355 Android targets. The zoom methods hit 293 to 299. The numbers sit in the appendix of a paper from 28 December 2026 that proposes one of the five.</p>
+
+<figure class="hero-image"><img src="/images/blog/zoom-before-tap-hurts-android-screens-five-methods-hero.png" alt="Abstract dark render of a magnifying lens over a sparse grid of soft light tiles"></figure>
+
+<h2 id="what-changed">A new zoom method, tested against four others</h2>
+
+<p>The paper, <a href="https://arxiv.org/abs/2612.44889">arXiv 2612.44889</a>, introduces A-GRC. It takes a model's first guess, looks again at crops around it, covers parts of the image to see whether the guess holds, and stops when it is satisfied. All methods ran on the same model with the same limit: three times the image tokens of a single look.</p>
+
+<p>On ScreenSpot-Pro, a set of 1,581 targets on dense desktop screens, it works. A-GRC reaches 65.34%, which is 9.55 points above the direct guess and level with an older method, BAMI, at 64.71% (p = 0.399). Zooming is the normal route to a good score there. Shengyi Qian (<a href="https://x.com/JasonQSY">@JasonQSY</a>) said so in August:</p>
+
+<figure><blockquote class="twitter-tweet"><p lang="en" dir="ltr">Thanks for doing that Merve! In addition to that, the screenspot pro score is usually achieved by python crop tool use. ...</p>- Shengyi Qian (@JasonQSY) <a href="https://x.com/JasonQSY/status/2087990735677374541">13 August 2026</a></blockquote><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><figcaption>Shengyi Qian, @JasonQSY, 13 August 2026: high ScreenSpot-Pro scores usually come from cropping the image.</figcaption></figure>
+
+<p>The second benchmark, MMBench-GUI L2-Advanced, has 1,807 targets and splits them by platform. That split is where phones show up.</p>
+
+<table><caption>Targets hit, by platform. Qwen3.5-9B.</caption><thead><tr><th>Platform</th><th>Targets</th><th>Direct</th><th>RegionFocus</th><th>ScreenSeekeR</th><th>DiMo-GUI</th><th>BAMI</th><th>A-GRC</th><th>Source</th></tr></thead><tbody><tr><td>Android</td><td>355</td><td>312 (87.89%)</td><td>299</td><td>295</td><td>294</td><td>299</td><td>293 (82.54%)</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr><tr><td>iPhone</td><td>330</td><td>284 (86.06%)</td><td>280</td><td>274</td><td>279</td><td>279</td><td>287 (86.97%)</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr><tr><td>Web</td><td>308</td><td>249</td><td>242</td><td>246</td><td>250</td><td>255</td><td>253</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr><tr><td>Windows</td><td>272</td><td>172</td><td>173</td><td>177</td><td>177</td><td>185</td><td>185</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr><tr><td>macOS</td><td>346</td><td>243</td><td>238</td><td>249</td><td>246</td><td>254</td><td>252</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr><tr><td>Linux</td><td>196</td><td>129</td><td>122</td><td>127</td><td>125</td><td>129</td><td>130</td><td><a href="https://arxiv.org/abs/2612.44889">Table S5</a>, counts ours</td></tr></tbody></table>
+
+<p>The paper prints percentages only. We multiplied them back, and all 36 come out as whole targets, so the counts are safe.</p>
+
+<figure><svg viewBox="0 0 860 490" style="width:100%;height:auto" role="img" aria-label="Extra or lost hits against one direct tap. On Android all five zoom methods lose 13 to 19 of 355 targets. On iPhone four lose and A-GRC gains 3. On desktop RegionFocus loses 11 and BAMI gains 24." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="490" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Targets gained or lost by zooming, against tapping straight away</text><line x1="350" y1="58" x2="350" y2="440" stroke="#2c3344" stroke-width="1"/><text x="350" y="458" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">-20</text><line x1="440" y1="58" x2="440" y2="440" stroke="#2c3344" stroke-width="1"/><text x="440" y="458" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">-10</text><line x1="530" y1="58" x2="530" y2="440" stroke="#8893a8" stroke-width="2"/><text x="530" y="458" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="620" y1="58" x2="620" y2="440" stroke="#2c3344" stroke-width="1"/><text x="620" y="458" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">+10</text><line x1="710" y1="58" x2="710" y2="440" stroke="#2c3344" stroke-width="1"/><text x="710" y="458" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">+20</text><text x="28" y="122" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">Android, 355 targets</text><rect x="413" y="66" width="117" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="406" y="79" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">RegionFocus -13</text><rect x="377" y="88" width="153" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="370" y="101" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">ScreenSeekeR -17</text><rect x="368" y="110" width="162" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="361" y="123" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">DiMo-GUI -18</text><rect x="413" y="132" width="117" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="406" y="145" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">BAMI -13</text><rect x="359" y="154" width="171" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="352" y="167" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">A-GRC -19</text><text x="28" y="249" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">iPhone, 330 targets</text><rect x="494" y="193" width="36" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="487" y="206" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">RegionFocus -4</text><rect x="440" y="215" width="90" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="433" y="228" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">ScreenSeekeR -10</text><rect x="485" y="237" width="45" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="478" y="250" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">DiMo-GUI -5</text><rect x="485" y="259" width="45" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="478" y="272" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">BAMI -5</text><rect x="530" y="281" width="27" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="564" y="294" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">A-GRC +3</text><text x="28" y="376" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">Desktop, 814 targets</text><rect x="431" y="320" width="99" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="424" y="333" font-size="12" fill="#cfd6e4" text-anchor="end" font-weight="400">RegionFocus -11</text><rect x="530" y="342" width="81" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="618" y="355" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">ScreenSeekeR +9</text><rect x="530" y="364" width="36" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="573" y="377" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">DiMo-GUI +4</text><rect x="530" y="386" width="216" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="753" y="399" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">BAMI +24</text><rect x="530" y="408" width="207" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="744" y="421" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">A-GRC +23</text><text x="28" y="480" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our count from Table S5 of arXiv 2612.44889. Qwen3.5-9B. Horizontal axis: targets hit, minus the direct count.</text></svg><figcaption>The same five methods, the same model. The screen type decides the sign.</figcaption></figure>
+
+<p>On desktop, 814 targets across Windows, macOS and Linux, zooming mostly pays: BAMI gains 24 and A-GRC 23, while RegionFocus loses 11. Put both phone systems together and direct tapping hits 596 of 685. The five methods hit 569 to 580. iPhone is the milder half: A-GRC gains 3 targets there and the other four lose 4 to 10.</p>
+
+<h2 id="mechanism">Phone screens were already easy, so zoom could mostly do harm</h2>
+
+<p>The authors' explanation is short. Android screens are sparse, the first guess is already near its ceiling, and a crop removes the surroundings that tell one button from another. On desktop the balance flips: tiny icons gain a lot from being enlarged.</p>
+
+<figure><svg viewBox="0 0 860 262" style="width:100%;height:auto" role="img" aria-label="A direct tap uses one model call on the whole Android screen and hits 312 of 355 targets. A-GRC averages 2.65 calls across the benchmark, looking at crops, and hits 293 of 355." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="262" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">What zooming adds, and what it takes away</text><rect x="28" y="60" width="180" height="66" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="118" y="88.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Direct</text><text x="118" y="107.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">1 model call</text><line x1="210" y1="93" x2="244" y2="93" stroke="#8893a8" stroke-width="2"/><polygon points="238,88 238,98 246.0,93" fill="#8893a8"/><rect x="252" y="60" width="330" height="66" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="417" y="88.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Whole screen</text><text x="417" y="107.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">small targets, but all the context</text><line x1="584" y1="93" x2="618" y2="93" stroke="#8893a8" stroke-width="2"/><polygon points="612,88 612,98 620.0,93" fill="#8893a8"/><rect x="626" y="60" width="206" height="66" rx="8" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="729" y="88.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">312 of 355</text><text x="729" y="107.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">Android targets hit</text><rect x="28" y="152" width="180" height="66" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="118" y="180.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">A-GRC</text><text x="118" y="199.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">2.65 calls on average</text><line x1="210" y1="185" x2="244" y2="185" stroke="#8893a8" stroke-width="2"/><polygon points="238,180 238,190 246.0,185" fill="#8893a8"/><rect x="252" y="152" width="330" height="66" rx="8" fill="#46516a" stroke="none" stroke-width="1.5"/><text x="417" y="180.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">Whole screen, then crops</text><text x="417" y="199.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">sharper targets, less context</text><line x1="584" y1="185" x2="618" y2="185" stroke="#8893a8" stroke-width="2"/><polygon points="612,180 612,190 620.0,185" fill="#8893a8"/><rect x="626" y="152" width="206" height="66" rx="8" fill="#6b5320" stroke="#e8a33d" stroke-width="1.5"/><text x="729" y="180.5" font-size="14" fill="#e9ecf2" text-anchor="middle" font-weight="600">293 of 355</text><text x="729" y="199.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">Android targets hit</text><text x="28" y="246" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Calls are the average over all 1,807 targets, not Android alone. Source: arXiv 2612.44889; hit counts are ours.</text></svg><figcaption>Lost context is the authors' explanation. They do not test it separately.</figcaption></figure>
+
+<p>We have a judgement to add. A second look can only fix a wrong guess or break a right one. At 312 of 355 there are 43 guesses to fix and 312 to break. On Windows it is 100 to fix and 172 to break.</p>
+
+<h2 id="how-solid">The Android loss is likely, but not proven</h2>
+
+<p>Less sure than five bars pointing the same way suggest. The right test needs to know which targets each method won and lost, and the paper does not publish that. So we tried every possible overlap. For A-GRC, 19 fewer hits gives a p-value anywhere from 0.0000038 to 0.078. For BAMI and RegionFocus, 13 fewer gives 0.00024 to 0.23. The loss is likely real for A-GRC and unproven for the others.</p>
+
+<p>The five are also not five independent votes. They share one model and one set of 355 targets. The platform split is published for Qwen3.5-9B only.</p>
+
+<h2 id="what-it-means">Make zoom something the agent has to earn</h2>
+
+<ul>
+<li><strong>On phones, start with the direct tap.</strong> It is one call instead of an average of 2.65 for A-GRC, and in this data it is at least as good on Android.</li>
+<li><strong>Switch zoom by screen, not by project.</strong> A dense spreadsheet or map on a phone may still gain. The paper does not break phones down that far.</li>
+<li><strong>Do not choose a phone agent by its ScreenSpot-Pro score.</strong> That set is desktop only, and a zoom step can raise it while lowering Android accuracy.</li>
+<li><strong>Ask for the platform split.</strong> Over all 1,807 targets A-GRC looks harmless: 1,400 hits against 1,389. The average hides 19 lost on Android behind 23 gained on desktop.</li>
+</ul>
+
+<p>These are single taps on still screenshots. Whether a missed tap costs a whole task depends on the agent noticing it. For another case where a small change in the picture decides the tap, see <a href="/blog/tickcua-215577-parameters-one-pixel-shift-screen-agent-stops/">an agent that stops when text moves one pixel</a>.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>Open Table S5 in <a href="https://arxiv.org/abs/2612.44889">the paper</a>, compare it with the numbers in this script, save it as <code>zoom_counts.py</code> and run <code>python3 zoom_counts.py</code>. It needs nothing else and stops with an error if a percentage does not match a whole count.</p>
+
+<pre><code>from math import comb
+# Table S5 of arXiv 2612.44889: accuracy in %, Qwen3.5-9B
+M = ["Direct", "RegionFocus", "ScreenSeekeR", "DiMo-GUI", "BAMI", "A-GRC"]
+T = {"Windows": (272, 63.24, 63.60, 65.07, 65.07, 68.01, 68.01),
+     "macOS": (346, 70.23, 68.79, 71.97, 71.10, 73.41, 72.83),
+     "Linux": (196, 65.82, 62.24, 64.80, 63.78, 65.82, 66.33),
+     "Web": (308, 80.84, 78.57, 79.87, 81.17, 82.79, 82.14),
+     "iOS": (330, 86.06, 84.85, 83.03, 84.55, 84.55, 86.97),
+     "Android": (355, 87.89, 84.23, 83.10, 82.82, 84.23, 82.54)}
+hits = {}
+for p, (n, *acc) in T.items():
+    h = [round(a * n / 100) for a in acc]
+    assert all(abs(100 * x / n - a) &lt; 0.006 for x, a in zip(h, acc)), p
+    hits[p] = h
+    print(f"{p:8} n={n}", dict(zip(M, h)), "vs Direct", [x - h[0] for x in h[1:]])
+for name, ps in {"desktop": ["Windows", "macOS", "Linux"], "phones": ["iOS", "Android"]}.items():
+    n = sum(T[p][0] for p in ps)
+    h = [sum(hits[p][i] for p in ps) for i in range(6)]
+    print(name, n, h, [round(100 * x / n, 1) for x in h], "vs Direct", [x - h[0] for x in h[1:]])
+print("all", [sum(h[i] for h in hits.values()) for i in range(6)])
+
+def sign_p(win, loss):          # exact two-sided McNemar test
+    n, k = win + loss, min(win, loss)
+    return min(1, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+d = hits["Android"]
+for m, h in zip(M[1:], d[1:]):  # the overlap is not published, so try every one
+    gap = d[0] - h
+    ps = [sign_p(w, w + gap) for w in range(0, 355 - d[0] + 1)]
+    print(f"Android {m}: {gap} fewer hits, p between {min(ps):.2g} and {max(ps):.2g}")</code></pre>
+
+<p>The Android line should end in <code>[-13, -17, -18, -13, -19]</code>. To test your own agent, run 100 of your app's screens with zoom on and off, and keep the result per target. That is the part this paper leaves out.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>Per-target results showing that A-GRC's Android wins and losses overlap so much that 19 fewer hits is noise, or a second model that gains from zoom on the same 355 targets.</p>
+
+<p>Our prediction: by 30 June 2027, no published zoom method will beat direct tapping by 3 points or more on the Android part of this benchmark with Qwen3.5-9B.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2612.44889">arXiv 2612.44889</a>, 28 December 2026: Active Geometric Risk Control (A-GRC). Table 1, Table S5 and appendix C.</li>
+      <li><a href="https://github.com/phare111/A-GRC">A-GRC code</a> on GitHub, created 26 December 2026. No per-target results in it when we looked on 30 December.</li>
+      <li>Shengyi Qian, <a href="https://x.com/JasonQSY/status/2087990735677374541">post on X</a>, 13 August 2026.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
