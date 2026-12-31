@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appium typed the second field&#x27;s text into the first and reported success. 13.17.6 stops it - Blolabel</title>
+<meta name="description" content="With the keyboard open in Safari, Appium&#x27;s iPhone driver could tap the keyboard instead of the field behind it. On an iPhone SE simulator both texts went into the first field in 10 of 10 runs, with no error. We ran the code of both releases.">
+<link rel="canonical" href="https://blolabel.ai/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field/">
+<meta property="og:title" content="Appium typed the second field&#x27;s text into the first and reported success. 13.17.6 stops it - Blolabel">
+<meta property="og:description" content="With the keyboard open in Safari, Appium&#x27;s iPhone driver could tap the keyboard instead of the field behind it. On an iPhone SE simulator both texts went into the first field in 10 of 10 runs, with no error. We ran the code of both releases.">
+<meta property="og:url" content="https://blolabel.ai/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Appium typed the second field's text into the first and reported success. 13.17.6 stops it", "description": "With the keyboard open in Safari, Appium's iPhone driver could tap the keyboard instead of the field behind it. On an iPhone SE simulator both texts went into the first field in 10 of 10 runs, with no error. We ran the code of both releases.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "url": "https://blolabel.ai/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field-hero.png", "about": [{"@type": "SoftwareApplication", "name": "Appium XCUITest driver", "softwareVersion": "13.17.6", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-xcuitest-driver"}], "citation": ["https://github.com/appium/appium-xcuitest-driver/pull/3220", "https://github.com/appium/appium-xcuitest-driver/releases/tag/v13.17.6", "https://github.com/appium/appium-xcuitest-driver/pull/3220#issuecomment-8184754279", "https://github.com/appium/appium-xcuitest-driver/pull/3220#issuecomment-8132892496", "https://registry.npmjs.org/appium-xcuitest-driver"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-30">30 December 2026</time><span>7 min read</span></div>
+  <h1>Appium typed the second field&#x27;s text into the first and reported success. 13.17.6 stops it</h1>
+  <p class="standfirst">If your agent fills in web forms on an iPhone, a login can put the password in the username box and still look like it worked.</p>
+
+<p>Tap a field in Safari, type <code>abc</code>, tap the next field, type <code>xyz</code>. On an iPhone SE simulator, Appium's iPhone driver put both texts in the first field in 10 of 10 runs and reported success each time. It happened when the open keyboard covered the second field. Version 13.17.6, released at 00:07 UTC on 31 December 2026 (still 30 December in the US), refuses that tap instead.</p>
+
+<figure class="hero-image"><img src="/images/blog/appium-13-17-6-safari-keyboard-text-typed-into-wrong-field-hero.png" alt="Abstract dark render of two stacked glass slots, the lower one hidden behind a raised translucent slab"></figure>
+
+<h2 id="what-changed">One release, two keyboard faults</h2>
+
+<p>The XCUITest driver is the part of Appium that controls iPhones. <a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">Pull request 3220</a>, by chinmayajha, fixes how it finds a web element on the screen while the keyboard is open. The faults look very different from outside: one gives a slow error, the other gives a wrong result with no error.</p>
+
+<table><caption>Where the second text went. Safari 27.0 on iOS 27.0 simulators, Appium 4.1.0.</caption><thead><tr><th>Second field</th><th>Simulator</th><th>Before</th><th>With the fix</th><th>Source</th></tr></thead><tbody><tr><td>Above the keyboard</td><td>iPhone 17e</td><td>error after about 20 s, 3 of 3</td><td>correct, 5 of 5</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">PR 3220</a></td></tr><tr><td>Behind it, scrolled into view first</td><td>iPhone 17e</td><td>error, 9 of 9</td><td>correct, 9 of 9</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">PR 3220</a></td></tr><tr><td>Behind it, scrolled into view first</td><td>iPhone SE (2nd gen)</td><td>correct, 6 of 6</td><td>correct, 6 of 6</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">PR 3220</a></td></tr><tr><td>Behind it, no scrolling</td><td>iPhone 17e</td><td>error, 9 of 9</td><td>refused 14 of 15, correct 1</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">PR 3220</a></td></tr><tr><td>Behind it, no scrolling</td><td>iPhone SE (2nd gen)</td><td><strong>both texts in the first field, success reported, 10 of 10</strong></td><td>refused 19 of 20, correct 1</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">PR 3220</a></td></tr></tbody></table>
+
+<h2 id="mechanism">The driver forgot that the keyboard takes up space</h2>
+
+<p><strong>The silent fault.</strong> Before a tap, the driver asks whether the field is on screen. It compared the field with the full height of the page, keyboard or not. On the iPhone SE in the pull request the page is 547 pixels tall, and 287 are left once the keyboard opens. We ran the check from both releases on a 34-pixel field that starts at 430. Version 13.17.5 aims at y=447, which is keyboard. Version 13.17.6 refuses.</p>
+
+<figure><svg viewBox="0 0 860 400" style="width:100%;height:auto" role="img" aria-label="On an iPhone SE page 547 pixels tall, the open keyboard leaves 287 visible. Driver 13.17.5 aims at y=447 for a field that starts at 430, which is under the keyboard. Driver 13.17.6 refuses the tap." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="400" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">A field at 430, with the keyboard open</text><rect x="60" y="66" width="170" height="273.5" rx="8" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="145" y="58" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">13.17.5</text><rect x="74" y="118.5" width="142" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="145" y="131.5" font-size="11" fill="#e9ecf2" text-anchor="middle" font-weight="400">first field</text><rect x="60" y="209.5" width="170" height="130" rx="6" fill="#2a3040" stroke="#8893a8" stroke-width="1.5"/><text x="145" y="237.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">keyboard</text><rect x="74" y="281" width="142" height="17" rx="3" fill="none" stroke="#e8a33d" stroke-width="1.5"/><text x="145" y="294" font-size="11" fill="#e9ecf2" text-anchor="middle" font-weight="400">second field</text><line x1="230" y1="209.5" x2="244" y2="209.5" stroke="#8893a8" stroke-width="1.5"/><text x="250" y="213.5" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">287: visible part ends</text><rect x="480" y="66" width="170" height="273.5" rx="8" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="565" y="58" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">13.17.6</text><rect x="494" y="118.5" width="142" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="565" y="131.5" font-size="11" fill="#e9ecf2" text-anchor="middle" font-weight="400">first field</text><rect x="480" y="209.5" width="170" height="130" rx="6" fill="#2a3040" stroke="#8893a8" stroke-width="1.5"/><text x="565" y="237.5" font-size="12.5" fill="#cfd6e4" text-anchor="middle" font-weight="400">keyboard</text><rect x="494" y="281" width="142" height="17" rx="3" fill="none" stroke="#e8a33d" stroke-width="1.5"/><text x="565" y="294" font-size="11" fill="#e9ecf2" text-anchor="middle" font-weight="400">second field</text><line x1="650" y1="209.5" x2="664" y2="209.5" stroke="#8893a8" stroke-width="1.5"/><text x="670" y="213.5" font-size="12" fill="#cfd6e4" text-anchor="start" font-weight="400">287: visible part ends</text><circle cx="210" cy="289.5" r="7" fill="#e8a33d"/><text x="250" y="281.5" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">tap at y=447</text><text x="250" y="300.5" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">hits the keyboard</text><text x="670" y="281.5" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">tap refused</text><text x="670" y="300.5" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">out of bounds error</text><text x="28" y="384" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">Our run of both releases&#x27; own code. Page heights 547 and 287 from the iPhone SE in PR 3220; field position is our example.</text></svg><figcaption>The old code compared the field with the full page height, so a field under the keyboard counted as visible.</figcaption></figure>
+
+<p>The first field still has the cursor, so the next text goes there. Every command did what it was told, and every command returned success.</p>
+
+<p><strong>The loud fault.</strong> The driver first makes a few test taps to line up page and screen positions, and it tries to keep them clear of the keyboard. It recognised a keyboard only if its frame ended at the bottom of the page. On an iPhone 17e with iOS 27 the keyboard runs from 560 to 786 while the page goes on to 844. In our run 13.17.5 missed the keyboard and 13.17.6 saw it, for all three page positions we tried. The missed test taps are what ended in an error after about 20 seconds.</p>
+
+<h2 id="real-phone">A real iPhone caught what the simulator had not</h2>
+
+<p>An earlier commit of the fix looked good on simulators. Then the reviewer KazuCocoa ran it 20 times on a real iPhone SE with iOS 27.2. 12 runs were correct and 2 were refused. In 4 runs text went to the wrong field, and in 2 some was missing. The password field stayed empty in all 6, and all 6 reported success. The keyboard had come back between the measurement and the tap.</p>
+
+<figure><svg viewBox="0 0 860 370" style="width:100%;height:auto" role="img" aria-label="Of 20 runs on a real iPhone SE, the earlier version of the fix put text in the wrong field 4 times and lost text 2 times. The final version did neither, and refused 7 taps instead." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="370" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Real iPhone SE, 20 runs each: where the text went</text><rect x="28" y="50" width="13" height="13" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="48" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">earlier commit, never released</text><rect x="281" y="50" width="13" height="13" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="301" y="61" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">final commit, in 13.17.6</text><line x1="200" y1="84" x2="200" y2="308" stroke="#2c3344" stroke-width="1"/><text x="200" y="325" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="345" y1="84" x2="345" y2="308" stroke="#2c3344" stroke-width="1"/><text x="345" y="325" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">5</text><line x1="490" y1="84" x2="490" y2="308" stroke="#2c3344" stroke-width="1"/><text x="490" y="325" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">10</text><line x1="635" y1="84" x2="635" y2="308" stroke="#2c3344" stroke-width="1"/><text x="635" y="325" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">15</text><line x1="780" y1="84" x2="780" y2="308" stroke="#2c3344" stroke-width="1"/><text x="780" y="325" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">20</text><text x="188" y="116" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Both correct</text><rect x="200" y="92" width="348" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="555" y="105" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">12</text><rect x="200" y="112" width="377" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="584" y="125" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">13</text><text x="188" y="170" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Refused with an error</text><rect x="200" y="146" width="58" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="265" y="159" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">2</text><rect x="200" y="166" width="203" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="410" y="179" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">7</text><text x="188" y="224" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Wrong field</text><rect x="200" y="200" width="116" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="323" y="213" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">4</text><rect x="200" y="220" width="2" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="207" y="233" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0</text><text x="188" y="278" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">Text missing</text><rect x="200" y="254" width="58" height="17" rx="3" fill="#6b5320" stroke="none" stroke-width="1.5"/><text x="265" y="267" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">2</text><rect x="200" y="274" width="2" height="17" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="207" y="287" font-size="12.5" fill="#e9ecf2" text-anchor="start" font-weight="400">0</text><text x="200" y="344" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Runs out of 20</text><text x="28" y="361" font-size="11.5" fill="#8893a8" text-anchor="start" font-weight="400">KazuCocoa&#x27;s runs, iOS 27.2, posted in PR 3220.</text></svg><figcaption>The final version is no better at landing the tap. It is better at admitting a miss.</figcaption></figure>
+
+<p>The final code measures again after its test taps. In 20 more runs, 13 were correct, 7 were refused and none went to the wrong field. That is one phone and one page. The old release was not part of this real-phone comparison, so its failure rate there is not reported.</p>
+
+<h2 id="what-it-means">Update, then expect some new errors</h2>
+
+<ul>
+<li><strong>Update to 13.17.6</strong> if you send taps to web pages. A form that passed before may now fail with <code>move target out of bounds</code>. That error is the truth arriving late: check what the old runs typed.</li>
+<li><strong>Scroll first.</strong> These taps do not scroll the page. Call <code>scrollIntoView()</code> on the field after the keyboard opens, then tap.</li>
+<li><strong>Check the cursor before typing a password.</strong> Read <code>document.activeElement</code> and compare it with the field you meant. This also covers the remaining gap: the keyboard can still return after the last check.</li>
+<li><strong><code>element.click()</code> with <code>nativeWebTap</code> is not fixed.</strong> The pull request says both texts still go into the first field there.</li>
+<li><strong>Send taps and typing as separate requests.</strong> Text that follows a tap in one list of actions is outside this fix.</li>
+</ul>
+
+<p>Two more cases stay open: a field behind the keyboard inside an iframe is not detected, and an iPhone 17e held sideways still gives the old error, with 38 points of page left above the keyboard. iPads and zoomed pages were not tested.</p>
+
+<p>For agent scoring, our judgement is that the silent case matters most. The log shows a correct tap and correct text, so the blame falls on the model or the website. A final read of every field's value would catch it. We found a related gap in <a href="/blog/webdriveragent-17-7-4-pause-before-tap-extra-finger/">pauses before taps</a> one day earlier.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need Node 18 or later, and no phone. Save this as <code>appium_keyboard.mjs</code> and run <code>node appium_keyboard.mjs</code>. It downloads both releases and runs their own functions on a pretend page.</p>
+
+<pre><code>// Runs the driver's own "is this field on screen?" code from two releases.
+const load = async v =&gt; {
+  const u = `https://unpkg.com/appium-xcuitest-driver@${v}/build/lib/`;
+  const [page, bridge] = await Promise.all(
+    ['page-scripts/element.js', 'commands/web-native-bridge.js'].map(async p =&gt; (await fetch(u + p)).text()));
+  const cut = (s, name) =&gt; s.match(new RegExp(`(async )?function ${name}\\([\\s\\S]*?\\n}`))[0];
+  return {center: cut(page, 'getInViewCenterPoint'), anchor: cut(bridge, 'getCalibrationAnchorY')};
+};
+// Page seen on an iPhone SE: 547 px tall, 287 px left once the keyboard opens.
+const where = (code, top, visible) =&gt; {
+  const window = {scrollX: 0, scrollY: 0, visualViewport: {width: 375, height: visible}};
+  const document = {documentElement: {clientWidth: 375, clientHeight: 547}};
+  class MouseEvent { pageX = 0; pageY = 0; }
+  const el = {getBoundingClientRect: () =&gt; ({left: 24, top, width: 280, height: 34})};
+  const r = new Function('window', 'document', 'MouseEvent', `return ${code}`)(window, document, MouseEvent)(el);
+  return r ? `tap at y=${r.y}` : 'refused';
+};
+// iPhone 17e, iOS 27: keyboard from 560 to 786, page ends at 844.
+const anchor = async (code, top) =&gt; {
+  const kb = {x: 0, y: 560, width: 390, height: 226};
+  const self = {findNativeElementOrElements: async () =&gt; ['kb'], proxyCommand: async () =&gt; kb, log: {debug() {}}};
+  const f = new Function('withoutImplicitWait', 'util', 'toErrorMessage', `return ${code}`)(
+    (_, g) =&gt; g(), {unwrapElement: x =&gt; x}, String);
+  return f.call(self, {x: 0, y: top, width: 390, height: 844 - top});
+};
+const versions = ['13.17.5', '13.17.6'];
+const code = await Promise.all(versions.map(load));
+for (const [i, v] of versions.entries()) {
+  console.log(`\n${v}`);
+  for (const [top, visible] of [[105, 287], [270, 287], [430, 287], [484, 287], [430, 547]])
+    console.log(`  field at ${top}, ${visible} px visible: ${where(code[i].center, top, visible)}`);
+  for (const top of [0, 60, 120]) {
+    const y = await anchor(code[i].anchor, top);
+    console.log(`  page from ${top} to 844: keyboard ${y === (top + 844) / 2 ? 'NOT noticed' : 'noticed'}, test taps at y=${y}`);
+  }
+}</code></pre>
+
+<p>For the field at 430 with 287 pixels visible, expect <code>tap at y=447</code> under 13.17.5 and <code>refused</code> under 13.17.6. This shows where the driver aims. What iOS does with the tap comes from the pull request, not from us. For the full test, use KazuCocoa's <a href="https://github.com/appium/appium-xcuitest-driver/pull/3220#issuecomment-8132892496">page and steps</a>.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>A run on 13.17.6 with separate tap and type requests, no iframe, that ends with text in the wrong field and reports success. The authors say it is still possible if the keyboard returns at the last moment; 0 of 20 runs showed it.</p>
+
+<p>Our prediction: on 31 March 2027, <code>element.click()</code> with <code>nativeWebTap</code> will still type into the first field when the second is behind the keyboard, in the newest driver.</p>
+
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/pull/3220">pull request 3220</a> by chinmayajha, merged for 13.17.6: causes, simulator table, limits.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/releases/tag/v13.17.6">release 13.17.6</a>, 31 December 2026, 00:07 UTC.</li>
+      <li>KazuCocoa, <a href="https://github.com/appium/appium-xcuitest-driver/pull/3220#issuecomment-8184754279">review comment with real iPhone SE runs</a>, and the <a href="https://github.com/appium/appium-xcuitest-driver/pull/3220#issuecomment-8132892496">test page and steps</a>, December 2026.</li>
+      <li>npm, <a href="https://registry.npmjs.org/appium-xcuitest-driver">appium-xcuitest-driver</a>: the 13.17.5 and 13.17.6 packages we ran.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
