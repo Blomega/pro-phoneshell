@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appium kept installing the old app from a “latest build” link on real iPhones. 13.17.10 fixes it - Blolabel</title>
+<meta name="description" content="Appium&#x27;s iPhone driver downloaded each new .ipa, ignored it and installed the first one. We ran both releases on a link that served builds 1, 1, 2, 2, 3, 1: the old driver picked build 1 six times. The fault dates from April 2024.">
+<link rel="canonical" href="https://blolabel.ai/blog/appium-latest-link-installed-old-build-on-real-iphones/">
+<meta property="og:title" content="Appium kept installing the old app from a “latest build” link on real iPhones. 13.17.10 fixes it - Blolabel">
+<meta property="og:description" content="Appium&#x27;s iPhone driver downloaded each new .ipa, ignored it and installed the first one. We ran both releases on a link that served builds 1, 1, 2, 2, 3, 1: the old driver picked build 1 six times. The fault dates from April 2024.">
+<meta property="og:url" content="https://blolabel.ai/blog/appium-latest-link-installed-old-build-on-real-iphones/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/appium-latest-link-installed-old-build-on-real-iphones-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Appium kept installing the old app from a “latest build” link on real iPhones. 13.17.10 fixes it", "description": "Appium's iPhone driver downloaded each new .ipa, ignored it and installed the first one. We ran both releases on a link that served builds 1, 1, 2, 2, 3, 1: the old driver picked build 1 six times. The fault dates from April 2024.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://blolabel.ai/blog/appium-latest-link-installed-old-build-on-real-iphones/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/appium-latest-link-installed-old-build-on-real-iphones/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/appium-latest-link-installed-old-build-on-real-iphones-hero.png", "about": [{"@type": "SoftwareApplication", "name": "Appium XCUITest driver", "softwareVersion": "13.17.10", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-xcuitest-driver"}], "citation": ["https://github.com/appium/appium-xcuitest-driver/pull/3237", "https://github.com/appium/appium-xcuitest-driver/releases/tag/v13.17.10", "https://github.com/appium/appium-xcuitest-driver/pull/2389", "https://github.com/appium/appium/pull/23452", "https://registry.npmjs.org/appium-xcuitest-driver"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-31">31 December 2026</time><span>4 min read</span></div>
+  <h1>Appium kept installing the old app from a “latest build” link on real iPhones. 13.17.10 fixes it</h1>
+  <p class="standfirst">If your test rig installs from one fixed link, some of your scores may belong to last week's app.</p>
+
+<p>Point Appium at a fixed link to your newest iPhone app, publish a new build, and the driver could download it, ignore it and install the old one. We served builds 1, 1, 2, 2, 3, 1 from one link. Driver 13.17.9 chose build 1 all six times. Driver 13.17.10, released on 31 December 2026, chose the published build every time.</p>
+
+<figure class="hero-image"><img src="/images/blog/appium-latest-link-installed-old-build-on-real-iphones-hero.png" alt="Abstract dark render of a stack of glass tiles where a robotic slot keeps lifting the same worn tile while fresh ones pile up"></figure>
+
+<h2 id="what-changed">The cache checked for damage, not for age</h2>
+
+<p>The XCUITest driver is the part of Appium that controls iPhones. <a href="https://github.com/appium/appium-xcuitest-driver/pull/3237">Pull request 3237</a>, by Cassian433, describes the fault: tests "silently run against an old app" until the Appium server restarts or the link goes unused for 24 hours. Each use resets those 24 hours, so a nightly job never gets there.</p>
+
+<table id="method"><caption>Which build is installed when the package behind one link changes.</caption><thead><tr><th>Case</th><th>Published</th><th>Before the fix</th><th>With the fix</th><th>Source</th></tr></thead><tbody><tr><td>Link, server sends an ETag</td><td>1, 1, 2, 2, 3, 1</td><td><strong>1, 1, 1, 1, 1, 1</strong></td><td>1, 1, 2, 2, 3, 1</td><td>our run, script below</td></tr><tr><td>Link, no ETag</td><td>1, 1, 2, 2, 3, 1</td><td><strong>1, 1, 1, 1, 1, 1</strong></td><td>1, 1, 2, 2, 3, 1</td><td>our run, script below</td></tr><tr><td><code>mobile: installApp</code>, same link</td><td>3, 1</td><td>3, 3</td><td>3, 1</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3237">PR 3237</a></td></tr><tr><td>Local .zip with an .ipa inside</td><td>1, 1, 2</td><td>1, 1, 1</td><td>1, 1, 2</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3237">PR 3237</a></td></tr><tr><td>Link with <code>?build=N</code> added</td><td>1, 1, 2, 2, 3, 1</td><td>1, 1, 2, 2, 3, 1</td><td>1, 1, 2, 2, 3, 1</td><td>our run</td></tr><tr><td>Real iPhone</td><td>not reported</td><td>not reported</td><td>not reported</td><td><a href="https://github.com/appium/appium-xcuitest-driver/pull/3237">PR 3237</a> says not verified</td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 372" style="width:100%;height:auto" role="img" aria-label="Six sessions against one link that served builds 1, 1, 2, 2, 3 and 1. Driver 13.17.9 picked build 1 every time. Driver 13.17.10 picked 1, 1, 2, 2, 3 and 1, the same as what was published." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="372" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Six sessions on one “latest” link</text><line x1="160" y1="170" x2="840" y2="170" stroke="#2c3344" stroke-width="1"/><text x="150" y="174" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 1</text><line x1="160" y1="140" x2="840" y2="140" stroke="#2c3344" stroke-width="1"/><text x="150" y="144" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 2</text><line x1="160" y1="110" x2="840" y2="110" stroke="#2c3344" stroke-width="1"/><text x="150" y="114" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 3</text><text x="28" y="106" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">13.17.9</text><circle cx="190" cy="170" r="8" fill="#5b6b8c"/><text x="190" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="315" cy="170" r="8" fill="#5b6b8c"/><text x="315" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="440" cy="140" r="9" fill="none" stroke="#8893a8" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="440" cy="170" r="8" fill="#e8a33d"/><text x="440" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="565" cy="140" r="9" fill="none" stroke="#8893a8" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="565" cy="170" r="8" fill="#e8a33d"/><text x="565" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="690" cy="110" r="9" fill="none" stroke="#8893a8" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="690" cy="170" r="8" fill="#e8a33d"/><text x="690" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="815" cy="170" r="8" fill="#5b6b8c"/><text x="815" y="192" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><line x1="160" y1="312" x2="840" y2="312" stroke="#2c3344" stroke-width="1"/><text x="150" y="316" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 1</text><line x1="160" y1="282" x2="840" y2="282" stroke="#2c3344" stroke-width="1"/><text x="150" y="286" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 2</text><line x1="160" y1="252" x2="840" y2="252" stroke="#2c3344" stroke-width="1"/><text x="150" y="256" font-size="12" fill="#8893a8" text-anchor="end" font-weight="400">build 3</text><text x="28" y="248" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">13.17.10</text><circle cx="190" cy="312" r="8" fill="#5b6b8c"/><text x="190" y="334" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="315" cy="312" r="8" fill="#5b6b8c"/><text x="315" y="334" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><circle cx="440" cy="282" r="8" fill="#5b6b8c"/><text x="440" y="304" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><circle cx="565" cy="282" r="8" fill="#5b6b8c"/><text x="565" y="304" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">2</text><circle cx="690" cy="252" r="8" fill="#5b6b8c"/><text x="690" y="274" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">3</text><circle cx="815" cy="312" r="8" fill="#5b6b8c"/><text x="815" y="334" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">1</text><text x="190" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 1</text><text x="315" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 2</text><text x="440" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 3</text><text x="565" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 4</text><text x="690" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 5</text><text x="815" y="358" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">session 6</text><circle cx="470" cy="58" r="7" fill="#5b6b8c"/><text x="484" y="62" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">published build</text><circle cx="610" cy="58" r="7" fill="#e8a33d"/><text x="624" y="62" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">old build</text><circle cx="710" cy="58" r="8" fill="none" stroke="#8893a8" stroke-width="1.5" stroke-dasharray="3 3"/><text x="724" y="62" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">what it missed</text></svg><figcaption>Which build each driver release hands over for installation. Our run of both releases' own code; the result was the same with and without an ETag from the server.</figcaption></figure>
+
+<h2 id="mechanism">The new file was on disk the whole time</h2>
+
+<p>The driver keeps the last .ipa it got from each link. When a session starts, it compares that file's fingerprint with the one it stored earlier. A match proves only that nobody damaged the file. The old code took it as permission to reuse it. For extracted .app folders the driver already compared the source package as well, so simulators were fine. Single .ipa files, which only real iPhones use, skipped that step.</p>
+
+<figure><svg viewBox="0 0 860 300" style="width:100%;height:auto" role="img" aria-label="Driver 13.17.9 downloads the new ipa, asks only whether the cached file is undamaged, and installs the cached build 1. Driver 13.17.10 first asks whether the cached file came from the same package, and if not installs build 2." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="300" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Build 2 is on the link. What happens next</text><text x="28" y="102" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">13.17.9</text><rect x="120" y="60" width="190" height="74" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="215.0" y="92.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">build 2 downloaded</text><text x="215.0" y="110.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">build 1 in the cache</text><line x1="310" y1="97" x2="350" y2="97" stroke="#8893a8" stroke-width="1.5"/><polygon points="350,97 342,92 342,102" fill="#8893a8"/><rect x="350" y="60" width="210" height="74" rx="6" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="455" y="93" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Is the cached file</text><text x="455" y="112" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">undamaged?</text><line x1="560" y1="97" x2="640" y2="97" stroke="#8893a8" stroke-width="1.5"/><polygon points="640,97 632,92 632,102" fill="#8893a8"/><text x="598" y="88" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">yes</text><rect x="640" y="60" width="192" height="74" rx="6" fill="#1d2431" stroke="#e8a33d" stroke-width="1.5"/><text x="736.0" y="92.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">installs build 1</text><text x="736.0" y="110.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">download thrown away</text><text x="28" y="224" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">13.17.10</text><rect x="120" y="182" width="190" height="74" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="215.0" y="214.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">build 2 downloaded</text><text x="215.0" y="232.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">build 1 in the cache</text><line x1="310" y1="219" x2="350" y2="219" stroke="#8893a8" stroke-width="1.5"/><polygon points="350,219 342,214 342,224" fill="#8893a8"/><rect x="350" y="182" width="210" height="74" rx="6" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="455" y="215" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Did the cached file come</text><text x="455" y="234" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">from this same package?</text><line x1="560" y1="219" x2="640" y2="219" stroke="#8893a8" stroke-width="1.5"/><polygon points="640,219 632,214 632,224" fill="#8893a8"/><text x="598" y="210" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">no</text><rect x="640" y="182" width="192" height="74" rx="6" fill="#1d2431" stroke="#5b6b8c" stroke-width="1.5"/><text x="736.0" y="214.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">installs build 2</text><text x="736.0" y="232.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">old file removed</text></svg><figcaption>The old question was about damage. The new one is about which build the file came from. “Thrown away” means ignored: the downloads stayed in the temp folder.</figcaption></figure>
+
+<p>The network traffic looked healthy. In our ETag run, 13.17.9 fetched 4 files for 6 sessions, the same number as 13.17.10. It then used the first one each time. Without an ETag both fetched 6.</p>
+
+<h2 id="since">The fault is 2 years and 8 months old</h2>
+
+<p>We read older packages on npm to find where it began. Version 7.13.0 (18 April 2024) still compared the source package. The shortcut for single files first appears in 7.15.1, published on 27 April 2024 with <a href="https://github.com/appium/appium-xcuitest-driver/pull/2389">pull request 2389</a>, one day after a change that stopped extracting .ipa files for real devices. From 7.15.1 to 13.17.9 there are 417 stable releases. We opened 40 of them, spread evenly over that time, and the shortcut is in all 40.</p>
+
+<h2 id="what-it-means">Check old results before you upgrade</h2>
+
+<ul>
+<li><strong>You are exposed if three things are true:</strong> real iPhones, an .ipa from a link (or a .zip holding one), and a link whose content changes while the server keeps running. Simulator runs are not affected.</li>
+<li><strong>Cannot upgrade? Put the build number in the link.</strong> Adding <code>?build=123</code> was enough in our run of 13.17.9. Restarting the server for each new build also clears it.</li>
+<li><strong>Record the build from the phone, not from your pipeline.</strong> On a real device, <code>mobile: listApps</code> returns <code>CFBundleVersion</code>. Save it with every result.</li>
+<li><strong>Watch parallel sessions after upgrading.</strong> The old file is now deleted as soon as a new build arrives. A session about to install it can fail with <code>ENOENT</code>. <a href="https://github.com/appium/appium/pull/23452">Appium pull request 23452</a> keeps the file for 10 minutes, but it is not in Appium 4.2.0.</li>
+</ul>
+
+<p>For agent evaluation this fault is nasty, in our judgement, because it hides as a flat line. You fix the app, rerun the agent, and the score does not move. The natural reading is that the fix did not help. Any before-and-after comparison on real iPhones from a fixed link deserves a second look.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need a Mac or Linux machine with Node 22.22 or later, plus zip and unzip, and no phone. Install both releases side by side (about 270 MB):</p>
+
+<pre><code>for v in 13.17.9 13.17.10; do
+  mkdir -p x$v &amp;&amp; (cd x$v &amp;&amp; npm init -y &gt;/dev/null &amp;&amp; npm i --ignore-scripts --legacy-peer-deps appium-xcuitest-driver@$v appium@4.2.0)
+done</code></pre>
+
+<p>Save this next to the two folders as <code>stale_build.mjs</code> and run <code>node stale_build.mjs 2&gt;&amp;1 | grep "^13"</code>.</p>
+
+<pre><code>// Serves one link whose .ipa changes, and asks two driver releases which build they would install.
+import {createServer} from 'node:http';
+import {createHash} from 'node:crypto';
+import {readFileSync, writeFileSync, mkdirSync, rmSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+
+const work = path.join(tmpdir(), `stale-${process.pid}`);
+mkdirSync(path.join(work, 'tmp'), {recursive: true});
+process.env.APPIUM_TMP_DIR = path.join(work, 'tmp');   // keep every download in our own folder
+const ipa = n =&gt; {                       // a tiny .ipa with CFBundleVersion n
+  const app = path.join(work, `b${n}`, 'Payload', 'Demo.app');
+  mkdirSync(app, {recursive: true});
+  writeFileSync(path.join(app, 'Info.plist'), `&lt;?xml version="1.0"?&gt;&lt;plist version="1.0"&gt;&lt;dict&gt;
+&lt;key&gt;CFBundleIdentifier&lt;/key&gt;&lt;string&gt;demo&lt;/string&gt;&lt;key&gt;CFBundleVersion&lt;/key&gt;&lt;string&gt;${n}&lt;/string&gt;
+&lt;key&gt;CFBundleSupportedPlatforms&lt;/key&gt;&lt;array&gt;&lt;string&gt;iPhoneOS&lt;/string&gt;&lt;/array&gt;&lt;/dict&gt;&lt;/plist&gt;`);
+  execFileSync('zip', ['-qr', `../b${n}.ipa`, 'Payload'], {cwd: path.join(work, `b${n}`)});
+  return readFileSync(path.join(work, `b${n}.ipa`));
+};
+const builds = {1: ipa(1), 2: ipa(2), 3: ipa(3)};
+const buildOf = f =&gt; /CFBundleVersion&lt;\/key&gt;&lt;string&gt;(\d)/.exec(
+  execFileSync('unzip', ['-p', f, 'Payload/Demo.app/Info.plist']).toString())[1];
+
+let live = 1, sent = 0;
+const server = createServer((req, res) =&gt; {
+  const etag = `"${createHash('md5').update(builds[live]).digest('hex')}"`;
+  const head = {'content-type': 'application/octet-stream', 'content-disposition': 'attachment; filename="Demo.ipa"'};
+  if (req.url.includes('etag')) {
+    head.etag = etag;
+    if (req.headers['if-none-match'] === etag) return res.writeHead(304, head).end();
+  }
+  sent++;
+  res.writeHead(200, head).end(builds[live]);
+}).listen(0);
+await new Promise(r =&gt; server.once('listening', r));
+const at = `http://127.0.0.1:${server.address().port}`;
+
+for (const v of ['13.17.9', '13.17.10']) {
+  const root = path.resolve(`x${v}/node_modules`);
+  const load = p =&gt; import(pathToFileURL(path.join(root, p)));
+  const {onDownloadApp, onPostConfigureApp} = await load('appium-xcuitest-driver/build/lib/commands/helpers/app.js');
+  const helpers = await load('@appium/base-driver/build/lib/basedriver/helpers/app-cache.js');
+  const log = {info() {}, debug() {}, warn() {}, error() {}};
+  const phone = {log, helpers, isRealDevice: () =&gt; true, isSimulator: () =&gt; false, opts: {platformName: 'iOS'},
+    appInfosCache: {put: async () =&gt; {}, extractAppPlatforms: async () =&gt; ['iPhoneOS']}};
+  for (const link of ['etag', 'plain']) {
+    const got = []; sent = 0;
+    for (live of [1, 1, 2, 2, 3, 1]) {
+      const f = await helpers.configureApp(`${at}/${link}/latest.ipa`, {supportedExtensions: ['.ipa', '.app'],
+        onDownload: onDownloadApp.bind(phone), onPostProcess: onPostConfigureApp.bind(phone)});
+      got.push(buildOf(f));
+    }
+    console.log(`${v.padEnd(9)} ${link.padEnd(6)} published 1 1 2 2 3 1   would install ${got.join(' ')}   downloads ${sent}`);
+  }
+}
+server.close();
+rmSync(work, {recursive: true});
+process.exit(0);</code></pre>
+
+<p>Expect <code>would install 1 1 1 1 1 1</code> from 13.17.9 and <code>1 1 2 2 3 1</code> from 13.17.10. The phone is a stand-in object. The choice of file happens on the Mac, before the phone is involved.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>A real iPhone on 13.17.9 that gets build 2 from an unchanged link, with the server running throughout and build 1 installed from that link minutes earlier.</p>
+
+<p>Our prediction: by 31 March 2027, someone will report an <code>ENOENT</code> failure from parallel real-device sessions on driver 13.17.10 with Appium 4.2.0, in the appium or appium-xcuitest-driver issue list.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/pull/3237">pull request 3237</a> by Cassian433, merged 31 December 2026: cause, table of builds, limits.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/releases/tag/v13.17.10">XCUITest driver 13.17.10</a>, 31 December 2026.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-xcuitest-driver/pull/2389">pull request 2389</a>, April 2024: the change to caching in 7.15.1.</li>
+      <li>Appium, <a href="https://github.com/appium/appium/pull/23452">pull request 23452</a>, merged 31 December 2026: keeps a replaced file for 10 minutes.</li>
+      <li>npm, <a href="https://registry.npmjs.org/appium-xcuitest-driver">appium-xcuitest-driver</a>: the packages we ran and the release dates we counted.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
