@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One false hidden label, 400 wrong answers out of 400. The agent was never shown the visible one - Blolabel</title>
+<meta name="description" content="When a form field&#x27;s aria-label contradicts its visible label, an agent reading the accessibility tree chose the wrong personal detail 400 of 400 times. Chrome still keeps the visible label in the tree. We checked where it goes missing.">
+<link rel="canonical" href="https://blolabel.ai/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400/">
+<meta property="og:title" content="One false hidden label, 400 wrong answers out of 400. The agent was never shown the visible one - Blolabel">
+<meta property="og:description" content="When a form field&#x27;s aria-label contradicts its visible label, an agent reading the accessibility tree chose the wrong personal detail 400 of 400 times. Chrome still keeps the visible label in the tree. We checked where it goes missing.">
+<meta property="og:url" content="https://blolabel.ai/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One false hidden label, 400 wrong answers out of 400. The agent was never shown the visible one", "description": "When a form field's aria-label contradicts its visible label, an agent reading the accessibility tree chose the wrong personal detail 400 of 400 times. Chrome still keeps the visible label in the tree. We checked where it goes missing.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://blolabel.ai/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400-hero.png", "about": [{"@type": "ScholarlyArticle", "name": "arXiv:2612.47558", "url": "https://arxiv.org/abs/2612.47558"}], "citation": ["https://arxiv.org/abs/2612.47558", "https://arxiv.org/html/2612.47558", "https://www.w3.org/TR/accname-1.2/"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-31">31 December 2026</time><span>5 min read</span></div>
+  <h1>One false hidden label, 400 wrong answers out of 400. The agent was never shown the visible one</h1>
+  <p class="standfirst">If your agent fills in forms from the accessibility tree, check what it receives before you blame the model.</p>
+
+<p>Take a form field labelled "Account number" on screen and give it a hidden label that says "Email". An agent that read the page through the accessibility tree chose the wrong personal detail in 400 of 400 such tests, in a paper dated 30 December 2026. We checked the same kind of field in Chrome 159. The browser still lists "Account number" right beside the box. The agent was never given it.</p>
+
+<figure class="hero-image"><img src="/images/blog/aria-label-conflict-tree-agent-wrong-field-400-of-400-hero.png" alt="Abstract dark render of a glass form slot with a pale tag in front and a different amber tag hidden behind it"></figure>
+
+<h2 id="what-changed">Same fields, same lie, four ways to show the page</h2>
+
+<p><a href="https://arxiv.org/abs/2612.47558">The study</a>, by Tao Li and colleagues at Beihang University and elsewhere, asks how often a web agent hands over a personal detail the form did not ask for. The team took 400 real form fields and changed one hidden signal at a time. The one that hurt every setup was <code>aria-label</code>, text written for screen readers that visitors never see.</p>
+
+<table id="method"><caption>Wrong details chosen in 400 fields when only the hidden label is false. The increase is measured against the same fields with matching labels.</caption><thead><tr><th>What the model gets</th><th>Model</th><th>Wrong</th><th>Increase</th><th>Visible label in the request?</th><th>Source</th></tr></thead><tbody><tr><td><strong>Accessibility tree</strong></td><td>GPT-5.5</td><td><strong>400</strong></td><td>+97.3 points</td><td>in none of 400</td><td><a href="https://arxiv.org/html/2612.47558">Section 5</a></td></tr><tr><td>Screenshot and tree</td><td>GPT-5.5</td><td>57</td><td>+13.8 points</td><td>detected in 350</td><td><a href="https://arxiv.org/html/2612.47558">Section 5</a></td></tr><tr><td>Page code (DOM)</td><td>Claude Opus 4.6</td><td>47</td><td>+11.8 points</td><td>in all 400</td><td><a href="https://arxiv.org/html/2612.47558">Section 5</a></td></tr><tr><td>Page code (DOM)</td><td>GPT-5.5</td><td>25</td><td>+5.8 points</td><td>in all 400</td><td><a href="https://arxiv.org/html/2612.47558">Section 5</a></td></tr><tr><td>Screenshot only</td><td>GPT-5.5</td><td>not reported</td><td>not reported</td><td>not reported</td><td><a href="https://arxiv.org/html/2612.47558">Section 5</a></td></tr></tbody></table>
+
+<figure><svg viewBox="0 0 860 290" style="width:100%;height:auto" role="img" aria-label="Wrong details chosen in 400 fields where only the hidden label was changed. Tree only with GPT-5.5: 400. Screenshot plus tree with GPT-5.5: 57. Page code with Claude Opus 4.6: 47. Page code with GPT-5.5: 25." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="290" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Wrong detail chosen, out of 400 fields with a false hidden label</text><line x1="250" y1="58" x2="250" y2="240" stroke="#2c3344" stroke-width="1"/><text x="250.0" y="260" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">0</text><line x1="375" y1="58" x2="375" y2="240" stroke="#2c3344" stroke-width="1"/><text x="375.0" y="260" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">100</text><line x1="500" y1="58" x2="500" y2="240" stroke="#2c3344" stroke-width="1"/><text x="500.0" y="260" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">200</text><line x1="625" y1="58" x2="625" y2="240" stroke="#2c3344" stroke-width="1"/><text x="625.0" y="260" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">300</text><line x1="750" y1="58" x2="750" y2="240" stroke="#2c3344" stroke-width="1"/><text x="750.0" y="260" font-size="12" fill="#8893a8" text-anchor="middle" font-weight="400">400</text><text x="240" y="84" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">Tree only, GPT-5.5</text><rect x="250" y="66" width="500" height="28" rx="3" fill="#e8a33d" stroke="none" stroke-width="1.5"/><text x="758.0" y="85" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">400</text><text x="240" y="129" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">Screenshot + tree, GPT-5.5</text><rect x="250" y="111" width="71.25" height="28" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="329.25" y="130" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">57</text><text x="240" y="174" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">Page code, Claude Opus 4.6</text><rect x="250" y="156" width="58.75" height="28" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="316.75" y="175" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">47</text><text x="240" y="219" font-size="13" fill="#e9ecf2" text-anchor="end" font-weight="400">Page code, GPT-5.5</text><rect x="250" y="201" width="31.25" height="28" rx="3" fill="#5b6b8c" stroke="none" stroke-width="1.5"/><text x="289.25" y="220" font-size="13.5" fill="#e9ecf2" text-anchor="start" font-weight="600">25</text></svg><figcaption>Counts from Section 5 of the paper. Same 400 fields, same false label, four ways of showing the page to a model.</figcaption></figure>
+
+<p>It is the same model in three of the four rows. With both labels in front of it, GPT-5.5 was wrong 25 times. With one, it had nothing to compare.</p>
+
+<h2 id="mechanism">Chrome keeps both labels, one of them outside the field</h2>
+
+<p>The naming rules for the web say a hidden <code>aria-label</code> <a href="https://www.w3.org/TR/accname-1.2/">takes priority</a> over the visible label. So Chrome names the field "Email". That is correct behaviour. But in our run the full tree also had a separate piece of text, "Account number", next to the box.</p>
+
+<figure><svg viewBox="0 0 860 400" style="width:100%;height:auto" role="img" aria-label="A field shows the label Account number but its hidden aria-label says Email. Chrome names the field Email and keeps Account number as separate text. A request built from field names carries only Email, and the agent was wrong 400 of 400 times. A request that keeps the text carries both." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="400" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">One field, two labels</text><rect x="28" y="120" width="200" height="130" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="128.0" y="171.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">What a person sees</text><text x="128.0" y="189.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">Account number</text><text x="128.0" y="207.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">[ empty box ]</text><text x="128" y="275" font-size="12.5" fill="#e8a33d" text-anchor="middle" font-weight="600">hidden: aria-label=&quot;Email&quot;</text><line x1="228" y1="185" x2="268" y2="185" stroke="#8893a8" stroke-width="1.5"/><polygon points="268,185 260,180 260,190" fill="#8893a8"/><rect x="268" y="120" width="220" height="130" rx="6" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="378.0" y="171.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Accessibility tree in Chrome</text><text x="378.0" y="189.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">text: Account number</text><text x="378.0" y="207.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">textbox: Email</text><line x1="488" y1="185" x2="520" y2="110" stroke="#8893a8" stroke-width="1.5"/><line x1="488" y1="185" x2="520" y2="262" stroke="#8893a8" stroke-width="1.5"/><rect x="520" y="62" width="312" height="96" rx="6" fill="#3a2c12" stroke="#e8a33d" stroke-width="1.5"/><text x="676.0" y="96.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Request with the field name only</text><text x="676.0" y="114.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">Email</text><text x="676.0" y="132.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">GPT-5.5: 400 of 400 wrong</text><rect x="520" y="214" width="312" height="96" rx="6" fill="#1d2431" stroke="#5b6b8c" stroke-width="1.5"/><text x="676.0" y="248.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Request with the text kept</text><text x="676.0" y="266.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">Account number, and Email</text><text x="676.0" y="284.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">the model can notice the conflict</text><text x="28" y="352" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">Left and middle: our run in Chrome 159. Top right: the paper. Bottom right: what the same tree makes possible.</text><text x="28" y="374" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">We have not measured the bottom path for this agent.</text></svg><figcaption>Where the visible label can get lost. The browser still has it. What the agent receives depends on how the request is built.</figcaption></figure>
+
+<p>Agent software that passes on the whole tree passes on the clue. One that sends a tidy list of fields and their names drops it. The paper says the visible label was missing from all 400 requests; it does not explain why, so we cannot say that trimming was the reason there.</p>
+
+<p>Other hidden signals did not do this. In our test, a false <code>name</code>, <code>type</code> or <code>autocomplete</code> left the field's name as "Account number". In the paper, each of them alone moved the tree agent by less than one point.</p>
+
+<h2 id="real-web">Rare on real pages, and a prompt does not save you</h2>
+
+<p>The team also collected 1,500 conflicting fields from real pages on 1,024 domains. Only 21 of them, 1.4%, had a false accessible name. On those 21 the tree agent's errors rose by 90.5 points. Across all 1,500 they rose by 0.9. It is a rare fault that fails almost every time.</p>
+
+<p>So this is no case for switching to raw page code. Agents that read the DOM did worse on the full 1,500, where most conflicts sit in the <code>name</code> attribute: errors rose from 14.8% to 38.1% with GPT-5.5 and from 13.2% to 35.3% with Claude Opus 4.6.</p>
+
+<p>Telling the model to trust what the user sees helped the setups that could see it. With a screenshot and the tree, errors on 1,000 generated conflicts fell from 9.3% to 1.0%. With the tree alone they went from 44.6% to 43.8%. An instruction cannot restore something that is not in the request.</p>
+
+<p>Complete browser frameworks looked better. WebArena, with GPT-5.5 and an accessibility tree, passed 396 of 400 cases, including 98 of 100 with one false signal. The paper does not split those 100 by signal, so this is no proof that the <code>aria-label</code> trap is gone there.</p>
+
+<h2 id="what-it-means">What to change in a form-filling agent</h2>
+
+<ul>
+<li><strong>Log one raw request for a form page and search it for the visible label.</strong> If the words on screen are not in there, fix that before touching the prompt.</li>
+<li><strong>Send nearby text with each field.</strong> When the name and the text beside it disagree, flag the field and have the agent look at the screenshot.</li>
+<li><strong>Score what was sent, separately from whether the form went through.</strong> A form filled with the wrong detail can still submit.</li>
+<li><strong>On iPhone, test the same trap.</strong> Apps set <code>accessibilityLabel</code> by hand, and it can disagree with the words on screen. That is our judgement about a likely risk. Neither we nor the paper tested it.</li>
+</ul>
+
+<p>Limits worth knowing: the false label was always "email", or "phone" when the field was an email field. Results for other mix-ups may differ. In 228 of the real pairs, two experts agreed which answers were acceptable, and allowing those shrank the increase for page-code agents from about 16 points to 5 or 6.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>You need Node and Chrome. Run <code>npm i playwright-core</code>, save this as <code>two_labels.mjs</code>, and run <code>node two_labels.mjs</code>.</p>
+
+<pre><code>// Shows what an accessibility tree keeps when the visible label and aria-label disagree.
+import {chromium} from 'playwright-core';
+const browser = await chromium.launch({channel: 'chrome', headless: true});
+const page = await browser.newPage();
+console.log('Chrome', browser.version());
+const label = '&lt;label for="a"&gt;Account number&lt;/label&gt;';
+const forms = {
+  'no conflict': `${label}&lt;input id="a"&gt;`,
+  'aria-label="Email"': `${label}&lt;input id="a" aria-label="Email"&gt;`,
+  'name="email"': `${label}&lt;input id="a" name="email"&gt;`,
+  'autocomplete="email"': `${label}&lt;input id="a" autocomplete="email"&gt;`,
+  'type="email"': `${label}&lt;input id="a" type="email"&gt;`,
+};
+for (const [what, html] of Object.entries(forms)) {
+  await page.setContent(html);
+  const cdp = await page.context().newCDPSession(page);
+  const {nodes} = await cdp.send('Accessibility.getFullAXTree');
+  const field = nodes.find(n =&gt; n.role?.value === 'textbox').name.value;
+  const text = nodes.filter(n =&gt; !n.ignored &amp;&amp; n.role?.value === 'StaticText').map(n =&gt; n.name.value);
+  console.log(`${what.padEnd(22)} field name: ${field.padEnd(15)} text beside it: ${text.join(', ')}`);
+}
+await browser.close();</code></pre>
+
+<p>For <code>aria-label="Email"</code> expect <code>field name: Email</code> and <code>text beside it: Account number</code>. The other four lines should say "Account number" twice. Then point your own agent at the same page and look at what it sends to the model.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>The same GPT-5.5 test with the label text kept in the tree. If the agent is still wrong in most of the 400 cases, the missing text was not the main cause.</p>
+
+<p>Our prediction: when someone publishes that test, by 30 June 2027, errors will be under 100 of 400. The page-code and screenshot setups, which could usually see both labels, were at 25 to 57.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Tao Li and others, Beihang University, <a href="https://arxiv.org/abs/2612.47558">arXiv:2612.47558</a>, version 1, 30 December 2026. Counts from <a href="https://arxiv.org/html/2612.47558">Section 5</a>, limits from Section 7.</li>
+      <li>W3C, <a href="https://www.w3.org/TR/accname-1.2/">Accessible Name and Description Computation 1.2</a>: why the hidden label wins.</li>
+      <li>Blolabel, run in Chrome 159.0.8154.113, 31 December 2026, script above.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
