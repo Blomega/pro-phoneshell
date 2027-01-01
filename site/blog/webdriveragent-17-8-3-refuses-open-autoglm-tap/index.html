@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebDriverAgent 17.8.3 refuses Open-AutoGLM&#x27;s iPhone tap, and the agent does not notice - Blolabel</title>
+<meta name="description" content="The iPhone control server now rejects pauses that are not whole milliseconds. Open-AutoGLM sends 0.1. We ran its tap code against both versions&#x27; checks: HTTP 200 on 17.8.2, HTTP 400 on 17.8.3, and no error shown.">
+<link rel="canonical" href="https://blolabel.ai/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap/">
+<meta property="og:title" content="WebDriverAgent 17.8.3 refuses Open-AutoGLM&#x27;s iPhone tap, and the agent does not notice - Blolabel">
+<meta property="og:description" content="The iPhone control server now rejects pauses that are not whole milliseconds. Open-AutoGLM sends 0.1. We ran its tap code against both versions&#x27; checks: HTTP 200 on 17.8.2, HTTP 400 on 17.8.3, and no error shown.">
+<meta property="og:url" content="https://blolabel.ai/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://blolabel.ai/images/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap-hero.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WebDriverAgent 17.8.3 refuses Open-AutoGLM's iPhone tap, and the agent does not notice", "description": "The iPhone control server now rejects pauses that are not whole milliseconds. Open-AutoGLM sends 0.1. We ran its tap code against both versions' checks: HTTP 200 on 17.8.2, HTTP 400 on 17.8.3, and no error shown.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://blolabel.ai/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blolabel.ai/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap/"}, "author": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "publisher": {"@type": "Organization", "name": "Blolabel", "url": "https://blolabel.ai"}, "isPartOf": {"@type": "Blog", "@id": "https://blolabel.ai/blog/#blog"}, "image": "https://blolabel.ai/images/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap-hero.png", "about": [{"@type": "SoftwareApplication", "name": "WebDriverAgent", "softwareVersion": "17.8.3", "operatingSystem": "iOS", "applicationCategory": "DeveloperApplication", "url": "https://github.com/appium/appium-ios"}, {"@type": "SoftwareSourceCode", "name": "Open-AutoGLM", "codeRepository": "https://github.com/zai-org/Open-AutoGLM"}], "citation": ["https://github.com/appium/appium-ios/pull/390", "https://github.com/appium/appium-ios/releases/tag/appium-webdriveragent@17.8.3", "https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.8.3/packages/webdriveragent/docs/w3c-actions.md", "https://github.com/zai-org/Open-AutoGLM/blob/7c23ca549b797829470c9dbee2b3e36d9ba21b23/phone_agent/xctest/device.py#L107", "https://github.com/zai-org/Open-AutoGLM/blob/main/docs/ios_setup/ios_setup.md", "https://github.com/ZJU-REAL/ClawGUI", "https://github.com/electricbubble/gwda", "https://registry.npmjs.org/appium-xcuitest-driver"]}
+</script>
+</head><body>
+<header><div class="wrap bar">
+  <a href="/" aria-label="Blolabel"><img src="data:image/png;base64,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" alt="Blolabel"></a>
+  <nav>
+    <a href="#finding">The result</a>
+    <a href="#method">Method</a>
+    <a href="#mechanism">Mechanism</a>
+    <a href="/blog/">Notes</a>
+    <a href="#run">Run it</a>
+  </nav>
+</div></header>
+<div class="wrap">
+<article class="post">
+  <a class="backlink" href="/blog/">&larr; Notes</a>
+  <div class="kicker" id="finding"><span class="kind analysis">analysis</span><time datetime="2026-12-31">31 December 2026</time><span>4 min read</span></div>
+  <h1>WebDriverAgent 17.8.3 refuses Open-AutoGLM&#x27;s iPhone tap, and the agent does not notice</h1>
+  <p class="standfirst">A stricter check in the software that touches the iPhone screen is good news, unless your agent has been sending it bad numbers.</p>
+
+<p>WebDriverAgent 17.8.3, released on 31 December 2026, answers HTTP 400 to any gesture whose pause is not a whole number of milliseconds. Open-AutoGLM, a phone agent with 26,882 GitHub stars, puts a pause of 0.1 in every iPhone tap. We ran its tap function against the checks from both versions: 17.8.2 accepted it, 17.8.3 refused it, and the agent printed nothing either way.</p>
+
+<figure class="hero-image"><img src="/images/blog/webdriveragent-17-8-3-refuses-open-autoglm-tap-hero.png" alt="Abstract dark render of a narrow gate of glass bars letting whole cubes through while a fragment rests against it"></figure>
+
+<h2 id="what-changed">The whole gesture is now checked before the first touch</h2>
+
+<p>WebDriverAgent is the server on the iPhone that turns requests into touches. In <a href="https://github.com/appium/appium-ios/pull/390">pull request 390</a>, KazuCocoa moved the number checks to the front. Before, a request with a good first tap and a broken second one was accepted. On an iPad mini simulator, the new test for this case failed on the old code. Now nothing is touched unless every step is valid.</p>
+
+<p>The <a href="https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.8.3/packages/webdriveragent/docs/w3c-actions.md">new input rules</a> say a pause must be a whole number of milliseconds, zero or more. Pressure must be from 0 to 1. Pauses in one keyboard sequence may add up to 300,000 ms at most; at 300,001 the answer is now 400 where it was 500.</p>
+
+<table id="method"><caption>What each version does with the same input. Our runs use the compiled check from each release.</caption><thead><tr><th>Input</th><th>17.8.2</th><th>17.8.3</th><th>Source</th></tr></thead><tbody><tr><td>Pause of 100 or 100.0</td><td>accepted</td><td>accepted</td><td>our run, script below</td></tr><tr><td>Pause of 0.1</td><td>accepted</td><td><strong>refused</strong></td><td>our run, script below</td></tr><tr><td>Pause of 333.3333</td><td>accepted</td><td><strong>refused</strong></td><td>our run, script below</td></tr><tr><td>Pause sent as text, "100"</td><td>accepted</td><td><strong>refused</strong></td><td>our run, script below</td></tr><tr><td>Position 120.5, 300.33</td><td>accepted</td><td>accepted</td><td>our run</td></tr><tr><td>Position sent as text, "120"</td><td>accepted</td><td><strong>refused</strong></td><td>our run</td></tr><tr><td>Pressure 1.1 on the second tap</td><td>accepted</td><td>refused, zero touches</td><td><a href="https://github.com/appium/appium-ios/pull/390">PR 390</a></td></tr><tr><td>Open-AutoGLM <code>tap()</code></td><td>HTTP 200</td><td><strong>HTTP 400</strong></td><td>our run of <a href="https://github.com/zai-org/Open-AutoGLM/blob/7c23ca549b797829470c9dbee2b3e36d9ba21b23/phone_agent/xctest/device.py#L107">its code</a></td></tr><tr><td>Open-AutoGLM <code>double_tap()</code>, <code>long_press()</code></td><td>HTTP 200</td><td>HTTP 200</td><td>our run</td></tr></tbody></table>
+
+<h2 id="mechanism">One line, and no look at the answer</h2>
+
+<p>The line is <a href="https://github.com/zai-org/Open-AutoGLM/blob/7c23ca549b797829470c9dbee2b3e36d9ba21b23/phone_agent/xctest/device.py#L107"><code>{"type": "pause", "duration": 0.1}</code></a>, in a file last changed on 12 December 2025. Our guess is that the author meant 0.1 seconds. The unit is milliseconds, so the finger was asked to rest for a ten-thousandth of a second. The old server took it without complaint.</p>
+
+<figure><svg viewBox="0 0 860 330" style="width:100%;height:auto" role="img" aria-label="Open-AutoGLM sends a tap with a 0.1 ms pause. WebDriverAgent 17.8.2 accepts it with HTTP 200. Version 17.8.3 refuses it with HTTP 400 before any touch, and the agent&#x27;s tap function returns without printing anything." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="330" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">The same tap, sent to two versions</text><rect x="28" y="130" width="190" height="84" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="123.0" y="167.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">Open-AutoGLM tap()</text><text x="123.0" y="185.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">pause &quot;duration&quot;: 0.1</text><line x1="218" y1="172" x2="262" y2="105" stroke="#8893a8" stroke-width="1.5"/><line x1="218" y1="172" x2="262" y2="239" stroke="#8893a8" stroke-width="1.5"/><rect x="262" y="66" width="190" height="78" rx="6" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="357.0" y="100.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">WebDriverAgent 17.8.2</text><text x="357.0" y="118.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">check passes</text><line x1="452" y1="105" x2="486" y2="105" stroke="#8893a8" stroke-width="1.5"/><polygon points="486,105 478,100 478,110" fill="#8893a8"/><rect x="486" y="66" width="160" height="78" rx="6" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="566.0" y="100.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">HTTP 200</text><text x="566.0" y="118.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">touch goes to the phone</text><line x1="646" y1="105" x2="680" y2="105" stroke="#8893a8" stroke-width="1.5"/><polygon points="680,105 672,100 672,110" fill="#8893a8"/><rect x="680" y="66" width="152" height="78" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="756.0" y="100.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">returns, silent</text><text x="756.0" y="118.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">agent carries on</text><rect x="262" y="200" width="190" height="78" rx="6" fill="#1d2431" stroke="#e8a33d" stroke-width="1.5"/><text x="357.0" y="234.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">WebDriverAgent 17.8.3</text><text x="357.0" y="252.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">not a whole number</text><line x1="452" y1="239" x2="486" y2="239" stroke="#8893a8" stroke-width="1.5"/><polygon points="486,239 478,234 478,244" fill="#8893a8"/><rect x="486" y="200" width="160" height="78" rx="6" fill="#1d2431" stroke="#e8a33d" stroke-width="1.5"/><text x="566.0" y="234.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">HTTP 400</text><text x="566.0" y="252.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">no touch is sent</text><line x1="646" y1="239" x2="680" y2="239" stroke="#8893a8" stroke-width="1.5"/><polygon points="680,239 672,234 672,244" fill="#8893a8"/><rect x="680" y="200" width="152" height="78" rx="6" fill="#2a3040" stroke="#46516a" stroke-width="1.5"/><text x="756.0" y="234.5" font-size="13" fill="#e9ecf2" text-anchor="middle" font-weight="600">returns, silent</text><text x="756.0" y="252.5" font-size="12" fill="#cfd6e4" text-anchor="middle" font-weight="400">agent carries on</text><text x="28" y="308" font-size="12.5" fill="#cfd6e4" text-anchor="start" font-weight="400">The agent&#x27;s code gets no error in either case. Only the next screenshot can show the difference.</text></svg><figcaption>How one tap travels. We ran Open-AutoGLM's own function against a local server that used the validation code of each WebDriverAgent release. No phone was involved, so the touch itself is read from the code.</figcaption></figure>
+
+<p>The second problem is in the same function. It sends the request and never reads the status of the reply. Python's <code>requests</code> library does not raise an error on HTTP 400 by itself. So <code>tap()</code> waits its usual second and returns. The agent takes a new screenshot, sees the same screen, and has to guess why.</p>
+
+<figure><blockquote class="twitter-tweet" data-dnt="true"><p lang="en" dir="ltr">Bookmark these 10 GitHub repos that let an AI agent use your phone<br><br>1. Open-AutoGLM (26K stars, Apache 2.0)</p>- Victor (@victor_explore) <a href="https://x.com/victor_explore/status/2111687766710816844">18 October 2026</a></blockquote><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script><figcaption>Victor, @victor_explore, 18 October 2026: Open-AutoGLM comes first in a list of phone-agent projects, with 26K stars. That is why one line in it matters.</figcaption></figure>
+
+<h2 id="values">Fractions are easy to send by accident</h2>
+
+<figure><svg viewBox="0 0 860 390" style="width:100%;height:auto" role="img" aria-label="Of eight pause values, WebDriverAgent 17.8.2 accepted seven and refused only minus 5. Version 17.8.3 accepts three: 100, 100.0 and a missing value. It refuses 0.1, 333.3333, the text 100, true and minus 5." xmlns="http://www.w3.org/2000/svg" font-family="Montserrat, Arial, sans-serif"><rect x="0" y="0" width="860" height="390" rx="12" fill="#151a24"/><text x="28" y="34" font-size="17" fill="#e9ecf2" text-anchor="start" font-weight="600">Which pause values get through</text><text x="430" y="66" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">17.8.2</text><text x="660" y="66" font-size="13.5" fill="#cfd6e4" text-anchor="middle" font-weight="600">17.8.3</text><text x="290" y="98" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">whole number, 100</text><rect x="330" y="78" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="97.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="78" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="660" y="97.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><text x="290" y="134" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">whole number written 100.0</text><rect x="330" y="114" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="133.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="114" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="660" y="133.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><text x="290" y="170" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">pause left out</text><rect x="330" y="150" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="169.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="150" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="660" y="169.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><text x="290" y="206" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">0.1</text><rect x="330" y="186" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="205.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="186" width="200" height="29" rx="4" fill="#3a2c12" stroke="#e8a33d" stroke-width="1.5"/><text x="660" y="205.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">refused</text><text x="290" y="242" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">333.3333</text><rect x="330" y="222" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="241.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="222" width="200" height="29" rx="4" fill="#3a2c12" stroke="#e8a33d" stroke-width="1.5"/><text x="660" y="241.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">refused</text><text x="290" y="278" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">text, &quot;100&quot;</text><rect x="330" y="258" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="277.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="258" width="200" height="29" rx="4" fill="#3a2c12" stroke="#e8a33d" stroke-width="1.5"/><text x="660" y="277.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">refused</text><text x="290" y="314" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">true</text><rect x="330" y="294" width="200" height="29" rx="4" fill="#5b6b8c" stroke="#46516a" stroke-width="1.5"/><text x="430" y="313.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">accepted</text><rect x="560" y="294" width="200" height="29" rx="4" fill="#3a2c12" stroke="#e8a33d" stroke-width="1.5"/><text x="660" y="313.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="600">refused</text><text x="290" y="350" font-size="13.5" fill="#e9ecf2" text-anchor="end" font-weight="400">minus 5</text><rect x="330" y="330" width="200" height="29" rx="4" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="430" y="349.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">refused</text><rect x="560" y="330" width="200" height="29" rx="4" fill="#1d2431" stroke="#46516a" stroke-width="1.5"/><text x="660" y="349.5" font-size="12.5" fill="#e9ecf2" text-anchor="middle" font-weight="400">refused</text></svg><figcaption>Output of the compiled duration checks. Amber marks the four values that worked in 17.8.2 and fail in 17.8.3.</figcaption></figure>
+
+<p>A clean-looking sum can produce one. In Python, <code>2.01 * 1000</code> gives 2009.9999999999998. We tried every time from 0.01 to 10.00 seconds in steps of 0.01, and 15 of the 1,000 came out as fractions. An agent that computes its pauses this way would fail on a few taps and pass on the rest.</p>
+
+<h2 id="what-it-means">Who is affected today</h2>
+
+<ul>
+<li><strong>Following Open-AutoGLM's guide: not yet.</strong> Its <a href="https://github.com/zai-org/Open-AutoGLM/blob/main/docs/ios_setup/ios_setup.md">iPhone setup page</a> points to the old WebDriverAgent address, which <a href="/blog/webdriveragent-left-its-repo-the-old-address-stops-at-16-15-3/">stops at 16.15.3</a>. The tap breaks when you move to the current one.</li>
+<li><strong>Using Appium: not yet.</strong> The newest XCUITest driver, 13.17.10, still pins 17.8.2. It passes pauses through unchanged, so your own fractions will fail once it moves up.</li>
+<li><strong>Using a copy of this code: check it.</strong> <a href="https://github.com/ZJU-REAL/ClawGUI">ClawGUI</a> has the same line in the same place. The Go library <a href="https://github.com/electricbubble/gwda">gwda</a> multiplies seconds by 1,000 without rounding. We read both and ran neither.</li>
+<li><strong>The fix is two edits.</strong> Send <code>round(seconds * 1000)</code>, and call <code>raise_for_status()</code> on the reply. The second is worth more, in our judgement: it turns every future change like this into an error you can read.</li>
+</ul>
+
+<p>For anyone scoring agents, a run where every tap is refused looks like a model that cannot find the button. Keep the HTTP status of each action next to the screenshot, and the two cases separate at once.</p>
+
+<h2 id="run">Check it yourself</h2>
+
+<p>First search your own code: <code>grep -rn '"duration"' .</code> and look for seconds or decimals. To see the change, save this as <code>wda_numbers.sh</code> on a Mac with Xcode's command line tools and run <code>zsh wda_numbers.sh</code>. It downloads the check from both releases and compiles it.</p>
+
+<pre><code># Compiles WebDriverAgent's own duration check from two releases and feeds it the same values. Needs a Mac with Xcode tools.
+set -e; d=$(mktemp -d); cd "$d"
+R=https://raw.githubusercontent.com/appium/appium-ios
+cat &gt; all.h &lt;&lt;'H'
+#import &lt;Foundation/Foundation.h&gt;
+@interface FBErrorBuilder : NSObject
++ (instancetype)builder; - (instancetype)withDescription:(NSString *)d;
+- (NSError *)build; - (BOOL)buildError:(NSError **)e;
+@end
+@interface FBLogger : NSObject
++ (void)logFmt:(NSString *)f, ...; + (void)log:(NSString *)s;
+@end
+typedef NS_OPTIONS(NSUInteger, XCUIKeyModifierFlags) { XCUIKeyModifierNone = 0, XCUIKeyModifierCapsLock = 1,
+  XCUIKeyModifierShift = 2, XCUIKeyModifierControl = 4, XCUIKeyModifierOption = 8, XCUIKeyModifierCommand = 16 };
+H
+mkdir XCTest
+for h in FBErrorBuilder FBLogger XCUIElement FBElementTypeTransformer XCTest/XCTest; do echo '#import "all.h"' &gt; $h.h; done
+cat &gt; main.m &lt;&lt;'M'
+#import "FBW3CActionsHelpers.h"
+#import "all.h"
+@implementation FBErrorBuilder { NSString *_d; }
++ (instancetype)builder { return [self new]; }
+- (instancetype)withDescription:(NSString *)d { _d = d; return self; }
+- (NSError *)build { return [NSError errorWithDomain:@"x" code:1 userInfo:@{NSLocalizedDescriptionKey: _d}]; }
+- (BOOL)buildError:(NSError **)e { if (e) *e = [self build]; return NO; }
+@end
+@implementation FBLogger
++ (void)logFmt:(NSString *)f, ... {} + (void)log:(NSString *)s {}
+@end
+int main(void) { @autoreleasepool {
+  for (id v in @[@0.1, @100, @100.0, @333.3333, @2009.9999999999998, @"100", @YES, @-5]) {
+    NSString *shown = [v isKindOfClass:NSString.class] ? [NSString stringWithFormat:@"\"%@\"", v] : v == (id)@YES ? @"true" : [NSString stringWithFormat:@"%.13g", [v doubleValue]];
+    NSError *e = nil;
+    NSNumber *n = FBOptDuration(@{@"type": @"pause", @"duration": v}, @0, &amp;e);
+    printf("  %-20s %s\n", shown.UTF8String, n ? "accepted" : "refused");
+  }
+} }
+M
+for v in 17.8.2 17.8.3; do
+  for f in h m; do curl -sfL "$R/appium-webdriveragent@$v/packages/webdriveragent/WebDriverAgentLib/Utilities/FBW3CActionsHelpers.$f" -o FBW3CActionsHelpers.$f; done
+  clang -w -fobjc-arc -I. -framework Foundation main.m FBW3CActionsHelpers.m -o check
+  echo "WebDriverAgent $v"; ./check
+done
+python3 -c 'b=[i/100 for i in range(1,1001) if not (i/100*1000).is_integer()]; print(len(b), "of 1000 times become fractions:", b[:5])'</code></pre>
+
+<p>Expect <code>0.1 accepted</code> under 17.8.2 and <code>0.1 refused</code> under 17.8.3. We did not run this on a phone. For that, send the same pause to <code>/session/ID/actions</code> on port 8100 and read the status.</p>
+
+<h2 id="wrong">What would prove this wrong</h2>
+
+<p>An iPhone running WebDriverAgent 17.8.3 that answers 200 to a tap with a 0.1 pause. That would mean our compiled check leaves out a step that matters.</p>
+
+<p>Our prediction: on 31 March 2027, the main branch of Open-AutoGLM will still send 0.1. Its last push was on 6 March 2026, and several iPhone fixes sit open.</p>
+
+  <section class="sources">
+    <h2 id="sources">Sources</h2>
+    <ul>
+      <li>Appium, <a href="https://github.com/appium/appium-ios/pull/390">pull request 390</a> by KazuCocoa, merged 31 December 2026: what is checked, simulator tests.</li>
+      <li>Appium, <a href="https://github.com/appium/appium-ios/releases/tag/appium-webdriveragent@17.8.3">WebDriverAgent 17.8.3</a>, 31 December 2026, and its <a href="https://github.com/appium/appium-ios/blob/appium-webdriveragent@17.8.3/packages/webdriveragent/docs/w3c-actions.md">input rules</a>.</li>
+      <li>Zhipu AI, <a href="https://github.com/zai-org/Open-AutoGLM/blob/7c23ca549b797829470c9dbee2b3e36d9ba21b23/phone_agent/xctest/device.py#L107">Open-AutoGLM device.py, line 107</a>, 12 December 2025, and the <a href="https://github.com/zai-org/Open-AutoGLM/blob/main/docs/ios_setup/ios_setup.md">iPhone setup page</a> (in Chinese). Stars read on 31 December 2026.</li>
+      <li>ZJU-REAL, <a href="https://github.com/ZJU-REAL/ClawGUI">ClawGUI</a>, and electricbubble, <a href="https://github.com/electricbubble/gwda">gwda</a>, read on 31 December 2026.</li>
+      <li>npm, <a href="https://registry.npmjs.org/appium-xcuitest-driver">appium-xcuitest-driver</a>: which WebDriverAgent each driver release pins.</li>
+    </ul>
+  </section>
+
+</article>
+</div>
+<footer><div class="wrap">
+  Built on phoneshell, an open harness for driving a real iPhone from a Mac.
+  Results generated 09 September 2026 from run <code>v4</code>
+  on a physical iPhone 17 Pro Max running iOS 26.6: 55 of 58 scored tasks passed,
+  averaging 7.2 steps and 57 seconds each.
+  Tasks the model was never asked, because of a rate limit or because the app was not installed,
+  are shown as not scored rather than counted as failures.
+</div></footer>
+</body></html>
